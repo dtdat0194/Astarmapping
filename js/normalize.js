@@ -63,6 +63,35 @@ export function hasLocation(place) {
   return Number.isFinite(place.lat) && Number.isFinite(place.lng);
 }
 
+// Identical coordinates share one marker. Nearby but different points stay apart.
+export function locationKey(place) {
+  if (!hasLocation(place)) return null;
+  return `${place.lat.toFixed(7)},${place.lng.toFixed(7)}`;
+}
+
+export function groupByLocation(places) {
+  const groups = [];
+  const indexByKey = new Map();
+  for (const place of places) {
+    const key = locationKey(place);
+    if (!key) continue;
+    let index = indexByKey.get(key);
+    if (index === undefined) {
+      index = groups.length;
+      indexByKey.set(key, index);
+      groups.push([]);
+    }
+    groups[index].push(place);
+  }
+  return groups;
+}
+
+export function sameLocation(places, place) {
+  const key = locationKey(place);
+  if (!key) return [place];
+  return places.filter((item) => locationKey(item) === key);
+}
+
 function normalizeHighlights(value) {
   const text = fieldValue(value);
   if (Array.isArray(text)) {
@@ -156,6 +185,9 @@ export function normalizePlace(raw, index) {
     ? original["My notes"]
     : pick(raw, ["myNotes", "notes", "My notes"]);
   const researchNotes = original && typeof raw.notes === "string" ? raw.notes : null;
+  const sourceVideoRecord = isRecord(raw.source_video) ? raw.source_video : null;
+  const loggedTimestamp = nullableString(sheetValue(raw, original, ["videoTimestamp", "Video timestamp"], "Video timestamp"));
+  const recordedTimestamp = nullableString(sourceVideoRecord ? sourceVideoRecord.timestamp : null);
 
   return {
     id,
@@ -167,9 +199,10 @@ export function normalizePlace(raw, index) {
     dayInVideo: nullableString(sheetValue(raw, original, ["dayInVideo", "Day in video"], "Day in video")),
     number: Number.isFinite(number) ? number : null,
     whatTheyDidOrAte: nullableString(sheetValue(raw, original, ["whatTheyDidOrAte", "What they did or ate"], "What they did or ate")),
-    videoTimestamp: nullableString(sheetValue(raw, original, ["videoTimestamp", "Video timestamp"], "Video timestamp")),
+    videoTimestamp: loggedTimestamp || recordedTimestamp,
     certainty: nullableString(sheetValue(raw, original, ["certainty", "Certainty"], "Certainty")),
     sourceVideo: nullableString(sheetValue(raw, original, ["sourceVideo", "Source video"], "Source video")),
+    sourceVideoUrl: nullableString(sourceVideoRecord ? sourceVideoRecord.url : pick(raw, ["sourceVideoUrl", "source_video_url"])),
     alsoInOtherVideo: nullableString(sheetValue(raw, original, ["alsoInOtherVideo", "Also in other video"], "Also in other video")),
     go: nullableString(sheetValue(raw, original, ["go", "Go? (Yes / Maybe / No)"], "Go? (Yes / Maybe / No)")),
     myDay: nullableString(sheetValue(raw, original, ["myDay", "My day"], "My day")),

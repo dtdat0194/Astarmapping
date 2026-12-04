@@ -1,5 +1,5 @@
-import { cityCamera, DEFAULT_CITY, orderedCities } from "./cities.js";
-import { hasLocation, normalizePlace } from "./normalize.js";
+import { cityCamera, DEFAULT_CITY, displayCity, orderedCities } from "./cities.js";
+import { groupByLocation, hasLocation, normalizePlace, sameLocation } from "./normalize.js";
 import { escapeHtml, hideSummaryWhenOpen, placeCardHtml, shortSummary } from "./popup.js";
 import {
   formatDistance,
@@ -44,21 +44,27 @@ async function loadApiKey() {
   }
 }
 
-async function loadPlaces() {
-  let enriched = null;
+async function fetchPlaceFile(url) {
   try {
-    enriched = await fetch("data/places-enriched.json", { cache: "no-store" });
+    const response = await fetch(url, { cache: "no-store" });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!data || !Array.isArray(data.places) || data.places.length === 0) return null;
+    return data.places;
   } catch {
-    enriched = null;
+    return null;
   }
-  if (enriched && enriched.ok) {
-    const data = await enriched.json();
-    if (data && Array.isArray(data.places) && data.places.length > 0) {
-      return {
-        source: "enriched",
-        places: data.places.map((raw, index) => normalizePlace(raw, index)),
-      };
-    }
+}
+
+async function loadPlaces() {
+  const enriched = await fetchPlaceFile("data/places-enriched.json");
+  if (enriched) {
+    const video3 = await fetchPlaceFile("data/video3-enriched.json");
+    const raw = video3 ? enriched.concat(video3) : enriched;
+    return {
+      source: "enriched",
+      places: raw.map((item, index) => normalizePlace(item, index)),
+    };
   }
 
   const standin = await fetch("data/places-visited-standin.json", { cache: "no-store" });
@@ -73,7 +79,7 @@ async function loadPlaces() {
 
 function placesInCity() {
   return state.places
-    .filter((place) => place.city === state.city)
+    .filter((place) => displayCity(place) === state.city)
     .slice()
     .sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
 }
@@ -138,20 +144,22 @@ function syncMarkers() {
   if (!state.markers) return;
   const Leaflet = window.L;
   state.markers.clearLayers();
-  for (const place of placesInCity()) {
-    if (!hasLocation(place)) continue;
-    const selected = place.id === state.openId;
+  for (const group of groupByLocation(placesInCity())) {
+    const place = group[0];
+    const selected = group.some((item) => item.id === state.openId);
+    const label = group.map((item) => item.label).join(" · ");
     const icon = Leaflet.divIcon({
       className: `journal-pin${selected ? " is-selected" : ""}`,
       html: `<img src="assets/pin.svg" alt="">`,
       iconSize: selected ? [30, 40] : [24, 32],
       iconAnchor: selected ? [15, 38] : [12, 30],
     });
-    const marker = Leaflet.marker([place.lat, place.lng], { icon, title: place.label, alt: place.label });
+    const marker = Leaflet.marker([place.lat, place.lng], { icon, title: label, alt: label });
     marker.on("click", (event) => {
       ignoreMapClick = true;
       if (event.originalEvent) event.originalEvent.stopPropagation();
-      openPlace(place.id);
+      const open = group.find((item) => item.id === state.openId);
+      openPlace((open || place).id);
     });
     marker.addTo(state.markers);
   }
@@ -371,7 +379,11 @@ function renderDetail() {
   $("#popup-short").textContent = shortSummary(place);
   if (!samePlace) {
     state.moreOpen = false;
-    root.innerHTML = placeCardHtml(place, { listBanner: false, hideCredits: true });
+    root.innerHTML = placeCardHtml(place, {
+      listBanner: false,
+      hideCredits: true,
+      sharedPlaces: sameLocation(state.places, place),
+    });
     root.scrollTop = 0;
   }
   applyMore();
@@ -451,7 +463,7 @@ function renderRoute() {
       <span class="order-badge">${index + 1}</span>
       <span class="route-name">
         <strong title="${escapeHtml(place.label)}">${escapeHtml(place.label)}</strong>
-        <em>${escapeHtml(place.city)}${hasLocation(place) ? "" : " · location unknown"}</em>
+        <em>${escapeHtml(displayCity(place))}${hasLocation(place) ? "" : " · location unknown"}</em>
       </span>
       <button type="button" data-remove="${escapeHtml(place.id)}">Remove</button>
     </li>`).join("");
@@ -504,7 +516,7 @@ function setCity(city) {
   if (city === state.city) return;
   state.city = city;
   const open = state.places.find((place) => place.id === state.openId);
-  if (open && open.city !== city) state.openId = null;
+  if (open && displayCity(open) !== city) state.openId = null;
   renderCities();
   renderList();
   renderDetail();

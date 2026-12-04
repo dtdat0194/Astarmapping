@@ -38,7 +38,11 @@ function cleanParenthetical(inner) {
 export function stripVideoMentions(value) {
   if (Array.isArray(value)) return value.map((item) => stripVideoMentions(item));
   if (typeof value !== "string" || value.trim() === "" || value === "unknown") return value;
-  let text = value.replace(/\(([^()]*)\)/g, (match, inner) => {
+  let text = value;
+  text = text.replace(/\bFAHOKA\b/gi, "");
+  text = text.replace(/\bQuang Vinh\b/gi, "");
+  text = text.replace(/\bChloe Nguyen\b/gi, "");
+  text = text.replace(/\(([^()]*)\)/g, (match, inner) => {
     const kept = cleanParenthetical(inner);
     return kept ? `(${kept})` : "";
   });

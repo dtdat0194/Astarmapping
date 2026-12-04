@@ -1,6 +1,6 @@
 # Enriched places file
 
-The site loads `data/places-enriched.json` when that file exists and its `places` array is not empty. Until then it uses `data/places-visited-standin.json`.
+The site loads `data/places-enriched.json` when that file exists and its `places` array is not empty, then appends `data/video3-enriched.json` when that file is present. Until the enriched file exists it uses `data/places-visited-standin.json`. Video 3 rows add `overlap_note` and `source_video`; the loader does not rewrite either file.
 
 The committed enriched file is nested. The loader reads it as-is:
 
@@ -10,7 +10,7 @@ The committed enriched file is nested. The loader reads it as-is:
 - `reservation.needed` is yes, no, or recommended.
 - `booking.link` is a URL, or an `n/a` string.
 - Each of those objects can have a `.source` string. URLs in those strings are the popup's Sources links.
-- `category` may use spaces or slashes (`Christmas market`, `food stall`, `church/cathedral`, `activity/tour`). The loader maps those onto icon ids (`christmas-market`, `food-stall`, `cathedral`, `activity`).
+- `category` may use spaces or slashes (`Christmas market`, `food stall`, `church/cathedral`, `activity/tour`, `train station`, `cable car`). The loader maps those onto icon ids (`christmas-market`, `food-stall`, `cathedral`, `activity`, `train-station`, `cable-car`, `hotel`).
 - `identified_name` and `identification_confidence` are kept beside the original label. `n/a (named in input)` means the sheet already named the place, so the label stays the name. A low-confidence or unverified candidate is shown with its confidence and is not used as the name.
 
 `"unknown"` means a fact was not found in a source. `"n/a ..."` means it does not apply. Both are shown as written.
@@ -25,7 +25,7 @@ A place is drawn on the map only when both `lat` and `lng` are numbers. Anything
 
 `category` is optional. If it is one of the ids below, the map uses it. Otherwise the app derives a category from `originalType` and still shows that original text.
 
-Category ids: `museum`, `restaurant`, `cafe`, `christmas-market`, `shop`, `park`, `viewpoint`, `neighborhood`, `food-stall`, `market`, `airport`, `square`, `bridge`, `palace`, `library`, `cathedral`, `landmark`, `event`, `activity`, `attraction`, `other`.
+Category ids: `museum`, `restaurant`, `cafe`, `christmas-market`, `shop`, `park`, `viewpoint`, `neighborhood`, `food-stall`, `market`, `airport`, `square`, `bridge`, `palace`, `library`, `cathedral`, `landmark`, `event`, `activity`, `attraction`, `train-station`, `cable-car`, `hotel`, `other`.
 
 ```json
 {

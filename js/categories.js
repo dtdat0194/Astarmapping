@@ -21,12 +21,18 @@ export const CATEGORIES = {
   event: "Event",
   activity: "Activity",
   attraction: "Attraction",
+  "train-station": "Train station",
+  "cable-car": "Cable car",
+  hotel: "Hotel",
   other: "Other",
 };
 
 // First match wins. Compound sheet values such as "Museum / palace" land on one icon.
 const RULES = [
   ["christmas-market", /christmas\s*market/i],
+  ["train-station", /train\s*station/i],
+  ["cable-car", /cable\s*car|funicular/i],
+  ["hotel", /\bhotel\b|\blodging\b/i],
   ["airport", /airport/i],
   ["cathedral", /cathedral/i],
   ["library", /library/i],

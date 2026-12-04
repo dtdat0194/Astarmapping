@@ -1,4 +1,5 @@
 import { categoryLabel } from "./categories.js";
+import { displayCity } from "./cities.js";
 import { stripVideoMentions } from "./strip-video-mentions.js";
 import {
   displayField,
@@ -95,10 +96,25 @@ function bookingFact(place) {
 const SOURCE_VIDEO_URLS = {
   1: "https://www.youtube.com/watch?v=9tysWu4Hv-c",
   2: "https://www.youtube.com/watch?v=GfGcRi_WPV4",
+  3: "https://www.youtube.com/watch?v=2C1dw1NpIj8",
 };
 
-function sourceVideoBase(sourceVideo) {
-  const match = String(sourceVideo || "").match(/\bVideo\s+(\d+)\b/i);
+function watchPage(href) {
+  const safe = safeHttpUrl(href);
+  if (!safe) return null;
+  try {
+    const url = new URL(safe);
+    url.searchParams.delete("t");
+    return url.toString();
+  } catch {
+    return safe;
+  }
+}
+
+function sourceVideoBase(place) {
+  const direct = watchPage(place && place.sourceVideoUrl);
+  if (direct) return direct;
+  const match = String(place && place.sourceVideo || "").match(/\bVideo\s+(\d+)\b/i);
   if (!match) return null;
   return SOURCE_VIDEO_URLS[Number(match[1])] || null;
 }
@@ -122,17 +138,36 @@ function youtubeAnchor(href, label) {
   return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
 }
 
-function sourceVideoFact(place) {
-  const base = sourceVideoBase(place.sourceVideo);
-  if (!base) return "";
-  const moments = clockMoments(place.videoTimestamp);
-  const body = moments.length
-    ? moments.map((moment) => {
-      const href = `${base}&t=${moment.totalSeconds}s`;
-      return `${youtubeAnchor(href, "YouTube")} · ${youtubeAnchor(href, moment.label)}`;
-    }).join("<br>")
-    : youtubeAnchor(base, "YouTube");
-  return `<div class="fact"><dt>Source video</dt><dd>${body}</dd></div>`;
+function videoPlaces(place, sharedPlaces) {
+  const list = Array.isArray(sharedPlaces) && sharedPlaces.length ? sharedPlaces : [place];
+  return list.slice().sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+}
+
+function sourceVideoFact(place, sharedPlaces) {
+  const seen = new Set();
+  const lines = [];
+  for (const item of videoPlaces(place, sharedPlaces)) {
+    const base = sourceVideoBase(item);
+    if (!base) continue;
+    const moments = clockMoments(item.videoTimestamp);
+    const join = base.includes("?") ? "&" : "?";
+    const entries = moments.length
+      ? moments.map((moment) => ({
+        href: `${base}${join}t=${moment.totalSeconds}s`,
+        label: moment.label,
+      }))
+      : [{ href: base, label: "" }];
+    for (const entry of entries) {
+      const key = `${entry.href}|${entry.label}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      lines.push(entry.label
+        ? `${youtubeAnchor(entry.href, "YouTube")} · ${youtubeAnchor(entry.href, entry.label)}`
+        : youtubeAnchor(entry.href, "YouTube"));
+    }
+  }
+  if (!lines.length) return "";
+  return `<div class="fact"><dt>Source video</dt><dd>${lines.join("<br>")}</dd></div>`;
 }
 
 function notApplicable(value) {
@@ -150,7 +185,7 @@ function identityFact(place) {
 }
 
 export function placeCardHtml(place, options = {}) {
-  const where = [place.city, place.country].filter(Boolean).map((part) => escapeHtml(part)).join(", ");
+  const where = [displayCity(place), place.country].filter(Boolean).map((part) => escapeHtml(part)).join(", ");
   const bits = [];
   if (place.dayInVideo) bits.push(escapeHtml(place.dayInVideo));
   if (place.certainty) bits.push(escapeHtml(place.certainty));
@@ -184,7 +219,7 @@ export function placeCardHtml(place, options = {}) {
     <dl class="facts">
       ${fact("Description", displayField(place.description))}
       ${fact("Highlights", displayField(place.highlights))}
-      ${sourceVideoFact(place)}
+      ${sourceVideoFact(place, options.sharedPlaces)}
       ${fact("Hours", hoursText(place))}
       ${fact("Notes", displayField(place.myNotes))}
       ${fact("Reservation needed", reservationText(place.reservationNeeded))}
