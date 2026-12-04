@@ -1,6 +1,5 @@
-import { CATEGORIES, categoryLabel } from "./categories.js";
 import { cityCamera, DEFAULT_CITY, orderedCities } from "./cities.js";
-import { hasLocation, normalizePlace } from "./normalize.js";
+import { hasLocation, hoursText, known, normalizePlace } from "./normalize.js";
 import { escapeHtml, placeCardHtml } from "./popup.js";
 import {
   formatDistance,
@@ -17,6 +16,7 @@ const state = {
   selectedIds: [],
   openId: null,
   routeOpen: false,
+  moreOpen: false,
   apiKey: "",
   map: null,
   markers: null,
@@ -27,6 +27,7 @@ const state = {
 };
 
 let requestToken = 0;
+let ignoreMapClick = false;
 
 function $(selector) {
   return document.querySelector(selector);
@@ -115,6 +116,14 @@ function createMap() {
     }
   });
   state.markers = Leaflet.layerGroup().addTo(state.map);
+  state.map.on("click", () => {
+    if (ignoreMapClick) {
+      ignoreMapClick = false;
+      return;
+    }
+    if (state.openId) closePopup();
+  });
+  state.map.on("move", positionCard);
 }
 
 function moveCamera() {
@@ -131,14 +140,19 @@ function syncMarkers() {
   state.markers.clearLayers();
   for (const place of placesInCity()) {
     if (!hasLocation(place)) continue;
-    const category = Object.prototype.hasOwnProperty.call(CATEGORIES, place.category) ? place.category : "other";
-    const icon = Leaflet.icon({
-      iconUrl: `assets/icons/${category}.png`,
-      iconSize: [48, 48],
-      iconAnchor: [24, 44],
+    const selected = place.id === state.openId;
+    const icon = Leaflet.divIcon({
+      className: `journal-pin${selected ? " is-selected" : ""}`,
+      html: `<img src="assets/pin.svg" alt="">`,
+      iconSize: selected ? [30, 40] : [24, 32],
+      iconAnchor: selected ? [15, 38] : [12, 30],
     });
     const marker = Leaflet.marker([place.lat, place.lng], { icon, title: place.label, alt: place.label });
-    marker.on("click", () => openPlace(place.id));
+    marker.on("click", (event) => {
+      ignoreMapClick = true;
+      if (event.originalEvent) event.originalEvent.stopPropagation();
+      openPlace(place.id);
+    });
     marker.addTo(state.markers);
   }
 }
@@ -184,7 +198,7 @@ function renderList() {
     bits.push(place.originalType);
     return `<li class="place${selected ? " is-selected" : ""}${open ? " is-open" : ""}">
       <button type="button" class="place-open" data-open="${escapeHtml(place.id)}">
-        <img src="assets/icons/${escapeHtml(place.category)}.png" width="32" height="32" alt="">
+        <img class="pin-mini" src="assets/pin.svg" alt="">
         <span class="place-copy">
           <span class="place-name">${escapeHtml(place.label)}</span>
           <span class="place-meta">${escapeHtml(bits.join(" · "))}</span>
@@ -201,6 +215,49 @@ function renderList() {
   list.scrollTop = scroll;
 }
 
+function shortLine(place) {
+  const hours = hoursText(place);
+  if (hours !== "unknown") return `Hours ${hours.split(/[;.]/)[0].trim()}`;
+  const fallback = [place.description, place.highlights, place.address, place.whatTheyDidOrAte]
+    .find((value) => known(value));
+  if (!fallback) return "Hours unknown";
+  const text = Array.isArray(fallback) ? String(fallback[0]) : String(fallback);
+  return text.split(/[;.]/)[0].trim();
+}
+
+function applyMore() {
+  const detail = $("#detail");
+  const button = $("#more-toggle");
+  detail.hidden = !state.moreOpen;
+  button.textContent = state.moreOpen ? "Less" : "More";
+  button.setAttribute("aria-expanded", state.moreOpen ? "true" : "false");
+}
+
+function positionCard() {
+  const popup = $("#place-popup");
+  const place = state.places.find((item) => item.id === state.openId);
+  if (!popup || popup.hidden || !place || !state.map) return;
+  const mapEl = $("#map");
+  const margin = 12;
+  const width = popup.offsetWidth;
+  const height = popup.offsetHeight;
+  let left = 24;
+  let top = 24;
+  if (hasLocation(place)) {
+    const point = state.map.latLngToContainerPoint([place.lat, place.lng]);
+    left = point.x + 18;
+    top = point.y - 24;
+    if (left + width > mapEl.clientWidth - margin) left = point.x - width - 18;
+  } else {
+    left = Math.max(margin, mapEl.clientWidth - width - 24);
+  }
+  if (top + height > mapEl.clientHeight - margin) top = mapEl.clientHeight - height - margin;
+  if (top < margin) top = margin;
+  if (left < margin) left = margin;
+  popup.style.left = `${left}px`;
+  popup.style.top = `${top}px`;
+}
+
 function renderDetail() {
   const popup = $("#place-popup");
   const root = $("#detail");
@@ -209,24 +266,22 @@ function renderDetail() {
     popup.hidden = true;
     popup.dataset.placeId = "";
     root.innerHTML = "";
+    state.moreOpen = false;
+    applyMore();
     return;
   }
   const samePlace = popup.dataset.placeId === place.id && root.childElementCount > 0;
   popup.hidden = false;
   popup.dataset.placeId = place.id;
+  $("#popup-title").textContent = place.label;
+  $("#popup-short").textContent = shortLine(place);
   if (!samePlace) {
-    root.innerHTML = placeCardHtml(place, { listBanner: !anyCoordinates() });
+    state.moreOpen = false;
+    root.innerHTML = placeCardHtml(place, { listBanner: false });
     root.scrollTop = 0;
   }
-  updateAddButton();
-}
-
-function updateAddButton() {
-  const addButton = $("#add-route");
-  if (!addButton || !state.openId) return;
-  const added = state.selectedIds.includes(state.openId);
-  addButton.textContent = added ? "Remove from route" : "Add to route";
-  addButton.setAttribute("aria-pressed", added ? "true" : "false");
+  applyMore();
+  requestAnimationFrame(positionCard);
 }
 
 function renderMapNote() {
@@ -360,9 +415,11 @@ function setCity(city) {
 }
 
 function openPlace(id) {
+  if (state.openId !== id) state.moreOpen = false;
   state.openId = id;
   renderList();
   renderDetail();
+  syncMarkers();
 }
 
 function closePopup() {
@@ -383,7 +440,6 @@ function toggleSelected(id, on) {
   if (on && !has) state.selectedIds.push(id);
   if (!on && has) state.selectedIds = state.selectedIds.filter((item) => item !== id);
   renderList();
-  updateAddButton();
   refreshTravelTimes();
 }
 
@@ -471,12 +527,10 @@ function bindUi() {
   $("#close-route").addEventListener("click", () => {
     setRouteOpen(false);
   });
-  $("#close-popup").addEventListener("click", () => {
-    closePopup();
-  });
-  $("#add-route").addEventListener("click", () => {
-    if (!state.openId) return;
-    toggleSelected(state.openId, !state.selectedIds.includes(state.openId));
+  $("#more-toggle").addEventListener("click", () => {
+    state.moreOpen = !state.moreOpen;
+    applyMore();
+    requestAnimationFrame(positionCard);
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;

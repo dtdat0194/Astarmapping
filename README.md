@@ -1,8 +1,8 @@
 # Astar trip map
 
-Pixel-art map of places logged from the Austria travel videos. It is a static site (HTML, CSS, and JavaScript, no build step) so it can run on localhost now and on GitHub Pages later.
+Travel-journal map of places logged from the Austria travel videos. It is a static site (HTML, CSS, and JavaScript, no build step) so it can run on localhost now and on GitHub Pages later.
 
-The mascot is an original pixel king named King Bob. The drawing is made by `scripts/make_pixel_art.py`. It is not copied from a film still or a logo.
+OpenStreetMap tiles are tinted cream and sepia in the browser. The earlier pixel-art icons remain in `assets/icons` and are not shown.
 
 ## Run on localhost
 
