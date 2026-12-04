@@ -16,6 +16,7 @@ const state = {
   city: DEFAULT_CITY,
   selectedIds: [],
   openId: null,
+  routeOpen: false,
   apiKey: "",
   map: null,
   markers: null,
@@ -92,7 +93,7 @@ function createMap() {
   const camera = cityCamera(state.city) || cityCamera(DEFAULT_CITY);
   state.map = Leaflet.map("map", { zoomControl: false });
   if (camera) state.map.setView([camera.lat, camera.lng], camera.zoom);
-  Leaflet.control.zoom({ position: "topright" }).addTo(state.map);
+  Leaflet.control.zoom({ position: "topleft" }).addTo(state.map);
 
   const osm = Leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -148,7 +149,6 @@ function renderCities() {
     const pressed = city === state.city ? "true" : "false";
     return `<button type="button" class="city-button" data-city="${escapeHtml(city)}" aria-pressed="${pressed}">${escapeHtml(city)}</button>`;
   }).join("");
-  $("#map-city").textContent = state.city;
   document.body.dataset.city = state.city;
 }
 
@@ -202,14 +202,31 @@ function renderList() {
 }
 
 function renderDetail() {
+  const popup = $("#place-popup");
   const root = $("#detail");
   const place = state.places.find((item) => item.id === state.openId);
   if (!place) {
-    root.innerHTML = `<p class="empty-detail">Click a place name to open its popup. Every missing fact stays visible and says unknown.</p>`;
+    popup.hidden = true;
+    popup.dataset.placeId = "";
+    root.innerHTML = "";
     return;
   }
-  root.innerHTML = placeCardHtml(place, { listBanner: !anyCoordinates() });
-  root.scrollTop = 0;
+  const samePlace = popup.dataset.placeId === place.id && root.childElementCount > 0;
+  popup.hidden = false;
+  popup.dataset.placeId = place.id;
+  if (!samePlace) {
+    root.innerHTML = placeCardHtml(place, { listBanner: !anyCoordinates() });
+    root.scrollTop = 0;
+  }
+  updateAddButton();
+}
+
+function updateAddButton() {
+  const addButton = $("#add-route");
+  if (!addButton || !state.openId) return;
+  const added = state.selectedIds.includes(state.openId);
+  addButton.textContent = added ? "Remove from route" : "Add to route";
+  addButton.setAttribute("aria-pressed", added ? "true" : "false");
 }
 
 function renderMapNote() {
@@ -271,6 +288,7 @@ function renderRoute() {
   const panel = $("#route-panel");
   panel.dataset.travelStatus = state.timesStatus;
   panel.dataset.routeCount = String(selected.length);
+  panel.hidden = !state.routeOpen;
   $("#clear-route").disabled = selected.length === 0;
   if (!selected.length) {
     list.innerHTML = `<li class="route-empty">Select places with Add. They stay in the order you add them.</li>`;
@@ -347,11 +365,25 @@ function openPlace(id) {
   renderDetail();
 }
 
+function closePopup() {
+  state.openId = null;
+  renderList();
+  renderDetail();
+}
+
+function setRouteOpen(open) {
+  state.routeOpen = open;
+  const toggle = $("#route-toggle");
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  $("#route-panel").hidden = !open;
+}
+
 function toggleSelected(id, on) {
   const has = state.selectedIds.includes(id);
   if (on && !has) state.selectedIds.push(id);
   if (!on && has) state.selectedIds = state.selectedIds.filter((item) => item !== id);
   renderList();
+  updateAddButton();
   refreshTravelTimes();
 }
 
@@ -430,7 +462,29 @@ function bindUi() {
   $("#clear-route").addEventListener("click", () => {
     state.selectedIds = [];
     renderList();
+    renderDetail();
     refreshTravelTimes();
+  });
+  $("#route-toggle").addEventListener("click", () => {
+    setRouteOpen(!state.routeOpen);
+  });
+  $("#close-route").addEventListener("click", () => {
+    setRouteOpen(false);
+  });
+  $("#close-popup").addEventListener("click", () => {
+    closePopup();
+  });
+  $("#add-route").addEventListener("click", () => {
+    if (!state.openId) return;
+    toggleSelected(state.openId, !state.selectedIds.includes(state.openId));
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (state.openId) closePopup();
+    else if (state.routeOpen) setRouteOpen(false);
+  });
+  window.addEventListener("resize", () => {
+    if (state.map) state.map.invalidateSize();
   });
 }
 
@@ -453,6 +507,7 @@ async function init() {
     createMap();
     renderAll();
     refreshTravelTimes();
+    requestAnimationFrame(() => state.map.invalidateSize());
     console.info(
       `Trip map loaded ${state.places.length} places from ${state.source}. OpenRouteService key ${state.apiKey ? "present" : "missing"}.`,
     );

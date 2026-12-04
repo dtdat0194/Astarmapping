@@ -12,7 +12,7 @@ python3 scripts/serve.py
 
 Open http://127.0.0.1:8080
 
-The page starts zoomed in on Vienna and loads `data/places-enriched.json`. Places with numeric coordinates are pins. Two places keep the coordinate string "unknown" and stay in the list as location unknown. Click a pin or a name to open the popup. Choose **Add** on a few places to line them up in the route panel.
+The page starts as a full-screen map zoomed in on Vienna and loads `data/places-enriched.json`. Places with numeric coordinates are pins. Click a pin to open its card. **Route** opens the city list, including places with no coordinates, and the walking, public transport, and car boxes.
 
 ## OpenRouteService key
 

@@ -9,49 +9,45 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <div class="sky">
-    <header class="top">
-      <img class="king" src="assets/king-bob.png" width="120" height="138" alt="King Bob, an original pixel-art king">
-      <div class="talk"><p>Which city today?</p></div>
-      <div class="title-block">
-        <p class="brand">King Bob</p>
-        <h1>Astar trip map</h1>
-        <p class="tag">Places from the travel videos. A missing fact stays on the card and says unknown.</p>
-      </div>
-      <p id="data-source" class="source-chip">Loading places…</p>
-    </header>
+  <div class="stage">
+    <div id="map" role="region" aria-label="Map"></div>
+    <p id="map-note" class="map-note" hidden></p>
     <nav id="city-switcher" class="cities" aria-label="Cities"></nav>
-    <main class="layout">
-      <section class="panel places-panel" aria-labelledby="places-heading">
-        <div class="panel-head">
-          <h2 id="places-heading">Places</h2>
-          <p id="places-count"></p>
-        </div>
-        <ul id="place-list" class="place-list"></ul>
-      </section>
-      <section class="map-wrap">
-        <div id="map" role="region" aria-label="Map"></div>
-        <p id="map-city" class="map-city">Vienna</p>
-        <p id="map-note" class="map-note" hidden></p>
-      </section>
-      <section class="panel detail-panel" aria-labelledby="detail-heading">
-        <div class="panel-head">
-          <h2 id="detail-heading">Place popup</h2>
-        </div>
-        <div id="detail"></div>
-      </section>
-    </main>
-    <section id="route-panel" class="route-panel" aria-labelledby="route-heading">
+    <button type="button" id="route-toggle" class="route-toggle" aria-expanded="false" aria-controls="route-panel">Route</button>
+    <aside id="place-popup" class="place-popup" hidden aria-label="Place details">
+      <div class="popup-actions">
+        <button type="button" id="add-route">Add to route</button>
+        <button type="button" id="close-popup">Close</button>
+      </div>
+      <div id="detail"></div>
+    </aside>
+    <aside id="route-panel" class="route-panel" hidden aria-labelledby="route-heading">
       <div class="route-title">
         <h2 id="route-heading">Route</h2>
-        <button type="button" id="clear-route">Clear</button>
+        <button type="button" id="close-route">Close</button>
       </div>
-      <ol id="route-list" class="route-list"></ol>
+      <div class="route-selected">
+        <div class="panel-head">
+          <h3>Selected</h3>
+          <button type="button" id="clear-route">Clear</button>
+        </div>
+        <ol id="route-list" class="route-list"></ol>
+      </div>
       <div class="route-status">
         <p id="route-message" class="route-message"></p>
         <div id="travel-times" class="travel-times"></div>
       </div>
-    </section>
+      <div class="panel-head">
+        <h3 id="places-heading">This city</h3>
+        <p id="places-count"></p>
+      </div>
+      <ul id="place-list" class="place-list"></ul>
+    </aside>
+    <div class="king-badge">
+      <img class="king" src="assets/king-bob.png" width="64" height="74" alt="King Bob, an original pixel-art king">
+      <span>King Bob</span>
+    </div>
+    <p id="data-source" class="visually-hidden">Loading places…</p>
   </div>
   <noscript><p>This map needs JavaScript.</p></noscript>
   <script src="vendor/leaflet/leaflet.js"></script>
