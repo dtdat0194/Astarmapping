@@ -148,7 +148,7 @@ h1 {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(260px, 320px) minmax(280px, 1fr) minmax(280px, 340px);
+  grid-template-columns: minmax(240px, 300px) minmax(280px, 1fr) minmax(360px, 460px);
   gap: 8px;
 }
 
@@ -160,6 +160,8 @@ h1 {
   flex-direction: column;
   padding: 8px;
 }
+
+.detail-panel { padding-bottom: 4px; }
 
 .panel h2, .route-title h2, .time-card h3 {
   font-family: "Press Start 2P", monospace;
@@ -189,7 +191,11 @@ h1 {
   min-height: 0;
 }
 
-#detail { flex: 1; }
+#detail {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
 .place {
   display: grid;
@@ -280,19 +286,26 @@ h1 {
   background: var(--paper);
 }
 
-.leaflet-popup-content-wrapper, .leaflet-popup-tip {
-  background: var(--paper);
-  border-radius: 0;
-  box-shadow: none;
+.popup-card {
+  max-width: 100%;
+  min-width: 0;
 }
 
-.leaflet-popup-content-wrapper { border: 3px solid var(--ink); }
+.popup-card h3 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
 
-.leaflet-popup-content { margin: 8px; width: 260px !important; }
+.popup-head {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-width: 0;
+}
 
-.popup-card h3 { margin: 0 0 2px; font-size: 16px; line-height: 1.2; }
-
-.popup-head { display: flex; gap: 8px; align-items: flex-start; }
+.popup-head > div { min-width: 0; flex: 1; }
 
 .list-popup-note, .route-message {
   background: var(--yellow);
@@ -303,19 +316,31 @@ h1 {
   margin: 0 0 8px;
 }
 
-.facts { margin: 8px 0; }
+.facts { margin: 6px 0 0; min-width: 0; }
 
 .fact {
   display: grid;
-  grid-template-columns: 9.2rem 1fr;
+  grid-template-columns: 8.4rem minmax(0, 1fr);
   gap: 6px;
   font-size: 13.5px;
-  padding: 2px 0;
+  line-height: 1.35;
+  padding: 1px 0;
+  min-width: 0;
 }
 
 .fact dt { font-weight: 800; }
 
-.fact dd { margin: 0; overflow-wrap: anywhere; }
+.fact dd,
+.fact dd a,
+.type-line,
+.did,
+.meta-line {
+  margin: 0;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 
 .unknown { color: #7a4e16; font-style: italic; font-weight: 800; }
 
@@ -329,7 +354,7 @@ h1 {
   flex: 0 0 auto;
   background: var(--cream);
   box-shadow: var(--shadow);
-  padding: 8px;
+  padding: 4px 8px;
   display: grid;
   grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.1fr);
   grid-template-areas:
@@ -391,11 +416,10 @@ h1 {
 .time-card {
   background: var(--paper);
   padding: 6px;
-  min-height: 72px;
   text-align: left;
 }
 
-.time-card h3 { font-size: 8px; line-height: 1.4; margin-bottom: 6px; }
+.time-card h3 { font-size: 8px; line-height: 1.4; margin-bottom: 2px; }
 
 .time-card p { margin: 0; font-weight: 800; font-size: 14px; }
 

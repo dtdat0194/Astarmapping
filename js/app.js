@@ -25,7 +25,6 @@ const state = {
   activeMode: "WALK",
 };
 
-const markersById = new Map();
 let requestToken = 0;
 
 function $(selector) {
@@ -129,7 +128,6 @@ function syncMarkers() {
   if (!state.markers) return;
   const Leaflet = window.L;
   state.markers.clearLayers();
-  markersById.clear();
   for (const place of placesInCity()) {
     if (!hasLocation(place)) continue;
     const category = Object.prototype.hasOwnProperty.call(CATEGORIES, place.category) ? place.category : "other";
@@ -137,13 +135,10 @@ function syncMarkers() {
       iconUrl: `assets/icons/${category}.png`,
       iconSize: [48, 48],
       iconAnchor: [24, 44],
-      popupAnchor: [0, -40],
     });
     const marker = Leaflet.marker([place.lat, place.lng], { icon, title: place.label, alt: place.label });
-    marker.bindPopup(placeCardHtml(place, { listBanner: false }), { maxWidth: 320 });
-    marker.on("click", () => openPlace(place.id, { fromMarker: true }));
+    marker.on("click", () => openPlace(place.id));
     marker.addTo(state.markers);
-    markersById.set(place.id, marker);
   }
 }
 
@@ -344,14 +339,10 @@ function setCity(city) {
   moveCamera();
 }
 
-function openPlace(id, options = {}) {
+function openPlace(id) {
   state.openId = id;
   renderList();
   renderDetail();
-  if (!options.fromMarker) {
-    const marker = markersById.get(id);
-    if (marker) marker.openPopup();
-  }
 }
 
 function toggleSelected(id, on) {
