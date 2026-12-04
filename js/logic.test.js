@@ -1,0 +1,448 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { CATEGORIES, categoryFor, resolveCategory } from "./categories.js";
+import { CITY_CAMERAS, orderedCities } from "./cities.js";
+import {
+  displayField,
+  hasLocation,
+  hoursText,
+  normalizePlace,
+  reservationText,
+  safeHttpUrl,
+} from "./normalize.js";
+import { placeCardHtml } from "./popup.js";
+import { stripVideoMentions } from "./strip-video-mentions.js";
+import { formatDuration, planTravelTimes } from "./routing.js";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const standin = JSON.parse(readFileSync(join(root, "data/places-visited-standin.json"), "utf8"));
+
+const EXPECTED_CATEGORY = {
+  "Activity / tour": "activity",
+  Airport: "airport",
+  Attraction: "attraction",
+  "Attraction / cemetery": "attraction",
+  "Bridge / viewpoint": "viewpoint",
+  Café: "cafe",
+  "Café / food stall": "cafe",
+  "Cathedral / square": "cathedral",
+  "Christmas market": "christmas-market",
+  Event: "event",
+  "Food stall": "food-stall",
+  "Landmark / architecture": "landmark",
+  "Landmark / neighborhood": "landmark",
+  "Library / palace": "library",
+  Market: "market",
+  "Market / food stall": "food-stall",
+  Museum: "museum",
+  "Museum / attraction": "museum",
+  "Museum / palace": "museum",
+  Neighborhood: "neighborhood",
+  "Neighborhood / square": "square",
+  Palace: "palace",
+  "Palace / complex": "palace",
+  "Park / garden": "park",
+  Restaurant: "restaurant",
+  Shop: "shop",
+  "Shop / village": "shop",
+  Square: "square",
+  Viewpoint: "viewpoint",
+  "Village / viewpoint": "viewpoint",
+};
+
+test("every category has a drawn icon", () => {
+  for (const id of Object.keys(CATEGORIES)) {
+    assert.equal(existsSync(join(root, "assets/icons", `${id}.png`)), true, id);
+  }
+});
+
+test("stand-in places keep their labels and have no coordinates", () => {
+  const places = standin.places.map((raw, index) => normalizePlace(raw, index));
+  assert.equal(places.length, 44);
+  const counts = {};
+  for (const place of places) {
+    counts[place.city] = (counts[place.city] || 0) + 1;
+    assert.equal(place.lat, null);
+    assert.equal(place.lng, null);
+    assert.equal(hasLocation(place), false);
+    assert.equal(JSON.stringify(place).includes("48.2082"), false);
+    assert.equal(place.identifiedName, null);
+    assert.equal(place.identificationConfidence, null);
+  }
+  assert.deepEqual(counts, {
+    Vienna: 28,
+    Salzburg: 9,
+    Hallstatt: 5,
+    "St. Gilgen": 1,
+    Wattens: 1,
+  });
+  const unnamed = places.filter((place) => place.label.startsWith("Unnamed"));
+  assert.equal(unnamed.length, 13);
+  const central = places.find((place) => place.label === "Café Central");
+  assert.equal(central.originalType, "Café");
+  assert.equal(central.category, "cafe");
+  assert.equal(central.label, standin.places[2].Place);
+});
+
+test("every sheet Type maps to one category", () => {
+  const seen = new Set(standin.places.map((place) => place.Type));
+  assert.deepEqual([...seen].sort(), Object.keys(EXPECTED_CATEGORY).sort());
+  for (const [type, category] of Object.entries(EXPECTED_CATEGORY)) {
+    assert.equal(categoryFor(type), category, type);
+  }
+  assert.equal(resolveCategory("park", "Museum"), "park");
+  assert.equal(resolveCategory("not-a-category", "Museum"), "museum");
+  assert.equal(resolveCategory("Christmas market", "Market / food stall"), "christmas-market");
+  assert.equal(resolveCategory("food stall", "Shop"), "food-stall");
+  assert.equal(resolveCategory("church/cathedral", "Attraction"), "cathedral");
+  assert.equal(resolveCategory("activity/tour", "Event"), "activity");
+  assert.equal(categoryFor("something new"), "other");
+});
+
+test("nested enriched file pins 42 places and leaves two unknown", () => {
+  const data = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const places = data.places.map((raw, index) => normalizePlace(raw, index));
+  assert.equal(places.length, 44);
+  const located = places.filter((place) => hasLocation(place));
+  assert.equal(located.length, 42);
+  const unpinned = places.filter((place) => !hasLocation(place));
+  assert.deepEqual(unpinned.map((place) => [place.number, place.label]), [
+    [26, "Unnamed lakeside restaurant"],
+    [27, "Unnamed souvenir market, city center"],
+  ]);
+  for (const place of places) {
+    assert.ok(CATEGORIES[place.category], `${place.number} ${place.category}`);
+    assert.equal(place.label, data.places[place.number - 1].original.Place);
+    for (const camera of Object.values(CITY_CAMERAS)) {
+      assert.ok(!(place.lat === camera.lat && place.lng === camera.lng), place.label);
+    }
+  }
+
+  const stall = places.find((place) => place.number === 2);
+  assert.equal(stall.category, "christmas-market");
+  assert.equal(stall.originalType, "Market / food stall");
+  assert.equal(stall.city, "Vienna");
+  assert.match(stall.hours, /10:00/);
+  assert.match(stall.hoursSeasonal, /14 Nov/);
+  assert.match(stall.identifiedName, /Altwiener/);
+  assert.equal(stall.identificationConfidence, "high");
+  const stallHtml = placeCardHtml(stall, { listBanner: false });
+  assert.match(stallHtml, /<h3>Unnamed market stall in the city center<\/h3>/);
+  assert.match(stallHtml, /Altwiener/);
+  assert.match(stallHtml, /high/);
+
+  const belvedere = places.find((place) => place.number === 6);
+  assert.match(belvedere.description, /Baroque palace/);
+  assert.match(belvedere.highlights, /The Kiss/);
+  assert.match(belvedere.hours, /9:00/);
+  assert.equal(belvedere.reservationNeeded, "recommended");
+  assert.equal(safeHttpUrl(belvedere.bookingLink), "https://www.belvedere.at/en/tickets");
+  assert.ok(belvedere.sourceUrls.some((url) => url.includes("belvedere.at")));
+  const belvedereHtml = placeCardHtml(belvedere, { listBanner: false });
+  assert.match(belvedereHtml, /<h3>Belvedere Palace and Museum/);
+  assert.match(belvedereHtml, /Klimt/);
+  assert.match(belvedereHtml, /belvedere\.at\/en\/tickets/);
+  assert.doesNotMatch(belvedereHtml, /n\/a \(named in input\)/);
+  const hiddenCredits = placeCardHtml(belvedere, { hideCredits: true });
+  assert.doesNotMatch(hiddenCredits, /<dt>Sources<\/dt>/);
+  assert.doesNotMatch(hiddenCredits, /Chloe Nguyen|Quang Vinh|youtube/i);
+  assert.match(hiddenCredits, /What they did/);
+  assert.match(hiddenCredits, /belvedere\.at\/en\/tickets/);
+  assert.doesNotMatch(hiddenCredits, /seen in both videos/);
+  assert.match(hiddenCredits, /Klimt(?:'|&#39;)s The Kiss;/);
+
+  const unverified = places.find((place) => place.number === 27);
+  const unverifiedHtml = placeCardHtml(unverified, { listBanner: false });
+  assert.match(unverifiedHtml, /<h3>Unnamed souvenir market, city center<\/h3>/);
+  assert.match(unverifiedHtml, /unverified/);
+  assert.match(unverifiedHtml, /· low/);
+  assert.doesNotMatch(unverifiedHtml, /<h3>[^<]*unverified/);
+  assert.match(unverifiedHtml, /location unknown/);
+});
+
+test("displayed text drops video and vlogger phrases and keeps the place fact", () => {
+  const cases = [
+    ["Klimt's The Kiss (seen in both videos)", "Klimt's The Kiss"],
+    ["Christmas lights in winter (as filmed in Video 1)", "Christmas lights in winter"],
+    [
+      "Baked potato stall (classic potato with garlic-and-chive sauce, as eaten in Video 1)",
+      "Baked potato stall (classic potato with garlic-and-chive sauce)",
+    ],
+    ["very popular (Video 1 found it booked out until 7 Dec)", "very popular (booked out until 7 Dec)"],
+    [
+      "Site offered online reservations before the closure; Video 1 could not get in (booked through 7 Dec). Booking channel after the reopening not yet published.",
+      "Site offered online reservations before the closure (booked through 7 Dec). Booking channel after the reopening not yet published.",
+    ],
+    [
+      "Moncler's Vienna boutique on the luxury shopping street Kohlmarkt, where Chloe bought a warm jacket.",
+      "Moncler's Vienna boutique on the luxury shopping street Kohlmarkt.",
+    ],
+    ["homemade pasta (Video 1)", "homemade pasta"],
+    [
+      "carousel and illuminated decorations (Video 1 saw the carousel, floating heart and ice rink)",
+      "carousel and illuminated decorations (floating heart and ice rink)",
+    ],
+    ["warm refuge in winter (Video 1 rated it ~4/10)", "warm refuge in winter"],
+    [
+      "changing special exhibitions (Video 1 saw a Johann Strauss bicentenary display)",
+      "changing special exhibitions (a Johann Strauss bicentenary display)",
+    ],
+    [
+      "children's workshop yurt; Video 1 also saw a mini farm and had roast chestnuts and mulled wine",
+      "children's workshop yurt; a mini farm, roast chestnuts and mulled wine",
+    ],
+    [
+      "Reservations by phone (+43 1 512 61 77); Video 1 found it fully booked for December.",
+      "Reservations by phone (+43 1 512 61 77); fully booked for December.",
+    ],
+    ["Demel Kaiserschmarrn (150 g portion; Video 1)", "Demel Kaiserschmarrn (150 g portion)"],
+    ["Wiener schnitzel (Video 1, ~7/10)", "Wiener schnitzel"],
+    [
+      "Wiener schnitzel with potatoes, cranberry jam, and lemon; Chloe rated it about 7/10. Restaurant not named.",
+      "Wiener schnitzel with potatoes, cranberry jam, and lemon. Restaurant not named.",
+    ],
+    [
+      "Salzburg Airport W. A. Mozart, the city's airport west of the centre, where Video 2 began (arriving from Istanbul).",
+      "Salzburg Airport W. A. Mozart, the city's airport west of the centre (arriving from Istanbul).",
+    ],
+    ["narrow lanes (Video 2 found it crowded)", "narrow lanes (crowded)"],
+    [
+      "The parish figure is used here. Video 2 found the ossuary closed that day.",
+      "The parish figure is used here. The ossuary closed that day.",
+    ],
+    [
+      "Unidentified lakeside restaurant in Hallstatt where Video 2 had lunch (fish, salad, fish soup).",
+      "Unidentified lakeside restaurant in Hallstatt (fish, salad, fish soup).",
+    ],
+    ["near the cathedral (Video 2).", "near the cathedral."],
+    [
+      "Mozart documents (Video 2 saw the piano area and his handwriting)",
+      "Mozart documents (the piano area and his handwriting)",
+    ],
+    [
+      "entrance (Video 2); ask for your language at the desk (Video 2 found a Vietnamese segment)",
+      "entrance; ask for your language at the desk",
+    ],
+    ["Palace apartments (no filming inside, Video 2)", "Palace apartments (no filming inside)"],
+    [
+      'The voiceover never says "St. Gilgen"; the official video description lists it, and the details match.',
+      "",
+    ],
+    [
+      "The square is not named in the video; it is identified from the giant public chess set.",
+      "It is identified from the giant public chess set.",
+    ],
+    [
+      "The bridge is not named in the video; this is Salzburg's well-known love-lock bridge.",
+      "This is Salzburg's well-known love-lock bridge.",
+    ],
+    [
+      "Found the same pancake dessert from the start of the video (Kaiserschmarrn-style) next to a church.",
+      "Found the same pancake dessert (Kaiserschmarrn-style) next to a church.",
+    ],
+    ["or the National Library in this video.", "or the National Library."],
+    ["cone (prices on the sign as filmed in 2025)", "cone (prices on the sign)"],
+  ];
+  for (const [input, expected] of cases) {
+    assert.equal(stripVideoMentions(input), expected, input);
+  }
+  assert.equal(stripVideoMentions("unknown"), "unknown");
+});
+
+test("citation leftovers on the Rathausplatz and Karlsplatz cards read as place facts", () => {
+  const data = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const places = data.places.map((raw, index) => normalizePlace(raw, index));
+  const rathaus = places.find((place) => place.number === 7);
+  const advent = places.find((place) => place.number === 12);
+  const hallstatt = places.find((place) => place.number === 22);
+  const dessert = places.find((place) => place.number === 36);
+  assert.match(rathaus.highlights, /Video 1 saw the carousel/);
+  assert.match(advent.highlights, /Video 1 also saw/);
+  assert.equal(
+    stripVideoMentions(rathaus.highlights),
+    "Ice skating between the Burgtheater and City Hall; carousel and illuminated decorations (floating heart and ice rink)",
+  );
+  assert.equal(
+    stripVideoMentions(advent.highlights),
+    "About 80 craft exhibitors; live music, walking acts and light shows; children's workshop yurt; a mini farm, roast chestnuts and mulled wine",
+  );
+  assert.equal(
+    stripVideoMentions(hallstatt.highlights),
+    "Holy Trinity column; historic salt-trader houses; narrow lanes (crowded)",
+  );
+  assert.equal(
+    stripVideoMentions(dessert.highlights),
+    "Kaiserschmarrn small 150 g / large 250 g in a cone (prices on the sign)",
+  );
+  assert.equal(
+    stripVideoMentions("Filmed the padlocks; filming was allowed. Filming is not allowed inside."),
+    "Filmed the padlocks; filming was allowed. Filming is not allowed inside.",
+  );
+});
+
+test("missing enriched fields stay unknown and partial coordinates are dropped", () => {
+  const place = normalizePlace({
+    label: "Example place",
+    originalType: "Café",
+    city: "Vienna",
+    lat: 48.2,
+  }, 0);
+  assert.equal(place.lat, null);
+  assert.equal(place.lng, null);
+  assert.equal(hoursText(place), "unknown");
+  assert.equal(displayField(place.description), "unknown");
+  assert.equal(displayField(place.highlights), "unknown");
+  assert.equal(displayField(place.myNotes), "unknown");
+  assert.equal(reservationText(place.reservationNeeded), "unknown");
+  assert.equal(safeHttpUrl(place.bookingLink), null);
+
+  const full = normalizePlace({
+    label: "Example place",
+    originalType: "Museum",
+    city: "Vienna",
+    country: "Austria",
+    lat: 48.21,
+    lng: 16.37,
+    hours: "09:00-18:00",
+    hoursSeasonal: "closed Tuesdays",
+    description: "A real description",
+    highlights: ["One", "Two"],
+    myNotes: "Go early",
+    reservationNeeded: "Recommended",
+    bookingLink: "https://example.com/book",
+    sourceUrls: ["https://example.com/source"],
+    identifiedName: null,
+  }, 0);
+  assert.equal(hasLocation(full), true);
+  assert.equal(hoursText(full), "09:00-18:00 · Seasonal: closed Tuesdays");
+  assert.equal(displayField(full.highlights), "One, Two");
+  assert.equal(reservationText(full.reservationNeeded), "recommended");
+  assert.equal(safeHttpUrl(full.bookingLink), "https://example.com/book");
+});
+
+test("popup shows every requested field, including unknown", () => {
+  const raw = standin.places.find((place) => place.Place === "Café Central");
+  const place = normalizePlace(raw, 0);
+  const html = placeCardHtml(place, { listBanner: true });
+  assert.match(html, /Café Central/);
+  assert.match(html, /No place has coordinates yet/);
+  assert.match(html, /location unknown/);
+  for (const label of ["Description", "Highlights", "Hours", "Notes", "Reservation needed", "Booking link"]) {
+    assert.match(html, new RegExp(`<dt>${label}</dt><dd class="unknown">unknown</dd>`));
+  }
+  assert.match(html, /Only stood outside/);
+  assert.doesNotMatch(html, /48\.2082/);
+  assert.equal(html.includes(String(CITY_CAMERAS.Vienna.lat)), false);
+
+  const booked = normalizePlace({
+    label: "Named <cafe>",
+    originalType: "Café",
+    city: "Vienna",
+    bookingLink: "https://example.com/book",
+    hours: "08:00-12:00",
+  }, 0);
+  const bookedHtml = placeCardHtml(booked, { listBanner: false });
+  assert.match(bookedHtml, /Named &lt;cafe&gt;/);
+  assert.match(bookedHtml, /href="https:\/\/example.com\/book"/);
+  assert.match(bookedHtml, /08:00-12:00/);
+  assert.doesNotMatch(bookedHtml, /No place has coordinates yet/);
+});
+
+test("city switcher order follows the data, with new cities after the known list", () => {
+  const places = standin.places.map((raw, index) => normalizePlace(raw, index));
+  assert.deepEqual(orderedCities(places), ["Vienna", "Salzburg", "Hallstatt", "St. Gilgen", "Wattens"]);
+  assert.deepEqual(orderedCities([
+    { city: "Graz" },
+    { city: "Vienna" },
+    { city: "Linz" },
+    { city: "Hallstatt" },
+  ]), ["Vienna", "Hallstatt", "Graz", "Linz"]);
+});
+
+test("duration formatting accepts seconds from OpenRouteService", () => {
+  assert.equal(formatDuration("600s"), "10 min");
+  assert.equal(formatDuration(600), "10 min");
+  assert.equal(formatDuration(null), "unknown");
+});
+
+test("travel times stay off without a key and do not call the network", async () => {
+  let calls = 0;
+  const fetchImpl = async () => {
+    calls += 1;
+    throw new Error("should not be called");
+  };
+  const places = [
+    { lat: 48.21, lng: 16.37 },
+    { lat: 48.2, lng: 16.36 },
+  ];
+  const missing = await planTravelTimes(places, "", fetchImpl);
+  assert.equal(missing.status, "missing-key");
+  assert.equal(calls, 0);
+  const blank = await planTravelTimes(places, "   ", fetchImpl);
+  assert.equal(blank.status, "missing-key");
+  const unlocated = await planTravelTimes(
+    [{ lat: 48.21, lng: 16.37 }, { lat: null, lng: null }],
+    "test-key",
+    fetchImpl,
+  );
+  assert.equal(unlocated.status, "missing-location");
+  assert.equal(calls, 0);
+});
+
+test("a key requests OpenRouteService walking and driving, not transit", async () => {
+  const calls = [];
+  const fetchImpl = async (url, options) => {
+    calls.push({ url, options, body: JSON.parse(options.body) });
+    const profile = url.includes("foot-walking") ? "foot" : "car";
+    return {
+      ok: true,
+      status: 200,
+      async json() {
+        return {
+          features: [{
+            properties: { summary: { duration: 600, distance: 1200 } },
+            geometry: {
+              coordinates: profile === "foot"
+                ? [[16.37, 48.21], [16.36, 48.2], [16.35, 48.19]]
+                : [[16.37, 48.21], [16.35, 48.19]],
+            },
+          }],
+        };
+      },
+      async text() {
+        return "";
+      },
+    };
+  };
+  const places = [
+    { lat: 48.21, lng: 16.37 },
+    { lat: 48.2, lng: 16.36 },
+    { lat: 48.19, lng: 16.35 },
+  ];
+  const result = await planTravelTimes(places, "test-key", fetchImpl);
+  assert.equal(result.status, "ok");
+  assert.deepEqual(result.times.map((item) => item.mode), ["WALK", "DRIVE"]);
+  assert.equal(result.times.every((item) => item.ok), true);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, "https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson");
+  assert.equal(calls[1].url, "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson");
+  assert.deepEqual(calls[0].body.coordinates, [
+    [16.37, 48.21],
+    [16.36, 48.2],
+    [16.35, 48.19],
+  ]);
+  assert.equal(calls[0].options.headers.Authorization, "test-key");
+  assert.equal(calls[0].options.headers.Authorization.startsWith("Bearer"), false);
+  assert.equal(calls.some((call) => call.url.includes("api.openrouteservice.org")), false);
+  assert.equal(result.times.some((item) => item.mode === "TRANSIT"), false);
+  assert.deepEqual(result.times[0].line, [
+    [48.21, 16.37],
+    [48.2, 16.36],
+    [48.19, 16.35],
+  ]);
+  assert.equal(result.times[0].duration, 600);
+  assert.equal(result.times[0].distanceMeters, 1200);
+});

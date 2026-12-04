@@ -1,0 +1,2759 @@
+{
+  "meta": {
+    "generated": "2026-12-03",
+    "category_set": [
+      "museum",
+      "palace",
+      "cafe",
+      "restaurant",
+      "food stall",
+      "shop",
+      "Christmas market",
+      "market",
+      "park",
+      "viewpoint",
+      "landmark",
+      "church/cathedral",
+      "square",
+      "neighborhood",
+      "bridge",
+      "airport",
+      "activity/tour",
+      "event"
+    ],
+    "count": 44,
+    "source_file": "/workspace/trip-map/data/Trip plan - combined.xlsx",
+    "note": "'unknown' = not found in a real source; 'n/a' = not applicable (e.g. public square)."
+  },
+  "places": [
+    {
+      "#": 1,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 1,
+        "Place": "Innere Stadt (city center)",
+        "Type": "Neighborhood",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Wandered the center streets with no fixed plan.",
+        "Video timestamp": "~0:32",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": "Related walk in Video 2 (Opera House / city center at night).",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "neighborhood",
+      "coordinates": {
+        "lat": 48.2100072,
+        "lng": 16.3697034,
+        "note": "Centroid of the Innere Stadt (1st district) boundary from OSM/Nominatim; area, not a point.",
+        "source": "https://www.openstreetmap.org/relation/1990592"
+      },
+      "address": {
+        "value": "Innere Stadt, 1010 Wien",
+        "source": "https://www.openstreetmap.org/relation/1990592"
+      },
+      "hours": {
+        "value": "n/a (public district, no opening hours)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.openstreetmap.org/relation/1990592"
+      },
+      "description": {
+        "value": "Innere Stadt is Vienna's 1st district (postcode 1010), the historic city centre where many of the trip's sights are.",
+        "source": "https://www.openstreetmap.org/relation/1990592"
+      },
+      "highlights": {
+        "value": "Walkable old-town streets; Christmas lights in winter (as filmed in Video 1)",
+        "source": "https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Public district.",
+        "source": "https://www.openstreetmap.org/relation/1990592"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 2,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 2,
+        "Place": "Unnamed market stall in the city center",
+        "Type": "Market / food stall",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Bought a silver-and-pink set and a baked potato with garlic-and-chive sauce and dried chili. Stall not named.",
+        "Video timestamp": "~2:20",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Altwiener Christkindlmarkt (Freyung) – baked-potato stall inside the market (stall's own name not shown beyond a 'Baked Potatoes' sign)",
+      "identification_confidence": "high",
+      "identification_evidence": "V1 ~2:27–2:30: on-screen title card 'Altwiener Christkindlmarkt, Freyung 1010 Wien, Austria' and market gate sign 'Altwiener Christkindlmarkt'; ~2:41–2:50 stall sign 'BAKED POTATOES' with menu (Der Einfache, Klassiker, Wiener Original, Vampir, Trüffelliebe). Frames: /workspace/trip-map/research/frames/p02_v1/f_013.jpg, f_014.jpg, f_022.jpg, f_024.jpg (zoom: /workspace/trip-map/research/frames/zoom_p02.jpg). Market = high; individual stall business name = not shown.",
+      "logger_identification_note": "",
+      "category": "Christmas market",
+      "coordinates": {
+        "lat": 48.211615,
+        "lng": 16.3651926,
+        "note": "Freyung square (where the market is held), OSM/Nominatim. Stall position within the market unknown.",
+        "source": "https://www.openstreetmap.org/way/1477623607"
+      },
+      "address": {
+        "value": "Freyung, 1010 Wien",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "hours": {
+        "value": "10:00–21:00 daily",
+        "seasonal_dates": "14 Nov – 23 Dec 2026",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "description": {
+        "value": "The Altwiener Christkindlmarkt is a traditional Christmas market on the Freyung square in Vienna's 1st district (39th edition in 2026, 57 stalls incl. 16 food stalls).",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "highlights": {
+        "value": "Baked potato stall (classic potato with garlic-and-chive sauce, as eaten in Video 1); traditional market stalls",
+        "source": "https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Open-air market; no tickets listed on the city's market page.",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 3,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 3,
+        "Place": "Café Central",
+        "Type": "Café",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Only stood outside. Booked through December 7, so they didn't get in.",
+        "Video timestamp": "~3:29",
+        "Certainty": "Went to, didn't get in",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "cafe",
+      "coordinates": {
+        "lat": 48.2103671,
+        "lng": 16.3653873,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/319734659"
+      },
+      "address": {
+        "value": "Palais Ferstel, Herrengasse 14 (corner Herrengasse/Strauchgasse), 1010 Wien",
+        "source": "https://www.ots.at/presseaussendung/OTM_20261126_OTM0004/1012-pressegespraech-caf-central-feiert-wiedereroeffnung-nach-renovierung ; https://www.cafecentral.wien/en/"
+      },
+      "hours": {
+        "value": "unknown (closed for renovation since 16 Mar 2026; reopening announced for 10 Dec 2026 – post-reopening hours not yet published)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.cafecentral.wien/en/ ; https://www.ots.at/presseaussendung/OTM_20261126_OTM0004/1012-pressegespraech-caf-central-feiert-wiedereroeffnung-nach-renovierung"
+      },
+      "description": {
+        "value": "Historic Viennese coffeehouse in Palais Ferstel, celebrating 150 years; it closed on 16 March 2026 for a full renovation and reopens on 10 December 2026.",
+        "source": "https://www.cafecentral.wien/en/ ; https://www.ots.at/presseaussendung/OTM_20261126_OTM0004/1012-pressegespraech-caf-central-feiert-wiedereroeffnung-nach-renovierung"
+      },
+      "highlights": {
+        "value": "Classic coffeehouse in Palais Ferstel; very popular (Video 1 found it booked out until 7 Dec); during renovation the pop-up DECENTRAL (Freyung 3/1) served its pastries",
+        "source": "https://www.cafecentral.wien/en/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Site offered online reservations before the closure; Video 1 could not get in (booked through 7 Dec). Booking channel after the reopening not yet published.",
+        "source": "https://www.cafecentral.wien/en/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "",
+        "source": "https://www.cafecentral.wien/en/"
+      },
+      "notes": "",
+      "gaps": [
+        "hours",
+        "booking_link"
+      ]
+    },
+    {
+      "#": 4,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 4,
+        "Place": "Unnamed clothing store",
+        "Type": "Shop",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Bought a jacket to keep warm. Store not named.",
+        "Video timestamp": "~4:23",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Moncler Wien (Kohlmarkt 8–10)",
+      "identification_confidence": "high",
+      "identification_evidence": "V1 ~4:30–4:35: on-screen title card 'Moncler Wien, Kohlmarkt 8/10, 1010 Wien, Austria' while she tries on the jacket in the store. Frames: /workspace/trip-map/research/frames/p04_v1/f_011.jpg, f_012.jpg (zoom: /workspace/trip-map/research/frames/zoom_p04_p05.jpg).",
+      "logger_identification_note": "",
+      "category": "shop",
+      "coordinates": {
+        "lat": 48.2088681,
+        "lng": 16.367473,
+        "note": "Address point Kohlmarkt 8-10 (OSM); the store itself is not mapped as a separate POI.",
+        "source": "https://www.openstreetmap.org/node/567066395"
+      },
+      "address": {
+        "value": "Kohlmarkt 8-10, 1010 Wien",
+        "source": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10"
+      },
+      "hours": {
+        "value": "Mon–Fri 10:00–19:00; Sat 10:00–18:00; Sun closed",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10"
+      },
+      "description": {
+        "value": "Moncler's Vienna boutique on the luxury shopping street Kohlmarkt, where Chloe bought a warm jacket.",
+        "source": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10 ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "highlights": {
+        "value": "Store offers click-and-reserve and appointment booking",
+        "source": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Walk-in store; optional appointments.",
+        "source": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10"
+      },
+      "booking": {
+        "link": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10",
+        "note": "",
+        "source": "https://www.moncler.com/en-us/storelocator/austria/wien/kohlmarkt-8-10"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 5,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 5,
+        "Place": "Unnamed Italian restaurant",
+        "Type": "Restaurant",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Homemade pasta for dinner. Restaurant not named.",
+        "Video timestamp": "~5:09",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "L'Osteria Wien Bräunerstraße",
+      "identification_confidence": "high",
+      "identification_evidence": "V1 ~5:15–5:20: on-screen title card \"L'Osteria Wien Bräunerstraße, Bräunerstraße 11, 1010 Wien, Austria\" during the pasta dinner. Frames: /workspace/trip-map/research/frames/p05_v1/f_010.jpg, f_011.jpg (zoom: /workspace/trip-map/research/frames/zoom_p04_p05.jpg).",
+      "logger_identification_note": "",
+      "category": "restaurant",
+      "coordinates": {
+        "lat": 48.207097,
+        "lng": 16.368399,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/3002971607"
+      },
+      "address": {
+        "value": "Bräunerstraße 11, 1010 Wien",
+        "source": "https://losteria.net/at/restaurants/restaurant/wien-braeunerstrasse/"
+      },
+      "hours": {
+        "value": "Mon–Wed & Sun 11:00–23:00; Thu–Sat 11:00–24:00",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://losteria.net/at/restaurants/restaurant/wien-braeunerstrasse/"
+      },
+      "description": {
+        "value": "Branch of the L'Osteria Italian restaurant chain in Vienna's centre, serving pizza, pasta and weekly pasta specials.",
+        "source": "https://losteria.net/at/restaurants/restaurant/wien-braeunerstrasse/"
+      },
+      "highlights": {
+        "value": "Very large shareable pizzas; homemade pasta (Video 1)",
+        "source": "https://losteria.net/at/restaurants/restaurant/wien-braeunerstrasse/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "Online reservation offered, but the site does not say whether it is needed.",
+        "source": "https://losteria.net/at/restaurants/restaurant/wien-braeunerstrasse/"
+      },
+      "booking": {
+        "link": "https://services.gastronovi.com/restaurants/83238/reservierung/widget?entry=reservation#1",
+        "note": "",
+        "source": "https://losteria.net/at/restaurants/restaurant/wien-braeunerstrasse/ (reservation link on the official branch page)"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed"
+      ]
+    },
+    {
+      "#": 6,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 6,
+        "Place": "Belvedere Palace and Museum (Upper Belvedere, gardens, Lower Belvedere)",
+        "Type": "Museum / palace",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Upper Belvedere mainly for Klimt's The Kiss; walked the gardens; Lower Belvedere had a temporary French Impressionist show. Nearly spent the whole day here.",
+        "Video timestamp": "~6:08",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": "Yes — also visited in Video 2 (Quang Vinh).",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "palace",
+      "coordinates": {
+        "lat": 48.1915415,
+        "lng": 16.3808882,
+        "note": "Upper Belvedere building (OSM). Lower Belvedere: 48.1968, 16.3809 (OSM way/491136368 tram/rail stop 'Unteres Belvedere', Rennweg). Gardens: OSM relation/7000697 (48.19283, 16.38063).",
+        "source": "https://www.openstreetmap.org/way/5887599"
+      },
+      "address": {
+        "value": "Upper Belvedere: Prinz-Eugen-Straße 27, 1030 Wien; Lower Belvedere: Rennweg 6, 1030 Wien",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "hours": {
+        "value": "Upper Belvedere daily 9:00–18:00; Lower Belvedere daily 10:00–18:00. Holidays 2026: Upper 19 Dec 2026–3 Jan 2027 9:00–19:00; 24 Dec Upper 9:00–14:00, Lower 10:00–14:00",
+        "seasonal_dates": "",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "description": {
+        "value": "Baroque palace complex: the Upper Belvedere shows 800 years of art history with masterpieces by Klimt, Schiele and others; the Lower Belvedere, Prince Eugene's former residential palace, hosts exhibitions.",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "highlights": {
+        "value": "Klimt's The Kiss (seen in both videos); Baroque gardens; 2-in-1 ticket for Upper + Lower (EUR 32 at the time of writing)",
+        "source": "https://www.belvedere.at/en/visit ; https://www.youtube.com/watch?v=9tysWu4Hv-c ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Upper/Lower Belvedere visits need a time-slot ticket, bought online or at the ticket office subject to availability.",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "booking": {
+        "link": "https://www.belvedere.at/en/tickets",
+        "note": "",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 7,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 7,
+        "Place": "Rathausplatz Christmas Market (in front of Vienna City Hall)",
+        "Type": "Christmas market",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Hot dogs and a simple pasta with mushrooms and ham; bought a hat. Saw the carousel, floating heart, and ice rink (didn't skate). First hot dog is probably here but not stated outright.",
+        "Video timestamp": "~11:44",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "Christmas market",
+      "coordinates": {
+        "lat": 48.2107049,
+        "lng": 16.3589982,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/29143417"
+      },
+      "address": {
+        "value": "Rathausplatz, 1010 Wien",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "hours": {
+        "value": "Daily 10:00–22:00; 24 Dec 10:00–18:30",
+        "seasonal_dates": "13 Nov – 26 Dec 2026",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.christkindlmarkt.at/en/ ; https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "description": {
+        "value": "The Vienna Christmas Market (Wiener Christkindlmarkt) on Rathausplatz in front of City Hall is billed as one of Europe's biggest and most beautiful Christmas markets (97 stalls in 2026).",
+        "source": "https://www.christkindlmarkt.at/en/ ; https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "highlights": {
+        "value": "Ice skating between the Burgtheater and City Hall; carousel and illuminated decorations (Video 1 saw the carousel, floating heart and ice rink)",
+        "source": "https://www.christkindlmarkt.at/en/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Open-air market; no tickets listed.",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "christkindlmarkt.at also lists a second period '13 Nov 2026 – 6 Jan 2027, daily 10–22, 24 Dec 10–18:30, 31 Dec closed' without labelling it (probably the ice rink); the market dates above match the City of Vienna list.",
+      "gaps": []
+    },
+    {
+      "#": 8,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 8,
+        "Place": "Butterfly House (Schmetterlinghaus), Burggarten",
+        "Type": "Attraction",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Went because it was warm; few butterflies, rated about 4/10.",
+        "Video timestamp": "~15:33",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "museum",
+      "coordinates": {
+        "lat": 48.2054592,
+        "lng": 16.3664449,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/394053170"
+      },
+      "address": {
+        "value": "Burggarten / Palmenhaus, 1010 Wien",
+        "source": "https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/schmetterlingshaus-357456"
+      },
+      "hours": {
+        "value": "Nov–Mar daily (incl. holidays) 10:00–15:45; Apr–Oct daily 10:00–17:45",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.schmetterlinghaus.at/%C3%B6ffnungszeiten"
+      },
+      "description": {
+        "value": "Tropical butterfly house in the Art Nouveau palm house at the edge of the Burggarten, with around 500 free-flying butterflies all year.",
+        "source": "https://www.schmetterlinghaus.at/"
+      },
+      "highlights": {
+        "value": "Free-flying butterflies among waterfalls and exotic plants; warm refuge in winter (Video 1 rated it ~4/10)",
+        "source": "https://www.schmetterlinghaus.at/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://www.schmetterlinghaus.at/"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "",
+        "source": "https://www.schmetterlinghaus.at/"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed",
+        "booking_link"
+      ]
+    },
+    {
+      "#": 9,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 9,
+        "Place": "Burggarten",
+        "Type": "Park / garden",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Walked the garden around the butterfly house; said it's nicer outside winter.",
+        "Video timestamp": "~15:33",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "park",
+      "coordinates": {
+        "lat": 48.2043836,
+        "lng": 16.3659316,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/8063831"
+      },
+      "address": {
+        "value": "Burggarten, 1010 Wien",
+        "source": "https://www.openstreetmap.org/way/8063831"
+      },
+      "hours": {
+        "value": "1 Apr–31 Oct 6:00–22:00; 1 Nov–31 Mar 7:00–17:30 (opens by 8:00 at the latest after snowfall)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+      },
+      "description": {
+        "value": "Former imperial private garden behind the Hofburg, laid out in 1818/1819 and opened to the public after the monarchy; now one of the most popular parks in the city centre.",
+        "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+      },
+      "highlights": {
+        "value": "Mozart monument (1896); palm house with butterfly house and café; Franz Joseph monument",
+        "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Public park; dogs not allowed.",
+        "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 10,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 10,
+        "Place": "Austrian National Library, State Hall (Prunksaal), Hofburg",
+        "Type": "Library / palace",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Saw the frescoed ceilings and a Johann Strauss bicentenary display of letters and manuscripts.",
+        "Video timestamp": "~17:16",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": "Related: Video 2 walked the Hofburg complex and pointed out the library, but did not clearly go inside.",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "museum",
+      "coordinates": {
+        "lat": 48.206168,
+        "lng": 16.366691,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/1334741420"
+      },
+      "address": {
+        "value": "Prunksaal, Josefsplatz 1, 1010 Wien",
+        "source": "https://www.onb.ac.at/en/museums/state-hall"
+      },
+      "hours": {
+        "value": "Oct–May: Mon closed; Tue–Wed 9:00–18:00; Thu 9:00–21:00; Fri–Sun 9:00–18:00. Jun–Sep: daily 9:00–18:00, Thu to 21:00. Dec 2026 also open Mondays 9:00–18:00; 24 Dec 9:00–15:00; 31 Dec 9:00–18:00",
+        "seasonal_dates": "",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.onb.ac.at/museen/prunksaal/oeffnungszeiten"
+      },
+      "description": {
+        "value": "Baroque State Hall of the Austrian National Library, built in the 18th century as the court library: almost 80 m long and 20 m high, with a frescoed dome and about 200,000 historical books.",
+        "source": "https://www.onb.ac.at/en/museums/state-hall"
+      },
+      "highlights": {
+        "value": "Frescoed dome; four Venetian globes over 1 m across; changing special exhibitions (Video 1 saw a Johann Strauss bicentenary display)",
+        "source": "https://www.onb.ac.at/en/museums/state-hall ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://www.onb.ac.at/museen/prunksaal"
+      },
+      "booking": {
+        "link": "https://ticket.onb.ac.at/museen",
+        "note": "",
+        "source": "https://www.onb.ac.at/museen/prunksaal"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed"
+      ]
+    },
+    {
+      "#": 11,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 11,
+        "Place": "Café Schwarzenberg",
+        "Type": "Café",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Einspänner, Wiener Melange, and Kaiserschmarrn with plum compote.",
+        "Video timestamp": "~19:50",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "cafe",
+      "coordinates": {
+        "lat": 48.2018516,
+        "lng": 16.3739176,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/526684626"
+      },
+      "address": {
+        "value": "Kärntner Ring 17, 1010 Wien",
+        "source": "https://www.cafe-schwarzenberg.at/"
+      },
+      "hours": {
+        "value": "Mon–Fri 7:30–23:30; Sat–Sun 8:30–23:30. Holidays: 24 Dec 2026 8:00–16:00; 25–30 Dec 8:00–23:30; 31 Dec 8:00–22:30; 1 Jan 2027 10:00–23:30; 2–6 Jan 8:00–23:30",
+        "seasonal_dates": "",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.cafe-schwarzenberg.at/"
+      },
+      "description": {
+        "value": "Vienna's oldest Ringstrasse café, open since 1861, serving coffee, Viennese pastries and dishes.",
+        "source": "https://www.cafe-schwarzenberg.at/"
+      },
+      "highlights": {
+        "value": "Einspänner, Wiener Melange and Kaiserschmarrn with plum compote (Video 1); summer terrace (Schanigarten); concerts, readings, jazz evenings",
+        "source": "https://www.cafe-schwarzenberg.at/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://www.cafe-schwarzenberg.at/"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "",
+        "source": "https://www.cafe-schwarzenberg.at/"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed",
+        "booking_link"
+      ]
+    },
+    {
+      "#": 12,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 12,
+        "Place": "Art Advent Christmas Market, Karlsplatz",
+        "Type": "Christmas market",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Calmer and more local than Rathausplatz, with a mini farm and handicrafts. Roast chestnuts and mulled wine, better and cheaper than before.",
+        "Video timestamp": "~24:36",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "Christmas market",
+      "coordinates": {
+        "lat": 48.1993595,
+        "lng": 16.3708027,
+        "note": "Resselpark at Karlsplatz (where the market is held, in front of the Karlskirche), OSM/Nominatim.",
+        "source": "https://www.openstreetmap.org/way/28151223"
+      },
+      "address": {
+        "value": "Karlsplatz / Resselpark (in front of the Karlskirche), 1040 Wien",
+        "source": "https://www.wien.gv.at/veranstaltungen/art-advent-karlsplatz ; https://divinaart.at/wp-content/uploads/2026/02/Infoblatt-fur-AustellerInnen-2026.pdf"
+      },
+      "hours": {
+        "value": "Market daily 12:00–20:00 (food stalls 11:00–21:00)",
+        "seasonal_dates": "13 Nov – 23 Dec 2026",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.wien.gv.at/veranstaltungen/art-advent-karlsplatz ; https://divinaart.at/wp-content/uploads/2026/10/Marktzeitung-2026_kl.pdf"
+      },
+      "description": {
+        "value": "ART ADVENT is an arts-and-crafts Christmas market in front of the Karlskirche, with jury-selected handmade work and organic-only food.",
+        "source": "https://www.wien.gv.at/veranstaltungen/art-advent-karlsplatz"
+      },
+      "highlights": {
+        "value": "About 80 craft exhibitors; live music, walking acts and light shows; children's workshop yurt; Video 1 also saw a mini farm and had roast chestnuts and mulled wine",
+        "source": "https://www.wien.gv.at/veranstaltungen/art-advent-karlsplatz ; https://divinaart.at/wp-content/uploads/2026/02/Infoblatt-fur-AustellerInnen-2026.pdf ; https://divinaart.at/wp-content/uploads/2026/10/Marktzeitung-2026_kl.pdf ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Open-air market; no tickets listed.",
+        "source": "https://www.wien.gv.at/veranstaltungen/art-advent-karlsplatz"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 13,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 13,
+        "Place": "Unnamed restaurant",
+        "Type": "Restaurant",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Hoped to get a table but it was fully booked for December; didn't eat there. Name not captured.",
+        "Video timestamp": "~26:13",
+        "Certainty": "Went to, didn't get in",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Figlmüller (most likely the original Figlmüller Wollzeile, Wollzeile 5)",
+      "identification_confidence": "high",
+      "identification_evidence": "V1 ~25:57–26:17: signage reads 'Figlmüller – Die Heimat des Schnitzels seit 1905' (menu board) and 'THE TIME IS ALWAYS RIGHT FOR THE WORLD'S MOST FAMOUS SCHNITZEL' (figlmueller.at); she tries the door (opening hours 11.00–22.. on the glass) and says it is fully booked for December. Frames: /workspace/trip-map/research/frames/p13_v1/f_006.jpg, f_007.jpg, f_009.jpg (zoom /workspace/trip-map/research/frames/zoom_p13.jpg). Restaurant = high. Branch = medium: the narrow passage and the next scene (Christmas market beside St. Stephen's) fit Wollzeile 5, but Figlmüller Bäckerstraße 6 is 100 m away.",
+      "logger_identification_note": "",
+      "category": "restaurant",
+      "coordinates": {
+        "lat": 48.209421,
+        "lng": 16.374843,
+        "note": "Figlmüller Wollzeile (OSM). Alternative branch Bäckerstraße 6: 48.209295, 16.375525 (OSM node/3707663429).",
+        "source": "https://www.openstreetmap.org/node/1426806930"
+      },
+      "address": {
+        "value": "Wollzeile 5, 1010 Wien",
+        "source": "https://www.figlmueller.at/en/"
+      },
+      "hours": {
+        "value": "Daily 11:00–22:30 (kitchen 11:00–21:30)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.figlmueller.at/en/"
+      },
+      "description": {
+        "value": "Figlmüller has served its Wiener schnitzel since Johann Figlmüller opened a wine tavern on Wollzeile in 1905, just around the corner from St. Stephen's Cathedral.",
+        "source": "https://www.figlmueller.at/en/"
+      },
+      "highlights": {
+        "value": "'The world's most famous schnitzel'; house-grown wine; second restaurant on Bäckerstraße",
+        "source": "https://www.figlmueller.at/en/"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Reservations by phone (+43 1 512 61 77); Video 1 found it fully booked for December.",
+        "source": "https://www.figlmueller.at/en/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "Only a reservation phone number is listed: +43 1 512 61 77 (Wollzeile).",
+        "source": "https://www.figlmueller.at/en/"
+      },
+      "notes": "",
+      "gaps": [
+        "booking_link"
+      ]
+    },
+    {
+      "#": 14,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 14,
+        "Place": "Christmas market beside St. Stephen's Cathedral (Stephansplatz)",
+        "Type": "Christmas market",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Walked a loop through the market. Unclear whether they went inside the cathedral.",
+        "Video timestamp": "~26:30",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": "Yes — Video 2 also went to St. Stephen's Cathedral / Stephansplatz (no Christmas market; that vlog is in spring).",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "Christmas market",
+      "coordinates": {
+        "lat": 48.2085828,
+        "lng": 16.373921,
+        "note": "",
+        "source": "https://www.openstreetmap.org/relation/152813"
+      },
+      "address": {
+        "value": "Stephansplatz, 1010 Wien",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "hours": {
+        "value": "Daily 11:00–21:00; 24 Dec 11:00–16:00; 25–26 Dec 11:00–19:00",
+        "seasonal_dates": "6 Nov – 26 Dec 2026",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.weihnachtsmarkt.at/markt-stp/ ; https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "description": {
+        "value": "Traditional Austrian Christmas market (since 2013) right in front of St. Stephen's Cathedral, with regional handicrafts and seasonal food (44 stalls).",
+        "source": "https://www.weihnachtsmarkt.at/markt-stp/ ; https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "highlights": {
+        "value": "Setting at the foot of St. Stephen's Cathedral; regional crafts and gift ideas",
+        "source": "https://www.weihnachtsmarkt.at/markt-stp/"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Open-air market; no tickets listed.",
+        "source": "https://www.wien.gv.at/freizeit/weihnachtsmaerkte"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 15,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 15,
+        "Place": "Albertina Museum",
+        "Type": "Museum",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Toured the museum; liked how it was hung by theme.",
+        "Video timestamp": "~27:21",
+        "Certainty": "Visited",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "museum",
+      "coordinates": {
+        "lat": 48.2046365,
+        "lng": 16.3682605,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/60438337"
+      },
+      "address": {
+        "value": "Albertinaplatz 1, 1010 Wien",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "hours": {
+        "value": "Daily 10:00–18:00; Wed & Fri 10:00–21:00",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.albertina.at/en/visit/"
+      },
+      "description": {
+        "value": "The ALBERTINA Museum, an art museum on Albertinaplatz in Vienna's centre, open daily with late opening on Wednesdays and Fridays.",
+        "source": "https://www.albertina.at/en/visit/"
+      },
+      "highlights": {
+        "value": "Collection hung by theme (Video 1); state rooms; café/restaurant (DO & CO) serving Demel Kaiserschmarrn",
+        "source": "https://www.youtube.com/watch?v=9tysWu4Hv-c ; https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Online tickets need no date or time slot.",
+        "source": "https://shop.albertina.at/en/service/faq/"
+      },
+      "booking": {
+        "link": "https://shop.albertina.at/en/tickets/",
+        "note": "",
+        "source": "https://shop.albertina.at/en/tickets/"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 16,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 16,
+        "Place": "Unnamed café or stall",
+        "Type": "Café / food stall",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Kaiserschmarrn with a sour plum jam (150 g for €7) and a chocolate bunny. Place not named.",
+        "Video timestamp": "~29:14",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Demel Kaiserschmarrn at the DO & CO café/restaurant in the ALBERTINA Museum (Albertinaplatz 1)",
+      "identification_confidence": "medium",
+      "identification_evidence": "V1 ~29:14–29:30, right after the Albertina visit: signage 'DO & CO RESTAURANT | BAR' and 'DEMEL', Demel display shelves, staff serving Kaiserschmarrn into Demel cones; then eaten on an outdoor terrace by a garden. ALBERTINA's café page confirms Demel Kaiserschmarrn is sold there; oe24 (2025) reports the Albertina DO & CO sells it at 150 g, the portion Chloe mentions ('150 g, €7'). Conflict: the video's own caption reads 'Demel Vienna Café, Kohlmarkt 14, 1010 Wien' (Demel's main shop), so the location is medium, not high. Frames: /workspace/trip-map/research/frames/p16_v1/f_008.jpg, f_009.jpg, f_011.jpg, f_013.jpg, f_022.jpg (zooms /workspace/trip-map/research/frames/zoom_p16b.jpg, zoom_p17_p16.jpg).",
+      "logger_identification_note": "",
+      "category": "cafe",
+      "coordinates": {
+        "lat": 48.20475,
+        "lng": 16.368138,
+        "note": "DO&CO Albertina (OSM). If it was Demel Kohlmarkt 14 as the caption says: 48.208605, 16.367211 (OSM node/964884519).",
+        "source": "https://www.openstreetmap.org/node/2113489038"
+      },
+      "address": {
+        "value": "Albertinaplatz 1, 1010 Wien",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "hours": {
+        "value": "Daily 9:00–24:00",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "description": {
+        "value": "The DO & CO café and restaurant at the ALBERTINA Museum serves Viennese classics and Demel's Kaiserschmarrn, a popular stop before or after the exhibitions.",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "highlights": {
+        "value": "Demel Kaiserschmarrn with plum compote in a to-go cone (150 g portion; Video 1); terrace seating",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/ ; https://www.oe24.at/oesterreich/chronik/wien/luxus-kaiserschmarren-auch-in-der-albertina/634742497 ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "",
+        "source": "https://www.albertina.at/en/visit/cafe-und-restaurant/"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed",
+        "booking_link"
+      ]
+    },
+    {
+      "#": 17,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 17,
+        "Place": "Unnamed restaurant (Wiener schnitzel)",
+        "Type": "Restaurant",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Wiener schnitzel with potatoes, cranberry jam, and lemon; Chloe rated it about 7/10. Restaurant not named.",
+        "Video timestamp": "~30:59",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 1: Vienna Vlog (Chloe Nguyen)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Café Mozart (Albertinaplatz 2)",
+      "identification_confidence": "high",
+      "identification_evidence": "V1 ~30:30–30:45 (just before the schnitzel at ~30:59, same booth interior): on-screen title card 'Café Mozart, Albertinapl. 2, 1010 Wien, Austria', an English menu with the Café Mozart logo listing 'Viennese Schnitzel \"The Legend\"', and a 'Café Mozart' cup. Frames: /workspace/trip-map/research/frames/p17b_v1/f_020.jpg, f_022.jpg, f_023.jpg; schnitzel frames /workspace/trip-map/research/frames/p17_v1/ (zoom /workspace/trip-map/research/frames/zoom_p17_p16.jpg).",
+      "logger_identification_note": "",
+      "category": "cafe",
+      "coordinates": {
+        "lat": 48.204236,
+        "lng": 16.369411,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/394053172"
+      },
+      "address": {
+        "value": "Albertinaplatz 2, 1010 Wien",
+        "source": "https://www.cafe-mozart.at/"
+      },
+      "hours": {
+        "value": "Mon–Sun 8:00–23:30 (kitchen closes 22:30)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.cafe-mozart.at/"
+      },
+      "description": {
+        "value": "Traditional Viennese coffeehouse, open since 1794, behind the Vienna State Opera; it is linked to the film 'The Third Man'.",
+        "source": "https://www.cafe-mozart.at/"
+      },
+      "highlights": {
+        "value": "Wiener schnitzel 'The Legend' with parsley potatoes and cranberry (Video 1, ~7/10); breakfast until 11:30; weekday lunch menu",
+        "source": "https://www.cafe-mozart.at/ ; https://www.youtube.com/watch?v=9tysWu4Hv-c"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://www.cafe-mozart.at/"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "",
+        "source": "https://www.cafe-mozart.at/"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed",
+        "booking_link"
+      ]
+    },
+    {
+      "#": 18,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 18,
+        "Place": "Salzburg Airport (SZG)",
+        "Type": "Airport",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "Arrived from Istanbul (about 2.5 hours). Filmed the compact, clean terminal, then met a private driver booked via Travelthru.",
+        "Video timestamp": "~0:25",
+        "Certainty": "Visited (arrival)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "airport",
+      "coordinates": {
+        "lat": 47.7934551,
+        "lng": 13.0018306,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/30514270"
+      },
+      "address": {
+        "value": "Innsbrucker Bundesstraße 95, 5020 Salzburg",
+        "source": "https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/orientation-at-the-airport"
+      },
+      "hours": {
+        "value": "unknown",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/orientation-at-the-airport"
+      },
+      "description": {
+        "value": "Salzburg Airport W. A. Mozart, the city's airport west of the centre, where Video 2 began (arriving from Istanbul).",
+        "source": "https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/orientation-at-the-airport ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "highlights": {
+        "value": "Compact, clean terminal (Video 2); virtual tour and airport map online",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4 ; https://www.salzburg-airport.com/en/flights-arrival/arrival-to-the-airport/orientation-at-the-airport"
+      },
+      "reservation": {
+        "needed": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": [
+        "hours"
+      ]
+    },
+    {
+      "#": 19,
+      "original": {
+        "Day in video": "Day 1",
+        "#": 19,
+        "Place": "Zwettler's Wirtshaus",
+        "Type": "Restaurant",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "First dinner in Austria, in the city center: beer, Wiener schnitzel (veal) with lemon and cranberry sauce, sausage, and a fluffy pancake dessert with jam (the same style he later finds in Vienna). Two mains, two beers, and dessert came to about €70. He said the Salzburg Museum is next to it; he did not clearly go into the museum.",
+        "Video timestamp": "~2:27",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "restaurant",
+      "coordinates": {
+        "lat": 47.7983702,
+        "lng": 13.0485633,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/2245185270"
+      },
+      "address": {
+        "value": "Kaigasse 3, 5020 Salzburg",
+        "source": "https://www.zwettlers.com/kontakt/"
+      },
+      "hours": {
+        "value": "Daily 11:00–24:00; kitchen 11:30–22:00 (to 22:30 during the Salzburg Festival)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.zwettlers.com/kontakt/"
+      },
+      "description": {
+        "value": "Traditional Salzburg Wirtshaus in the Old Town's historic Stubhainshaus, serving guests since 1863, with Austrian and Salzburg dishes and its own Kaiser Karl beer.",
+        "source": "https://www.zwettlers.com/kontakt/"
+      },
+      "highlights": {
+        "value": "Veal Wiener schnitzel, Salzburger Nockerl (made to order, ~25 min), Kaiserschmarrn, house beer",
+        "source": "https://www.zwettlers.com/kontakt/ ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Recommended especially at weekends and during the festival season; phone +43 662 274018 or online via Zenchef.",
+        "source": "https://www.zwettlers.com/kontakt/"
+      },
+      "booking": {
+        "link": "https://www.zwettlers.com/kontakt/",
+        "note": "Official contact page with the Zenchef online reservation and phone number.",
+        "source": "https://www.zwettlers.com/kontakt/"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 20,
+      "original": {
+        "Day in video": "Day 1–2",
+        "#": 20,
+        "Place": "Salzburg Old Town (Altstadt)",
+        "Type": "Neighborhood",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "Day 1 after dinner (~6:32, ~7:18): walked the center at night; noticed big-brand stores inside old buildings and a slow, uncrowded end-of-spring feel. Day 2 afternoon (~18:42): walked the same center in daylight after returning from Hallstatt; passed Louis Vuitton and Prada (window shopping, not clearly entered).",
+        "Video timestamp": "~6:32; also ~18:42",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "neighborhood",
+      "coordinates": {
+        "lat": 47.7997529,
+        "lng": 13.0468127,
+        "note": "Centroid of the Altstadt district boundary (OSM).",
+        "source": "https://www.openstreetmap.org/relation/7489993"
+      },
+      "address": {
+        "value": "Altstadt, 5020 Salzburg",
+        "source": "https://www.openstreetmap.org/relation/7489993"
+      },
+      "hours": {
+        "value": "n/a (public district, no opening hours)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.openstreetmap.org/relation/7489993"
+      },
+      "description": {
+        "value": "Salzburg's historic Old Town, a UNESCO World Heritage site, with Getreidegasse as its shopping and strolling street.",
+        "source": "https://www.salzburg.info/de/salzburg/unesco-weltkulturerbe ; https://www.salzburg.info/de/sehenswertes/top10/getreidegasse"
+      },
+      "highlights": {
+        "value": "Getreidegasse shop signs and passages; big-brand stores in old buildings (Video 2)",
+        "source": "https://www.salzburg.info/de/sehenswertes/top10/getreidegasse ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Public district.",
+        "source": "https://www.openstreetmap.org/relation/7489993"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 21,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 21,
+        "Place": "St. Gilgen, Lake Wolfgangsee",
+        "Type": "Village / viewpoint",
+        "City": "St. Gilgen",
+        "Country": "Austria",
+        "What they did or ate": "Stopped on the private-car drive from Salzburg to Hallstatt. Saw Mozart's mother's house facing the lake, plus mountain-and-lake views. Mentioned a nearby international school for wealthy families. He said he preferred this quieter village to crowded Hallstatt. He did not clearly go inside the house. The voiceover never says \"St. Gilgen\"; the official video description lists it, and the details match.",
+        "Video timestamp": "~8:58",
+        "Certainty": "Visited (name from description + matching details)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "Logger note carried through: the voiceover never says 'St. Gilgen'; identified from the official video description plus matching details (Mozart's mother's house facing the lake).",
+      "category": "neighborhood",
+      "coordinates": {
+        "lat": 47.7670412,
+        "lng": 13.3642943,
+        "note": "Centroid of the St. Gilgen municipality boundary (OSM). Mozarthaus (Mozart's mother's birthplace): Ischlerstraße 15, 47.7666266, 13.3679546 (OSM way/121815014).",
+        "source": "https://www.openstreetmap.org/relation/86685"
+      },
+      "address": {
+        "value": "Sankt Gilgen, 5340, Lake Wolfgangsee, Salzburg state; Mozarthaus: Ischlerstraße 15",
+        "source": "https://www.openstreetmap.org/relation/86685 ; https://www.openstreetmap.org/way/121815014"
+      },
+      "hours": {
+        "value": "n/a for the village. Mozarthaus memorial: visits by appointment only (+43 664 4016220)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.mozarthaus.info/denkmal/"
+      },
+      "description": {
+        "value": "Lakeside village on the Wolfgangsee known as the 'Mozart village': Mozart's mother Anna Maria Pertl was born here and his sister Nannerl later lived here.",
+        "source": "https://wolfgangsee.salzkammergut.at/magazin/mozarthaus.html ; https://www.mozarthaus.info/"
+      },
+      "highlights": {
+        "value": "Mozarthaus on the lake (memorial and events venue); lake-and-mountain views (Video 2)",
+        "source": "https://www.mozarthaus.info/ ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Village: no. The Mozarthaus memorial interior needs an appointment.",
+        "source": "https://www.mozarthaus.info/denkmal/"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 22,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 22,
+        "Place": "Hallstatt Old Town and central square (Marktplatz)",
+        "Type": "Neighborhood / square",
+        "City": "Hallstatt",
+        "Country": "Austria",
+        "What they did or ate": "Arrived and wandered the central plaza and alleyways. Called it the most beautiful lakeside village in the world, but also found it cramped and crowded with tourists.",
+        "Video timestamp": "~11:12",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "square",
+      "coordinates": {
+        "lat": 47.5623693,
+        "lng": 13.6492145,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/27662321"
+      },
+      "address": {
+        "value": "Marktplatz, 4830 Hallstatt",
+        "source": "https://www.openstreetmap.org/way/27662321"
+      },
+      "hours": {
+        "value": "n/a (public square)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/27662321"
+      },
+      "description": {
+        "value": "Hallstatt's central market square, the meeting point of the UNESCO World Heritage village, with a Holy Trinity column made in 1743 by sculptor Joseph Anton Pfaffinger.",
+        "source": "https://www.hallstatt.net/ueber-hallstatt/sehenswertes/marktplatz/ ; https://www.hallstatt.net/ueber-hallstatt/weltkulturerbe/themenwege-durch-das-welterbe/themenweg-hallstatt/themenweg-hallstatt-der-markt-und-seine-salzfertiger/"
+      },
+      "highlights": {
+        "value": "Holy Trinity column; historic salt-trader houses; narrow lanes (Video 2 found it crowded)",
+        "source": "https://www.hallstatt.net/ueber-hallstatt/weltkulturerbe/themenwege-durch-das-welterbe/themenweg-hallstatt/themenweg-hallstatt-der-markt-und-seine-salzfertiger/ ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Public square.",
+        "source": "https://www.openstreetmap.org/way/27662321"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 23,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 23,
+        "Place": "Classic postcard viewpoint of the Lutheran church and lake",
+        "Type": "Viewpoint",
+        "City": "Hallstatt",
+        "Country": "Austria",
+        "What they did or ate": "Walked farther from the village center to the famous postcard angle so the whole church fitted in the frame; many tourists were photographing there. Unclear whether he went inside the church.",
+        "Video timestamp": "~11:44",
+        "Certainty": "Visited (church interior unclear)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "viewpoint",
+      "coordinates": {
+        "lat": 47.564594,
+        "lng": 13.649947,
+        "note": "Unnamed OSM viewpoint node on Gosaumühlstraße, north of the village, facing the Protestant church. Treating it as THE postcard spot is an inference (Video 2 gives no location); verify. The church itself: 47.5627037, 13.6495526 (OSM way/135659959).",
+        "source": "https://www.openstreetmap.org/node/4844412062"
+      },
+      "address": {
+        "value": "Gosaumühlstraße, 4830 Hallstatt (viewpoint, from OSM reverse geocode); church: Oberer Marktplatz 167",
+        "source": "https://www.openstreetmap.org/node/4844412062 ; https://dachstein.salzkammergut.at/oesterreich-poi/detail/401188/evangelische-christuskirche-hallstatt.html"
+      },
+      "hours": {
+        "value": "Viewpoint: n/a (public road). Protestant Christ Church: open daily all year 10:00–18:00",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://dachstein.salzkammergut.at/oesterreich-poi/detail/401188/evangelische-christuskirche-hallstatt.html"
+      },
+      "description": {
+        "value": "The classic Hallstatt postcard view of the slender-spired Protestant Christ Church (built 1863) by the lake, which stands just a few steps from the market square.",
+        "source": "https://dachstein.salzkammergut.at/oesterreich-poi/detail/401188/evangelische-christuskirche-hallstatt.html"
+      },
+      "highlights": {
+        "value": "Postcard view of church, lake and mountains; church free to enter; concerts in summer",
+        "source": "https://dachstein.salzkammergut.at/oesterreich-poi/detail/401188/evangelische-christuskirche-hallstatt.html ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Free entry to the church.",
+        "source": "https://dachstein.salzkammergut.at/oesterreich-poi/detail/401188/evangelische-christuskirche-hallstatt.html"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 24,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 24,
+        "Place": "Ossuary (Beinhaus) and cemetery at the parish church",
+        "Type": "Attraction / cemetery",
+        "City": "Hallstatt",
+        "Country": "Austria",
+        "What they did or ate": "Climbed up to the cemetery. Wanted to see the decorated skull collection, but it was closed that day. Still admired the cemetery and the view over the church, mountains, a waterfall, and the lake.",
+        "Video timestamp": "~14:09",
+        "Certainty": "Visited (ossuary interior closed)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "church/cathedral",
+      "coordinates": {
+        "lat": 47.5636377,
+        "lng": 13.6486881,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/348584798"
+      },
+      "address": {
+        "value": "Kirchenweg 40, 4830 Hallstatt",
+        "source": "https://www.salzkammergut.at/oesterreich-poi/detail/400341/beinhaus-in-der-michaelskapelle.html"
+      },
+      "hours": {
+        "value": "May–Sep daily 10:00–18:00; Oct daily 10:00–17:00; Nov–Apr daily 11:30–15:30 (weather-dependent changes in winter)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.salzkammergut.at/oesterreich-poi/detail/400341/beinhaus-in-der-michaelskapelle.html"
+      },
+      "description": {
+        "value": "Ossuary in the crypt of St. Michael's Chapel beside the Catholic parish church: about 2,000 skulls, more than 600 of them painted and inscribed, a tradition going back at least to the 18th century.",
+        "source": "https://www.dioezese-linz.at/pfarre/4118/worldheritage/kirchen/article/327364.html"
+      },
+      "highlights": {
+        "value": "Painted skulls; small hillside cemetery with views over the church, lake and mountains (Video 2); adults EUR 2, cash only",
+        "source": "https://www.salzkammergut.at/oesterreich-poi/detail/400341/beinhaus-in-der-michaelskapelle.html ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Pay at the door (cash).",
+        "source": "https://www.salzkammergut.at/oesterreich-poi/detail/400341/beinhaus-in-der-michaelskapelle.html"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "The tourism board page says 1,200 skulls (610 painted); the parish page says about 2,000 (more than 600 painted). The parish figure is used here. Video 2 found the ossuary closed that day.",
+      "gaps": []
+    },
+    {
+      "#": 25,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 25,
+        "Place": "Unnamed local salt shop",
+        "Type": "Shop",
+        "City": "Hallstatt",
+        "Country": "Austria",
+        "What they did or ate": "Stopped at a shop selling salt and talked about Hallstatt's historic salt mines (one of the world's oldest). The shop is not named. He did not clearly visit the salt mine itself.",
+        "Video timestamp": "~15:12",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Das Salzkontor – Salzhaus Hallstatt (likely; Oberer Marktplatz 54)",
+      "identification_confidence": "medium",
+      "identification_evidence": "V2 ~15:12–15:45: products and tote bag branded 'SALZKONTOR' (bag lists St. Wolfgang, Hallstatt, Bad Ischl, Salzburg; jars 'Salzkontor, Tucek GmbH'), and on leaving, a yellow facade with the sign 'SALZHAUS'. Salzkontor runs a branch named 'hallstatt-salzhaus' (salzkontor.at), and OSM maps 'Salzhaus' at Oberer Marktplatz 54. Medium because Salzkontor also has a second Hallstatt shop (Seestraße 116), and the facade was seen as he left, not as he went in. Frames: /workspace/trip-map/research/frames/p25_v2/f_009.jpg, f_015.jpg, f_020.jpg, f_022.jpg (zoom /workspace/trip-map/research/frames/zoom_p25.jpg).",
+      "logger_identification_note": "",
+      "category": "shop",
+      "coordinates": {
+        "lat": 47.5620984,
+        "lng": 13.6485882,
+        "note": "'Salzhaus' building, Oberer Marktplatz 54 (OSM). Alternative branch Seestraße 116: 'Benediktiner Seifenmanufaktur & Salzkontor' 47.561083, 13.648209 (OSM node/7620580195).",
+        "source": "https://www.openstreetmap.org/way/329761898"
+      },
+      "address": {
+        "value": "Oberer Marktplatz 54, 4830 Hallstatt",
+        "source": "https://www.openstreetmap.org/way/329761898 ; https://www.salzkontor.at/filialen.html/hallstatt-salzhaus/"
+      },
+      "hours": {
+        "value": "unknown",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.salzkontor.at/filialen.html/hallstatt-salzhaus/"
+      },
+      "description": {
+        "value": "Branch of Salzkontor, a St. Wolfgang company selling natural salt from the Salzkammergut, salt cosmetics and soaps; Hallstatt grew rich from one of the world's oldest salt mines.",
+        "source": "https://www.hallstatt.net/ueber-hallstatt/sehenswertes/perfekte-geschenkideen-aus-hallstatt/salzkontor-hallstatt/ ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "highlights": {
+        "value": "Bath salts, seasoning salts (e.g. 'Pizza & Pasta' salt), handmade soaps",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4 ; https://www.hallstatt.net/ueber-hallstatt/sehenswertes/perfekte-geschenkideen-aus-hallstatt/salzkontor-hallstatt/"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Shop.",
+        "source": "https://www.salzkontor.at/filialen.html/hallstatt-salzhaus/"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "Hours are published only for the Seestraße 116 branch (Feb–Dec daily 10:00–17:00; Jul–Aug 10:00–18:00, hallstatt.net), not for the Salzhaus branch.",
+      "gaps": [
+        "hours"
+      ]
+    },
+    {
+      "#": 26,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 26,
+        "Place": "Unnamed lakeside restaurant",
+        "Type": "Restaurant",
+        "City": "Hallstatt",
+        "Country": "Austria",
+        "What they did or ate": "Lunch right by the lake: fish (€30), salad (€20), and fish soup (€18). He praised the view as much as the food. Restaurant not named.",
+        "Video timestamp": "~15:49",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "unknown",
+      "identification_confidence": "low",
+      "identification_evidence": "V2 ~15:49–16:41: lakeside terrace with white umbrellas and lake/mountain view; fish EUR 30, salad EUR 20, fish soup EUR 18. No restaurant name, sign or menu cover is legible in the frames. B-roll right after shows a blue takeaway counter (sign possibly 'Rührwerk', house no. 179), but it is a counter shop, not the sit-down terrace, so it is not a candidate. Frames: /workspace/trip-map/research/frames/p26_v2/ (zooms /workspace/trip-map/research/frames/zoom_p26.jpg, zoom_p26b.jpg). No candidate is proposed.",
+      "logger_identification_note": "",
+      "category": "restaurant",
+      "coordinates": {
+        "lat": "unknown",
+        "lng": "unknown",
+        "note": "",
+        "source": "unknown"
+      },
+      "address": {
+        "value": "unknown",
+        "source": "unknown"
+      },
+      "hours": {
+        "value": "unknown",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "unknown"
+      },
+      "description": {
+        "value": "Unidentified lakeside restaurant in Hallstatt where Video 2 had lunch (fish, salad, fish soup).",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "highlights": {
+        "value": "Lake terrace view (Video 2)",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "unknown"
+      },
+      "booking": {
+        "link": "unknown",
+        "note": "",
+        "source": "unknown"
+      },
+      "notes": "",
+      "gaps": [
+        "identified_name",
+        "coordinates",
+        "address",
+        "hours",
+        "reservation_needed",
+        "booking_link"
+      ]
+    },
+    {
+      "#": 27,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 27,
+        "Place": "Unnamed souvenir market, city center",
+        "Type": "Market",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "Walked a small market selling souvenirs and Christmas ornaments even though it was not Christmas. Market not named.",
+        "Video timestamp": "~17:15",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "unknown (possible candidate: the souvenir stalls around Domplatz/Kapitelplatz – unverified)",
+      "identification_confidence": "low",
+      "identification_evidence": "V2 ~17:02–17:48: opens on Salzburg Cathedral (Domplatz) with a 'Salzburg' label, then stalls under awnings along a sloping cobbled lane with Christmas baubles, hats and scarves; he points to the fortress at ~17:48 and plays chess on Kapitelplatz at ~18:12. salzburg.info notes 'numerous sales stalls' on Kapitelplatz, which is why it is a low-confidence candidate. No stall or market name is visible. Frames: /workspace/trip-map/research/frames/p27_v2/f_001.jpg, f_003.jpg, f_005.jpg, f_021.jpg (zoom /workspace/trip-map/research/frames/zoom_p27.jpg).",
+      "logger_identification_note": "",
+      "category": "market",
+      "coordinates": {
+        "lat": "unknown",
+        "lng": "unknown",
+        "note": "Not set, because the identification is low confidence. Kapitelplatz itself is #28.",
+        "source": "unknown"
+      },
+      "address": {
+        "value": "unknown",
+        "source": "unknown"
+      },
+      "hours": {
+        "value": "unknown",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "unknown"
+      },
+      "description": {
+        "value": "Unidentified small souvenir and Christmas-ornament market in Salzburg's Old Town near the cathedral (Video 2).",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4 ; https://www.salzburg.info/de/sehenswertes/plaetze-strassen/kapitelplatz-kapitelschwemme"
+      },
+      "highlights": {
+        "value": "Christmas ornaments sold all year (Video 2)",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Open-air stalls.",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": [
+        "identified_name",
+        "coordinates",
+        "address",
+        "hours"
+      ]
+    },
+    {
+      "#": 28,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 28,
+        "Place": "Kapitelplatz (main square with public chess)",
+        "Type": "Square",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "In the main square; noted you can play chess there, and pointed out the fortress in the distance. The square is not named in the video; it is identified from the giant public chess set, which is at Kapitelplatz (next to the cathedral, with a view of Hohensalzburg Fortress).",
+        "Video timestamp": "~18:12",
+        "Certainty": "Visited (square not named; identified from the chess set)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "Logger note carried through: the square is not named in the video; identified from the giant public chess set, which is at Kapitelplatz (next to the cathedral, view of Hohensalzburg Fortress).",
+      "category": "square",
+      "coordinates": {
+        "lat": 47.797202,
+        "lng": 13.0464908,
+        "note": "",
+        "source": "https://www.openstreetmap.org/relation/1633556"
+      },
+      "address": {
+        "value": "Kapitelplatz, 5020 Salzburg",
+        "source": "https://www.salzburg.info/de/sehenswertes/plaetze-strassen/kapitelplatz-kapitelschwemme"
+      },
+      "hours": {
+        "value": "n/a (public square)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.salzburg.info/de/sehenswertes/plaetze-strassen/kapitelplatz-kapitelschwemme"
+      },
+      "description": {
+        "value": "Large Old Town square by the cathedral on the way up to Hohensalzburg Fortress, where people play chess with oversized pieces.",
+        "source": "https://www.salzburg.info/de/sehenswertes/plaetze-strassen/kapitelplatz-kapitelschwemme"
+      },
+      "highlights": {
+        "value": "Giant chess board; 'Sphaera' golden-ball sculpture by Stephan Balkenhol; Kapitelschwemme horse fountain (1732); view of the fortress",
+        "source": "https://www.salzburg.info/de/sehenswertes/plaetze-strassen/kapitelplatz-kapitelschwemme"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Public square.",
+        "source": "https://www.salzburg.info/de/sehenswertes/plaetze-strassen/kapitelplatz-kapitelschwemme"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 29,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 29,
+        "Place": "Mozart's Residence (Mozart-Wohnhaus), Makartplatz",
+        "Type": "Museum",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "Crossed a bridge to visit Mozart's house, now a museum. Saw a piano area, a recreated minimal room, and his handwriting; filming was allowed. Looked at (and noted the price of) music boxes in the souvenir shop, about €10, including Twinkle Twinkle Little Star. The captions only say \"Mozart's house.\" The visit is clearly during the Salzburg day (the official description loosely groups it under the Vienna tour). Crossing a bridge and then filming the nearby love-lock bridge fits Mozart-Wohnhaus on Makartplatz better than the birthplace on Getreidegasse, but that identification is not 100% certain.",
+        "Video timestamp": "~19:49",
+        "Certainty": "Visited (Residence vs. birthplace slightly uncertain)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "Logger flag carried through: slightly uncertain. Captions only say 'Mozart's house'; crossing a bridge and then filming the love-lock bridge fits Mozart-Wohnhaus (Makartplatz 8) better than the birthplace (Getreidegasse 9), but it is not 100% certain. Birthplace, if needed: Mozarts Geburtshaus, Getreidegasse 9 (mozarteum.at).",
+      "category": "museum",
+      "coordinates": {
+        "lat": 47.8026506,
+        "lng": 13.0437708,
+        "note": "",
+        "source": "https://www.openstreetmap.org/node/268243633"
+      },
+      "address": {
+        "value": "Makartplatz 8, 5020 Salzburg",
+        "source": "https://mozarteum.at/mozart-museen/mozart-wohnhaus"
+      },
+      "hours": {
+        "value": "Daily 9:00–17:30 (last entry 30 min before closing); Jul–Aug 8:30–19:00 (2026); 24 Dec closes 13:00; 1 Jan 2027 opens 12:00",
+        "seasonal_dates": "",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://mozarteum.at/mozart-museen/mozart-wohnhaus ; https://www.oebb.at/de/tickets-kundenkarten/freizeit-urlaub/oebb-plus/salzburg/mozart-museen"
+      },
+      "description": {
+        "value": "Mozart Residence (Mozart-Wohnhaus) on Makartplatz, a museum of the International Mozarteum Foundation; a visit takes about an hour.",
+        "source": "https://mozarteum.at/mozart-museen/mozart-wohnhaus"
+      },
+      "highlights": {
+        "value": "Instruments, rooms and Mozart documents (Video 2 saw the piano area and his handwriting); museum shop with music boxes",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4 ; https://mozarteum.at/mozart-museen/mozart-wohnhaus"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://mozarteum.at/mozart-museen/mozart-wohnhaus"
+      },
+      "booking": {
+        "link": "https://shop.mozarteum.at/de#/",
+        "note": "",
+        "source": "https://mozarteum.at/mozart-museen/mozart-wohnhaus"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed"
+      ]
+    },
+    {
+      "#": 30,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 30,
+        "Place": "Love lock bridge (Makartsteg)",
+        "Type": "Bridge / viewpoint",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "Filmed the padlocks; described couples writing their names on a lock and throwing the key into the water. Noted that people picnic here in the cooler afternoon. The bridge is not named in the video; this is Salzburg's well-known love-lock bridge, next to Mozart's Residence.",
+        "Video timestamp": "~22:02",
+        "Certainty": "Visited (bridge not named; identified as Makartsteg)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "Logger note carried through: the bridge is not named in the video; identified as Salzburg's well-known love-lock bridge (Makartsteg, now officially Marko-Feingold-Steg) next to Mozart's Residence.",
+      "category": "bridge",
+      "coordinates": {
+        "lat": 47.8017602,
+        "lng": 13.0421839,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/28481471"
+      },
+      "address": {
+        "value": "Marko-Feingold-Steg (formerly Makartsteg), between the Old Town and Makartplatz, 5020 Salzburg",
+        "source": "https://www.openstreetmap.org/way/28481471 ; https://www.stadt-salzburg.at/presseaussendungen-2026/liebesschloesser-am-marko-feingold-steg-schloesser-werden-teilweise-entfernt"
+      },
+      "hours": {
+        "value": "n/a (public footbridge)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/28481471"
+      },
+      "description": {
+        "value": "Footbridge over the Salzach, now officially named Marko-Feingold-Steg, known for the love locks on its railing net; the city removes large, heavy locks every year to protect the safety net.",
+        "source": "https://www.stadt-salzburg.at/presseaussendungen-2026/liebesschloesser-am-marko-feingold-steg-schloesser-werden-teilweise-entfernt"
+      },
+      "highlights": {
+        "value": "Love locks; river views; picnics nearby in the afternoon (Video 2)",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4 ; https://www.stadt-salzburg.at/presseaussendungen-2026/liebesschloesser-am-marko-feingold-steg-schloesser-werden-teilweise-entfernt"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Public bridge.",
+        "source": "https://www.openstreetmap.org/way/28481471"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 31,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 31,
+        "Place": "Unnamed sausage sandwich stand, Old Town",
+        "Type": "Food stall",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "Joined a very long line in the Old Town and ate a sausage sandwich. He also mentioned another flavor with curry inside. Stall not named.",
+        "Video timestamp": "~22:50",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Balkan-Grill (Balkan Grill Walter), Getreidegasse 33a",
+      "identification_confidence": "high",
+      "identification_evidence": "V2 ~22:50–23:20: stand signs 'Balkan-Grill' and 'ORIGINAL BOSNA … BOSNA 5,90 €' with a long queue in an Old Town passage; the 'curry' flavour he mentions matches the Bosna variants on the board. Then he walks out through an arcade passage toward the market (#32), which fits salzburg.info: Balkan-Grill sits in the Durchhaus between Getreidegasse and Universitätsplatz. Frames: /workspace/trip-map/research/frames/p31_v2/f_006.jpg–f_015.jpg, f_022.jpg (sheet /workspace/trip-map/research/frames/sheet_p31_v2.jpg).",
+      "logger_identification_note": "",
+      "category": "food stall",
+      "coordinates": {
+        "lat": 47.7999625,
+        "lng": 13.0413172,
+        "note": "Address point Getreidegasse 33 (OSM); the stand is in the passage courtyard behind it.",
+        "source": "https://www.openstreetmap.org/node/814204675"
+      },
+      "address": {
+        "value": "Getreidegasse 33a, 5020 Salzburg",
+        "source": "https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill"
+      },
+      "hours": {
+        "value": "Daily 11:00–18:30",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill"
+      },
+      "description": {
+        "value": "Cult hole-in-the-wall stand in a passage between Getreidegasse and Universitätsplatz, where the Bosna (a spiced bratwurst hot dog with onions and parsley) began in 1949.",
+        "source": "https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill"
+      },
+      "highlights": {
+        "value": "Original Bosna and variants (onion, parsley, spice, curry, mustard); long queues",
+        "source": "https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Takeaway window.",
+        "source": "https://www.salzburg.info/de/kulinarik-shopping/traditionsbetriebe/balkan-grill"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 32,
+      "original": {
+        "Day in video": "Day 2",
+        "#": 32,
+        "Place": "Unnamed market by a square, Old Town",
+        "Type": "Market",
+        "City": "Salzburg",
+        "Country": "Austria",
+        "What they did or ate": "After the sausage sandwich, walked through a market next to the shops by a square. Market not named. It may be the same market as the souvenir stalls earlier, or a nearby one.",
+        "Video timestamp": "~23:27",
+        "Certainty": "Visited, name unknown (may overlap with the earlier Salzburg market)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Grünmarkt am Universitätsplatz (daily market)",
+      "identification_confidence": "medium",
+      "identification_evidence": "V2 ~23:27–23:45: fruit and vegetable stalls under awnings next to shops on a square, reached right after the Balkan-Grill passage (which leads onto Universitätsplatz); aerial b-roll straight afterwards shows the twin-towered, domed Kollegienkirche, which stands on Universitätsplatz ('in the shadow of the Kollegienkirche', salzburg.info). No market sign is legible. Frames: /workspace/trip-map/research/frames/p32_v2/f_004.jpg–f_015.jpg (sheet /workspace/trip-map/research/frames/sheet_p32_v2.jpg). Different from the souvenir market #27.",
+      "logger_identification_note": "",
+      "category": "market",
+      "coordinates": {
+        "lat": 47.7993872,
+        "lng": 13.0434867,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/1568581790"
+      },
+      "address": {
+        "value": "Universitätsplatz / Wiener-Philharmoniker-Gasse, 5020 Salzburg",
+        "source": "https://www.salzburg.info/en/dining-shopping/markets/gruenmarkt"
+      },
+      "hours": {
+        "value": "Mon–Fri 7:00–19:00 (Universitätsplatz only); Sat 6:00–15:00; closed Sundays and public holidays; 4 Advent Saturdays 6:00–19:00; 24 & 31 Dec 6:00–13:30",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.salzburg.info/en/dining-shopping/markets/gruenmarkt"
+      },
+      "description": {
+        "value": "Salzburg's daily farmers' market, held since 1857 on Universitätsplatz beside the Kollegienkirche, selling fruit, vegetables, bread, meat, flowers and spirits.",
+        "source": "https://www.salzburg.info/en/dining-shopping/markets/gruenmarkt"
+      },
+      "highlights": {
+        "value": "Fresh produce stalls; bigger on Saturdays, when it extends to Max-Reinhardt-Platz",
+        "source": "https://www.salzburg.info/en/dining-shopping/markets/gruenmarkt"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Open market.",
+        "source": "https://www.salzburg.info/en/dining-shopping/markets/gruenmarkt"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 33,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 33,
+        "Place": "Swarovski Kristallwelten (Swarovski Crystal Worlds)",
+        "Type": "Museum / attraction",
+        "City": "Wattens",
+        "Country": "Austria",
+        "What they did or ate": "Day trip from Salzburg (over 2 hours by car, using a shortcut that briefly crosses into Germany). Ticket €26, plus a guide brochure. Entered past the huge face sculpture; toured exhibition rooms, including Hollywood (Marilyn Monroe's red heels) and Disney collaborations; browsed the boutique (noted necklace, earring, and figurine prices); saw a 120th-anniversary black swan. Tip: state your nationality at the ticket desk — he said he was Vietnamese and later found a Vietnamese-language segment. He called it worth the ticket. Wattens is in Tyrol, near Innsbruck, not in Vienna.",
+        "Video timestamp": "~26:17",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "museum",
+      "coordinates": {
+        "lat": 47.2937138,
+        "lng": 11.601775,
+        "note": "",
+        "source": "https://www.openstreetmap.org/relation/4845290"
+      },
+      "address": {
+        "value": "Kristallweltenstraße 1, 6112 Wattens, Austria",
+        "source": "https://www.kristallwelten.swarovski.com/en/visit"
+      },
+      "hours": {
+        "value": "Daily 9:00–19:00 (last entry 18:00); 24 Dec 2026 closes 13:00, 31 Dec closes 16:00",
+        "seasonal_dates": "",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.kristallwelten.swarovski.com/en/visit ; https://www.hall-wattens.at/en/wattens/info/swarovski-kristallwelten.html"
+      },
+      "description": {
+        "value": "Swarovski Crystal Worlds in Wattens (Tyrol, near Innsbruck): the Chambers of Wonder exhibition rooms behind the giant's head, a park, a store and a restaurant.",
+        "source": "https://www.kristallwelten.swarovski.com/en/visit ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "highlights": {
+        "value": "Huge face sculpture at the entrance (Video 2); Chambers of Wonder; Swarovski store; e-shuttle from Innsbruck Hbf; ask for your language at the desk (Video 2 found a Vietnamese segment)",
+        "source": "https://www.kristallwelten.swarovski.com/en/visit ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Tickets sold online and at the desk (search snippet of the official tickets page: online price slightly lower than on site); no booking requirement stated.",
+        "source": "https://www.kristallwelten.swarovski.com/en/tickets"
+      },
+      "booking": {
+        "link": "https://www.kristallwelten.swarovski.com/en/tickets/admission-tickets",
+        "note": "",
+        "source": "https://www.kristallwelten.swarovski.com/en/tickets"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 34,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 34,
+        "Place": "Unnamed music festival, city center",
+        "Type": "Event",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "On the first evening in Vienna, a music festival was going on behind him. The name and exact location are not given. This is an event, not a permanent attraction.",
+        "Video timestamp": "~29:52",
+        "Certainty": "Visited, name and exact location unknown",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "UNITY SONGS open-air concert (Turetsky Choir & SOPRANO), Schwarzenbergplatz – 29 April 2025",
+      "identification_confidence": "high",
+      "identification_evidence": "V2 ~29:52–30:15: stage screens and banners read 'UNITY SONGS / ПЕСНИ ПОБЕДЫ', 'TURETSKY CHOIR', 'SOPRANO TURETSKY', 'AUSTRIA …', 'MOSCOW …'. Announcements and reports (event invitation via Pravda Österreich, 19 Apr 2025; Gazeta.ru/Channel 5 report on tv.mail.ru, 30 Apr 2025) place this free open-air concert on Schwarzenbergplatz on 29 April 2025 at 20:00. That fits V2's spring 2025 filming (uploaded 12 May 2025) and his walk on to the State Opera a few minutes away. Frames: /workspace/trip-map/research/frames/p34_v2/full_012.jpg, full_018.jpg, full_022.jpg, full_028.jpg (zoom /workspace/trip-map/research/frames/zoom_p34.jpg).",
+      "logger_identification_note": "",
+      "category": "event",
+      "coordinates": {
+        "lat": 48.1979919,
+        "lng": 16.376296,
+        "note": "Soviet War Memorial (Heldendenkmal der Roten Armee) on Schwarzenbergplatz, where reports place the stage. One-off event; for map purposes only.",
+        "source": "https://www.openstreetmap.org/way/187078721"
+      },
+      "address": {
+        "value": "Schwarzenbergplatz, Vienna (at the Soviet War Memorial)",
+        "source": "https://tv.mail.ru/news/88055-provokatoryi-popyitalis-sorvat-kontsert-hora-turetskogo-v-vene/ ; https://austria.news-pravda.com/world/2025/04/19/7425.html"
+      },
+      "hours": {
+        "value": "One-off event: 29 Apr 2025, from 20:00 (not recurring)",
+        "seasonal_dates": "29 Apr 2025 (one evening)",
+        "season_year": "2025",
+        "note": "",
+        "source": "https://austria.news-pravda.com/world/2025/04/19/7425.html"
+      },
+      "description": {
+        "value": "Free open-air concert by Mikhail Turetsky's Turetsky Choir and the band SOPRANO (5th edition in Vienna), with songs in Russian, English and German, including Russian WWII-era 'Victory' songs; it was a one-off event, not a permanent attraction.",
+        "source": "https://austria.news-pravda.com/world/2025/04/19/7425.html ; https://tv.mail.ru/news/88055-provokatoryi-popyitalis-sorvat-kontsert-hora-turetskogo-v-vene/"
+      },
+      "highlights": {
+        "value": "One-off concert, not repeatable; politically contested (reports mention protesters)",
+        "source": "https://tv.mail.ru/news/88055-provokatoryi-popyitalis-sorvat-kontsert-hora-turetskogo-v-vene/"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Free entry (past event).",
+        "source": "https://austria.news-pravda.com/world/2025/04/19/7425.html"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "Sources are Russian-state-aligned outlets (Pravda Österreich, Channel 5 via tv.mail.ru); derStandard also covered Russian 'Victory Day' events in Vienna. The event was political/commemorative, so the map may want to show it only as a past event or leave it out.",
+      "gaps": []
+    },
+    {
+      "#": 35,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 35,
+        "Place": "Vienna State Opera (Opera House) area / city center at night",
+        "Type": "Landmark / neighborhood",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Walked the Opera House area around 8:40 PM on the first evening in Vienna; found it beautiful at night and used it as the starting point to explore the center. Shops along the street were already closed. He did not clearly go inside the Opera House.",
+        "Video timestamp": "~30:21",
+        "Certainty": "Visited (exterior / area)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": "Related walk in Video 1 (Innere Stadt).",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "landmark",
+      "coordinates": {
+        "lat": 48.2032864,
+        "lng": 16.3691936,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/8097595"
+      },
+      "address": {
+        "value": "Opernring 2, 1010 Wien",
+        "source": "https://www.wiener-staatsoper.at/en/guided-tours/"
+      },
+      "hours": {
+        "value": "Exterior: n/a. Guided tours on scheduled dates (~40 min; dates published mid-month for the following month)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.wiener-staatsoper.at/en/guided-tours/"
+      },
+      "description": {
+        "value": "The Vienna State Opera on the Ringstrasse, the world's largest repertory opera house; guided tours cover the foyer, grand staircase, state rooms and auditorium.",
+        "source": "https://www.wiener-staatsoper.at/en/guided-tours/"
+      },
+      "highlights": {
+        "value": "Night-time facade and surrounding shopping streets (Video 2); standard tour EUR 18 adults; backstage tours on select Sundays",
+        "source": "https://www.wiener-staatsoper.at/en/guided-tours/ ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Tour tickets online, or on site from 30 min before the tour subject to availability; backstage tours online only.",
+        "source": "https://www.wiener-staatsoper.at/en/guided-tours/"
+      },
+      "booking": {
+        "link": "https://tickets.wiener-staatsoper.at/webshop/webticket/shop?language=en&page=timeslot",
+        "note": "",
+        "source": "https://www.wiener-staatsoper.at/en/guided-tours/"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 36,
+      "original": {
+        "Day in video": "Day 3",
+        "#": 36,
+        "Place": "Unnamed dessert stall or shop next to a church",
+        "Type": "Café / food stall",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Found the same pancake dessert from the start of the video (Kaiserschmarrn-style) next to a church. The sign was in German and he could not read it. Which church is not said (evening in the center). Place not named.",
+        "Video timestamp": "~31:50",
+        "Certainty": "Visited, name unknown",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "Demel Kaiserschmarrn take-away in the Haas-Haus (DO & CO), Stephansplatz",
+      "identification_confidence": "high",
+      "identification_evidence": "V2 ~31:43–32:05: right after he films St. Stephen's Cathedral at night, a glass take-away kiosk with signs 'DEMEL – KAISERSCHMARRN, klein/small (150 g) €7,90, groß/large (250 g) €9,50', 'Kaiserschmarrn take away', a Michelin 2025 sticker and Demel-branded cones. Falter (Best of Vienna 2024) confirms Demel Kaiserschmarrn is sold at the Demel outlet in the Haas-Haus on Stephansplatz. 'Next to the church' = St. Stephen's. Frames: /workspace/trip-map/research/frames/p36_v2/f_008.jpg–f_016.jpg (zoom /workspace/trip-map/research/frames/zoom_p36.jpg).",
+      "logger_identification_note": "",
+      "category": "food stall",
+      "coordinates": {
+        "lat": 48.2083306,
+        "lng": 16.3716677,
+        "note": "'DO&CO am Stephansplatz' in the Haas-Haus (OSM); exact kiosk position at the building not mapped.",
+        "source": "https://www.openstreetmap.org/node/2113486562"
+      },
+      "address": {
+        "value": "Haas-Haus, Stephansplatz 12, 1010 Wien",
+        "source": "https://www.openstreetmap.org/node/2113486562 ; https://www.falter.at/best-of-vienna/artikel/20241129/kaiserschmarrn-wien"
+      },
+      "hours": {
+        "value": "unknown",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "Demel's main shop at Kohlmarkt 14 sells Kaiserschmarrn 10:00–19:00 (demel.com); hours for the Haas-Haus outlet are not published.",
+        "source": "https://www.falter.at/best-of-vienna/artikel/20241129/kaiserschmarrn-wien"
+      },
+      "description": {
+        "value": "Take-away outlet for Demel's famous Kaiserschmarrn (shredded pancake with plum compote, in a cone) in the Haas-Haus opposite St. Stephen's Cathedral.",
+        "source": "https://www.falter.at/best-of-vienna/artikel/20241129/kaiserschmarrn-wien ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "highlights": {
+        "value": "Kaiserschmarrn small 150 g / large 250 g in a cone (prices on the sign as filmed in 2025)",
+        "source": "https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Demel states it does not take reservations; take-away.",
+        "source": "https://www.demel.com/en/pages/cafe"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": [
+        "hours"
+      ]
+    },
+    {
+      "#": 37,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 37,
+        "Place": "Hundertwasserhaus (Hundertwasser House), District 3",
+        "Type": "Landmark / architecture",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Went to District 3 to see the building designed by Friedensreich Hundertwasser (built 1983–1985). Photographed the exterior only — it is residential, and visitors are not allowed inside. Called it unique rather than simply beautiful.",
+        "Video timestamp": "~33:17",
+        "Certainty": "Visited (exterior only)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "landmark",
+      "coordinates": {
+        "lat": 48.2074032,
+        "lng": 16.3938723,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/134545546"
+      },
+      "address": {
+        "value": "Kegelgasse 36-38 / corner Löwengasse, 1030 Wien",
+        "source": "https://www.openstreetmap.org/way/134545546 ; https://www.geschichtewiki.wien.gv.at/Hundertwasserhaus"
+      },
+      "hours": {
+        "value": "n/a (residential building, exterior viewing only)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/hundertwasserhaus-wien-348488"
+      },
+      "description": {
+        "value": "Colourful residential building in District 3 designed by Friedensreich Hundertwasser and built 1983–1985, with over 200 trees and shrubs on its balconies and roof terraces; it can only be viewed from outside.",
+        "source": "https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/hundertwasserhaus-wien-348488"
+      },
+      "highlights": {
+        "value": "Facade; Kunstcafé on the ground floor shows a free film of Hundertwasser touring the house; Hundertwasser Village opposite; KunstHausWien nearby",
+        "source": "https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/hundertwasserhaus-wien-348488"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Exterior only; residents' homes are not open to visitors.",
+        "source": "https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/hundertwasserhaus-wien-348488"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "The wien.info page also lists 'daily 09:00–19:00', apparently for the Village/visitor offer, not the residential building.",
+      "gaps": []
+    },
+    {
+      "#": 38,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 38,
+        "Place": "Hundertwasser Village (shops opposite the house)",
+        "Type": "Shop / village",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Walked the 'village' named after the artist, with bars, restaurants, and souvenir shops. Arrived before 9 AM, as most places were just opening. Bought a souvenir for his niece and looked at cat-themed cups.",
+        "Video timestamp": "~36:03",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "shop",
+      "coordinates": {
+        "lat": 48.2079009,
+        "lng": 16.3942217,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/140696583"
+      },
+      "address": {
+        "value": "Kegelgasse 37-39, 1030 Wien",
+        "source": "https://www.hundertwasser-village.com/contact/"
+      },
+      "hours": {
+        "value": "Daily incl. Sundays and holidays 9:00–19:00",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.hundertwasser-village.com/contact/"
+      },
+      "description": {
+        "value": "Small shopping arcade opposite the Hundertwasserhaus, which Hundertwasser converted from a tyre workshop in 1990–1991 into his only shopping centre, with a 'village square', bar and shops.",
+        "source": "https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/hundertwasserhaus-wien-348488"
+      },
+      "highlights": {
+        "value": "Free entry; souvenir shops, bar, Hundertwasser-style interiors",
+        "source": "https://www.hundertwasser-village.com/contact/ ; https://www.wien.info/de/sehen-erleben/sehenswuerdigkeiten-a-z/hundertwasserhaus-wien-348488"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Free entry.",
+        "source": "https://www.hundertwasser-village.com/contact/"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "n/a"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 39,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 39,
+        "Place": "Belvedere Palace and Museum (Upper and Lower Belvedere)",
+        "Type": "Museum / palace",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Went mainly to see the original of Klimt's The Kiss, which he said is huge in real life. Ticket €21 for one museum, €30.50 for both Upper and Lower. Noted the Baroque palace (he said it was built in 1723). Phone photos were allowed, but not professional cameras; filming was restricted. A suggested visit time for the whole area is about five hours.",
+        "Video timestamp": "~37:33",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": "Yes — also visited in Video 1 (Chloe Nguyen).",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "palace",
+      "coordinates": {
+        "lat": 48.1915415,
+        "lng": 16.3808882,
+        "note": "Upper Belvedere building (OSM). Lower Belvedere: 48.1968, 16.3809 (OSM way/491136368 tram/rail stop 'Unteres Belvedere', Rennweg). Gardens: OSM relation/7000697 (48.19283, 16.38063).",
+        "source": "https://www.openstreetmap.org/way/5887599"
+      },
+      "address": {
+        "value": "Upper Belvedere: Prinz-Eugen-Straße 27, 1030 Wien; Lower Belvedere: Rennweg 6, 1030 Wien",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "hours": {
+        "value": "Upper Belvedere daily 9:00–18:00; Lower Belvedere daily 10:00–18:00. Holidays 2026: Upper 19 Dec 2026–3 Jan 2027 9:00–19:00; 24 Dec Upper 9:00–14:00, Lower 10:00–14:00",
+        "seasonal_dates": "",
+        "season_year": "2026",
+        "note": "",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "description": {
+        "value": "Baroque palace complex: the Upper Belvedere shows 800 years of art history with masterpieces by Klimt, Schiele and others; the Lower Belvedere, Prince Eugene's former residential palace, hosts exhibitions.",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "highlights": {
+        "value": "Klimt's The Kiss (seen in both videos); Baroque gardens; 2-in-1 ticket for Upper + Lower (EUR 32 at the time of writing)",
+        "source": "https://www.belvedere.at/en/visit ; https://www.youtube.com/watch?v=9tysWu4Hv-c ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Upper/Lower Belvedere visits need a time-slot ticket, bought online or at the ticket office subject to availability.",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "booking": {
+        "link": "https://www.belvedere.at/en/tickets",
+        "note": "",
+        "source": "https://www.belvedere.at/en/visit"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 40,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 40,
+        "Place": "Schönbrunn Palace",
+        "Type": "Palace",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Visited the former royal summer residence. He said it is huge and really needs a full day. Filming is not allowed inside, so there is no interior footage; he had read that in advance. He still described the interior as beautifully decorated.",
+        "Video timestamp": "~40:11",
+        "Certainty": "Visited (no interior footage; filming not allowed)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "palace",
+      "coordinates": {
+        "lat": 48.1849894,
+        "lng": 16.3115684,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/8756754"
+      },
+      "address": {
+        "value": "Schönbrunner Schloßstraße 47, 1130 Wien",
+        "source": "https://www.schoenbrunn.at/en/visitor-information/opening-times/tickets-prices"
+      },
+      "hours": {
+        "value": "Palace daily incl. holidays: 3 Nov–31 Mar 8:30–17:00 (8:30–17:30 on 5–8, 12–13 and 19–20 Dec 2026 and 25 Dec 2026–6 Jan 2027); 1 Apr–30 Jun 8:30–17:30; 1 Jul–31 Aug 8:30–18:00; 1 Sep–2 Nov 8:30–17:30. Last admission 45 min before closing. Park from 6:30 (Nov–Dec until 17:30)",
+        "seasonal_dates": "",
+        "season_year": "2026/27",
+        "note": "",
+        "source": "https://www.schoenbrunn.at/en/visitor-information/opening-times/tickets-prices"
+      },
+      "description": {
+        "value": "Schönbrunn Palace in Hietzing: the palace rooms are visited with fixed-time tickets, and the large palace park is free to enter.",
+        "source": "https://www.schoenbrunn.at/en/visitor-information/opening-times/tickets-prices"
+      },
+      "highlights": {
+        "value": "Palace apartments (no filming inside, Video 2); free palace park; Gloriette terrace, maze and Privy Garden in season; Children's Museum",
+        "source": "https://www.schoenbrunn.at/en/visitor-information/opening-times/tickets-prices ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "recommended",
+        "note": "Tip on the official site: pre-book an online ticket; palace tickets have fixed admission times.",
+        "source": "https://www.schoenbrunn.at/en/visitor-information/opening-times/tickets-prices ; https://www.schoenbrunn.at/en/tickets-and-prices/all-tickets-tours"
+      },
+      "booking": {
+        "link": "https://www.imperialtickets.com/en/schoenbrunn-palace",
+        "note": "",
+        "source": "https://www.schoenbrunn.at/en/tickets-and-prices/all-tickets-tours"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 41,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 41,
+        "Place": "Hofburg Imperial Palace",
+        "Type": "Palace / complex",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Walked the former royal winter palace after Schönbrunn, 'to complete the set.' Described it as a huge complex, like a mini city. Pointed out museums and the National Library and noted that each section has its own ticket. He clearly went into the House of Austrian History (listed separately). He did not clearly enter the Sisi Museum, the Imperial Apartments, or the National Library in this video.",
+        "Video timestamp": "~41:12",
+        "Certainty": "Visited (complex / grounds; only one museum clearly entered)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": "Related: Video 1 visited the Austrian National Library State Hall (Prunksaal) in this same complex.",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "palace",
+      "coordinates": {
+        "lat": 48.2063293,
+        "lng": 16.3656259,
+        "note": "",
+        "source": "https://www.openstreetmap.org/relation/3898175"
+      },
+      "address": {
+        "value": "Hofburg, 1010 Wien (Sisi Museum/Imperial Apartments entrance: Michaelerkuppel)",
+        "source": "https://www.openstreetmap.org/relation/3898175 ; https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten"
+      },
+      "hours": {
+        "value": "Grounds: n/a. Sisi Museum, Imperial Apartments & Silver Collection: daily incl. holidays 9:00–17:30 (last entry and ticket office 16:30)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten"
+      },
+      "description": {
+        "value": "Vienna's former imperial palace complex in the Innere Stadt, home to the Sisi Museum, the Imperial Apartments, the Silver Collection, the Austrian National Library and other museums.",
+        "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten ; https://www.onb.ac.at/en/museums/state-hall ; https://www.openstreetmap.org/relation/3898175"
+      },
+      "highlights": {
+        "value": "Each section has its own ticket (Video 2); Sisi Museum + Imperial Apartments take about 1 h, Silver Collection 20 min",
+        "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Reservation required for groups only.",
+        "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten"
+      },
+      "booking": {
+        "link": "https://www.sisimuseum-hofburg.at/en/tickets/tickets-prices",
+        "note": "",
+        "source": "https://www.sisimuseum-hofburg.at/unsere-tickets/tickets-preise"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 42,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 42,
+        "Place": "House of Austrian History (Haus der Geschichte Österreich), Hofburg",
+        "Type": "Museum",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Stepped into the building that showcases the history of Austria. He said he was standing in the House of Austrian History, and that important national events are held there.",
+        "Video timestamp": "~43:43",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "museum",
+      "coordinates": {
+        "lat": 48.2050636,
+        "lng": 16.3648431,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/682997386"
+      },
+      "address": {
+        "value": "Neue Burg, Heldenplatz (Hofburg), 1010 Wien",
+        "source": "https://www.openstreetmap.org/way/682997386 ; https://www.wien.info/de/kunst-kultur/museen-ausstellungen/haus-der-geschichte-oesterreich-347574"
+      },
+      "hours": {
+        "value": "Tue–Sun 10:00–18:00; Thu 10:00–20:00 (free entry from 18:00 on Thursdays); last entry 30 min before closing; also applies on public holidays unless stated",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://hdgoe.at/zeiten-preise"
+      },
+      "description": {
+        "value": "Museum of Austrian history (Haus der Geschichte Österreich) in the Neue Burg wing of the Hofburg on Heldenplatz; part of the Austrian National Library, and its ticket includes the Ephesos Museum.",
+        "source": "https://hdgoe.at/zeiten-preise"
+      },
+      "highlights": {
+        "value": "Adults EUR 10, under-19s free; free Thursday evenings and on Human Rights Day (10 Dec 2026)",
+        "source": "https://hdgoe.at/zeiten-preise"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Groups must register in advance; individuals buy at the desk or online.",
+        "source": "https://hdgoe.at/zeiten-preise"
+      },
+      "booking": {
+        "link": "https://hdgoe.at/webshop_eng",
+        "note": "",
+        "source": "https://hdgoe.at/zeiten-preise"
+      },
+      "notes": "",
+      "gaps": []
+    },
+    {
+      "#": 43,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 43,
+        "Place": "St. Stephen's Cathedral (Stephansdom) and Stephansplatz",
+        "Type": "Cathedral / square",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Afternoon around the cathedral and the crowded square; people were taking photos. Compared the Gothic style to the Duomo in Milan. Unclear whether he went inside the cathedral.",
+        "Video timestamp": "~44:30",
+        "Certainty": "Visited (interior unclear)",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": "Yes — also visited in Video 1 (Christmas market at Stephansplatz).",
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "church/cathedral",
+      "coordinates": {
+        "lat": 48.2084923,
+        "lng": 16.3731269,
+        "note": "",
+        "source": "https://www.openstreetmap.org/way/212496461"
+      },
+      "address": {
+        "value": "Stephansplatz 3, 1010 Wien",
+        "source": "https://www.openstreetmap.org/way/212496461"
+      },
+      "hours": {
+        "value": "Tourist visits to the nave: Mon–Sat 9:00–11:30 & 13:00–16:30; Sun & holidays 13:00–16:30 (may be restricted during services). North tower Apr–Dec: Mon–Thu 9:00–21:30, Fri–Sun 9:00–19:00. Cathedral open for prayer 6:00–22:00 (Sun/holidays 7:00–22:00)",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://stephansdom-wien.at/besichtigung"
+      },
+      "description": {
+        "value": "Vienna's Gothic cathedral and city landmark, shaping the city for over 800 years; its 136.44 m South Tower can be climbed via 343 steps.",
+        "source": "https://stephansdom-wien.at/besichtigung ; https://www.stephanskirche.at/"
+      },
+      "highlights": {
+        "value": "South Tower view; Pummerin (20 t, Austria's largest bell) via North Tower lift; catacombs (guided only); Giant's Door; All-Inclusive ticket EUR 29",
+        "source": "https://www.stephanskirche.at/ ; https://stephansdom-wien.at/besichtigung"
+      },
+      "reservation": {
+        "needed": "unknown",
+        "note": "",
+        "source": "https://stephansdom-wien.at/besichtigung"
+      },
+      "booking": {
+        "link": "https://stephansdom-wien.at/tickets",
+        "note": "",
+        "source": "https://stephansdom-wien.at/tickets"
+      },
+      "notes": "",
+      "gaps": [
+        "reservation_needed"
+      ]
+    },
+    {
+      "#": 44,
+      "original": {
+        "Day in video": "Day 4",
+        "#": 44,
+        "Place": "Fiaker (horse-drawn carriage) ride around Vienna",
+        "Type": "Activity / tour",
+        "City": "Vienna",
+        "Country": "Austria",
+        "What they did or ate": "Booked a 20-minute ride for €60 (each carriage seats four; about €100 for an hour). Coachman in a formal suit. The route passed key landmarks and small alleyways. He recommended this as a tip for Vienna. The starting point is not named; the scene follows the cathedral square.",
+        "Video timestamp": "~45:41",
+        "Certainty": "Visited",
+        "Source video": "Video 2: From Hallstatt to Vienna (Quang Vinh)",
+        "Also in other video": null,
+        "Go? (Yes / Maybe / No)": null,
+        "My day": null,
+        "My notes": null
+      },
+      "identified_name": "n/a (named in input)",
+      "identification_confidence": "n/a",
+      "identification_evidence": "n/a",
+      "logger_identification_note": "",
+      "category": "activity/tour",
+      "coordinates": {
+        "lat": 48.2089333,
+        "lng": 16.3729761,
+        "note": "Fiaker stand at Stephansplatz (OSM). Video 2 does not name the start point; the scene follows the cathedral square.",
+        "source": "https://www.openstreetmap.org/node/348094045"
+      },
+      "address": {
+        "value": "Fiaker stand, Stephansplatz, 1010 Wien (other stands: Michaelerplatz, Albertinaplatz, Petersplatz, Burgtheater/Volksgarten)",
+        "source": "https://www.wien.info/de/sehen-erleben/wien-entdecken/touren-guides/fiaker-345828"
+      },
+      "hours": {
+        "value": "unknown",
+        "seasonal_dates": "",
+        "season_year": "",
+        "note": "",
+        "source": "https://www.wien.info/de/sehen-erleben/wien-entdecken/touren-guides/fiaker-345828"
+      },
+      "description": {
+        "value": "Traditional two-horse carriage rides through Vienna's Old Town from stands such as Stephansplatz, a classic way to see the centre.",
+        "source": "https://www.wien.info/de/sehen-erleben/wien-entdecken/touren-guides/fiaker-345828"
+      },
+      "highlights": {
+        "value": "Small tour ~20 min EUR 60 per carriage (Old Town); large tour ~40 min EUR 105 (Ringstrasse + Old Town)",
+        "source": "https://www.wien.info/de/sehen-erleben/wien-entdecken/touren-guides/fiaker-345828 ; https://www.youtube.com/watch?v=GfGcRi_WPV4"
+      },
+      "reservation": {
+        "needed": "no",
+        "note": "Take a carriage at a stand; individual rides can also be booked directly with Fiaker companies.",
+        "source": "https://www.wien.info/de/sehen-erleben/wien-entdecken/touren-guides/fiaker-345828"
+      },
+      "booking": {
+        "link": "n/a",
+        "note": "",
+        "source": "https://www.wien.info/de/sehen-erleben/wien-entdecken/touren-guides/fiaker-345828"
+      },
+      "notes": "",
+      "gaps": [
+        "hours"
+      ]
+    }
+  ]
+}

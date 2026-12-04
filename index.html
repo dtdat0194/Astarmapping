@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astar trip map</title>
+  <link rel="icon" href="assets/pin.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="journal-bar">
+    <h1>Astar trip map</h1>
+    <div class="header-side">
+      <nav id="city-switcher" class="cities" aria-label="Cities"></nav>
+      <button type="button" id="route-toggle" class="route-toggle" aria-expanded="false" aria-controls="route-panel">Route</button>
+    </div>
+  </header>
+  <div class="stage">
+    <div id="map" role="region" aria-label="Map"></div>
+    <p id="map-note" class="map-note" hidden></p>
+    <aside id="place-popup" class="place-popup" hidden aria-label="Place details">
+      <h2 id="popup-title"></h2>
+      <div class="sprig" aria-hidden="true">
+        <svg viewBox="0 0 24 12" width="22" height="11">
+          <path d="M2 6h20" fill="none" stroke="currentColor" stroke-width="0.6"/>
+          <path d="M12 6c-1.2-3-3.4-4.2-5.2-3.2C8.6 4.6 10 6 12 6c2 0 3.4-1.4 5.2-3.2C15.4 1.8 13.2 3 12 6z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p id="popup-short"></p>
+      <button type="button" id="more-toggle" aria-expanded="false" aria-controls="detail">More</button>
+      <div id="detail-wrap" hidden>
+        <div id="detail"></div>
+        <div class="scroll-track" id="scroll-track" hidden>
+          <div class="scroll-thumb" id="scroll-thumb"></div>
+        </div>
+      </div>
+    </aside>
+    <aside id="route-panel" class="route-panel" hidden aria-labelledby="route-heading">
+      <div class="route-title">
+        <h2 id="route-heading">Route</h2>
+        <button type="button" id="close-route">Close</button>
+      </div>
+      <div class="route-selected">
+        <div class="panel-head">
+          <h3>Selected</h3>
+          <button type="button" id="clear-route">Clear</button>
+        </div>
+        <ol id="route-list" class="route-list"></ol>
+      </div>
+      <div class="route-status">
+        <p id="route-message" class="route-message"></p>
+        <div id="travel-times" class="travel-times"></div>
+      </div>
+      <div class="panel-head">
+        <h3 id="places-heading">This city</h3>
+        <p id="places-count"></p>
+      </div>
+      <ul id="place-list" class="place-list"></ul>
+    </aside>
+    <p id="data-source" class="visually-hidden">Loading places…</p>
+  </div>
+  <noscript><p>This map needs JavaScript.</p></noscript>
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
