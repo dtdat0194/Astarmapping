@@ -1,4 +1,5 @@
 import { categoryLabel } from "./categories.js";
+import { stripVideoMentions } from "./strip-video-mentions.js";
 import {
   displayField,
   hasLocation,
@@ -17,9 +18,16 @@ export function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+function shownText(text) {
+  if (text === "unknown") return "unknown";
+  const cleaned = stripVideoMentions(text);
+  return cleaned && cleaned.trim() ? cleaned.trim() : "unknown";
+}
+
 function fact(label, text) {
-  const unknown = text === "unknown";
-  const body = unknown ? "unknown" : escapeHtml(text);
+  const bodyText = shownText(text);
+  const unknown = bodyText === "unknown";
+  const body = unknown ? "unknown" : escapeHtml(bodyText);
   return `<div class="fact"><dt>${label}</dt><dd${unknown ? ' class="unknown"' : ""}>${body}</dd></div>`;
 }
 
@@ -85,8 +93,9 @@ export function placeCardHtml(place, options = {}) {
     ? fact("Booking link", "unknown")
     : bookingFact(place);
 
-  const did = place.whatTheyDidOrAte
-    ? `<p class="did"><span>What they did</span> ${escapeHtml(place.whatTheyDidOrAte)}</p>`
+  const didText = place.whatTheyDidOrAte ? shownText(place.whatTheyDidOrAte) : "";
+  const did = didText && didText !== "unknown"
+    ? `<p class="did"><span>What they did</span> ${escapeHtml(didText)}</p>`
     : "";
 
   return `<article class="popup-card" data-label="${escapeHtml(place.label)}">

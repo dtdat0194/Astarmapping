@@ -14,6 +14,7 @@ import {
   safeHttpUrl,
 } from "./normalize.js";
 import { placeCardHtml } from "./popup.js";
+import { stripVideoMentions } from "./strip-video-mentions.js";
 import { formatDuration, planTravelTimes } from "./routing.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -150,6 +151,8 @@ test("nested enriched file pins 42 places and leaves two unknown", () => {
   assert.doesNotMatch(hiddenCredits, /Chloe Nguyen|Quang Vinh|youtube/i);
   assert.match(hiddenCredits, /What they did/);
   assert.match(hiddenCredits, /belvedere\.at\/en\/tickets/);
+  assert.doesNotMatch(hiddenCredits, /seen in both videos/);
+  assert.match(hiddenCredits, /Klimt(?:'|&#39;)s The Kiss;/);
 
   const unverified = places.find((place) => place.number === 27);
   const unverifiedHtml = placeCardHtml(unverified, { listBanner: false });
@@ -158,6 +161,95 @@ test("nested enriched file pins 42 places and leaves two unknown", () => {
   assert.match(unverifiedHtml, /· low/);
   assert.doesNotMatch(unverifiedHtml, /<h3>[^<]*unverified/);
   assert.match(unverifiedHtml, /location unknown/);
+});
+
+test("displayed text drops video and vlogger phrases and keeps the place fact", () => {
+  const cases = [
+    ["Klimt's The Kiss (seen in both videos)", "Klimt's The Kiss"],
+    ["Christmas lights in winter (as filmed in Video 1)", "Christmas lights in winter"],
+    [
+      "Baked potato stall (classic potato with garlic-and-chive sauce, as eaten in Video 1)",
+      "Baked potato stall (classic potato with garlic-and-chive sauce)",
+    ],
+    ["very popular (Video 1 found it booked out until 7 Dec)", "very popular (booked out until 7 Dec)"],
+    [
+      "Site offered online reservations before the closure; Video 1 could not get in (booked through 7 Dec). Booking channel after the reopening not yet published.",
+      "Site offered online reservations before the closure (booked through 7 Dec). Booking channel after the reopening not yet published.",
+    ],
+    [
+      "Moncler's Vienna boutique on the luxury shopping street Kohlmarkt, where Chloe bought a warm jacket.",
+      "Moncler's Vienna boutique on the luxury shopping street Kohlmarkt.",
+    ],
+    ["homemade pasta (Video 1)", "homemade pasta"],
+    [
+      "carousel and illuminated decorations (Video 1 saw the carousel, floating heart and ice rink)",
+      "carousel and illuminated decorations (the carousel, floating heart and ice rink)",
+    ],
+    ["warm refuge in winter (Video 1 rated it ~4/10)", "warm refuge in winter"],
+    [
+      "changing special exhibitions (Video 1 saw a Johann Strauss bicentenary display)",
+      "changing special exhibitions (a Johann Strauss bicentenary display)",
+    ],
+    [
+      "children's workshop yurt; Video 1 also saw a mini farm and had roast chestnuts and mulled wine",
+      "children's workshop yurt; a mini farm and had roast chestnuts and mulled wine",
+    ],
+    [
+      "Reservations by phone (+43 1 512 61 77); Video 1 found it fully booked for December.",
+      "Reservations by phone (+43 1 512 61 77); fully booked for December.",
+    ],
+    ["Demel Kaiserschmarrn (150 g portion; Video 1)", "Demel Kaiserschmarrn (150 g portion)"],
+    ["Wiener schnitzel (Video 1, ~7/10)", "Wiener schnitzel"],
+    [
+      "Wiener schnitzel with potatoes, cranberry jam, and lemon; Chloe rated it about 7/10. Restaurant not named.",
+      "Wiener schnitzel with potatoes, cranberry jam, and lemon. Restaurant not named.",
+    ],
+    [
+      "Salzburg Airport W. A. Mozart, the city's airport west of the centre, where Video 2 began (arriving from Istanbul).",
+      "Salzburg Airport W. A. Mozart, the city's airport west of the centre (arriving from Istanbul).",
+    ],
+    ["narrow lanes (Video 2 found it crowded)", "narrow lanes (crowded)"],
+    [
+      "The parish figure is used here. Video 2 found the ossuary closed that day.",
+      "The parish figure is used here. The ossuary closed that day.",
+    ],
+    [
+      "Unidentified lakeside restaurant in Hallstatt where Video 2 had lunch (fish, salad, fish soup).",
+      "Unidentified lakeside restaurant in Hallstatt (fish, salad, fish soup).",
+    ],
+    ["near the cathedral (Video 2).", "near the cathedral."],
+    [
+      "Mozart documents (Video 2 saw the piano area and his handwriting)",
+      "Mozart documents (the piano area and his handwriting)",
+    ],
+    [
+      "entrance (Video 2); ask for your language at the desk (Video 2 found a Vietnamese segment)",
+      "entrance; ask for your language at the desk",
+    ],
+    ["Palace apartments (no filming inside, Video 2)", "Palace apartments (no filming inside)"],
+    [
+      'The voiceover never says "St. Gilgen"; the official video description lists it, and the details match.',
+      "",
+    ],
+    [
+      "The square is not named in the video; it is identified from the giant public chess set.",
+      "It is identified from the giant public chess set.",
+    ],
+    [
+      "The bridge is not named in the video; this is Salzburg's well-known love-lock bridge.",
+      "This is Salzburg's well-known love-lock bridge.",
+    ],
+    [
+      "Found the same pancake dessert from the start of the video (Kaiserschmarrn-style) next to a church.",
+      "Found the same pancake dessert (Kaiserschmarrn-style) next to a church.",
+    ],
+    ["or the National Library in this video.", "or the National Library."],
+    ["cone (prices on the sign as filmed in 2025)", "cone (prices on the sign)"],
+  ];
+  for (const [input, expected] of cases) {
+    assert.equal(stripVideoMentions(input), expected, input);
+  }
+  assert.equal(stripVideoMentions("unknown"), "unknown");
 });
 
 test("missing enriched fields stay unknown and partial coordinates are dropped", () => {

@@ -1,6 +1,7 @@
 import { cityCamera, DEFAULT_CITY, orderedCities } from "./cities.js";
 import { hasLocation, hoursText, known, normalizePlace } from "./normalize.js";
 import { escapeHtml, placeCardHtml } from "./popup.js";
+import { stripVideoMentions } from "./strip-video-mentions.js";
 import {
   formatDistance,
   formatDuration,
@@ -216,13 +217,14 @@ function renderList() {
 }
 
 function shortLine(place) {
-  const hours = hoursText(place);
-  if (hours !== "unknown") return `Hours ${hours.split(/[;.]/)[0].trim()}`;
+  const hours = stripVideoMentions(hoursText(place));
+  if (hours && hours !== "unknown") return `Hours ${hours.split(/[;.]/)[0].trim()}`;
   const fallback = [place.description, place.highlights, place.address, place.whatTheyDidOrAte]
     .find((value) => known(value));
   if (!fallback) return "Hours unknown";
-  const text = Array.isArray(fallback) ? String(fallback[0]) : String(fallback);
-  return text.split(/[;.]/)[0].trim();
+  const text = stripVideoMentions(Array.isArray(fallback) ? String(fallback[0]) : String(fallback));
+  const segment = text.split(/[;.]/)[0].trim();
+  return segment || "Hours unknown";
 }
 
 function applyMore() {
