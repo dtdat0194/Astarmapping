@@ -12,7 +12,7 @@ python3 scripts/serve.py
 
 Open http://127.0.0.1:8080
 
-The page starts zoomed in on Vienna. Places from the stand-in list have no coordinates, so they are not pins. Each one is marked **location unknown**. Click a name to open the popup. Choose **Add** on a few places to line them up in the route panel.
+The page starts zoomed in on Vienna and loads `data/places-enriched.json`. Places with numeric coordinates are pins. Two places keep the coordinate string "unknown" and stay in the list as location unknown. Click a pin or a name to open the popup. Choose **Add** on a few places to line them up in the route panel.
 
 ## Google Maps key
 
@@ -45,9 +45,9 @@ The browser sends the key to Google from the page, because this stays a static s
 
 The app loads `data/places-enriched.json` when that file exists and its `places` array is not empty. Otherwise it loads `data/places-visited-standin.json`.
 
-The stand-in is the "Places visited" sheet (44 places). It has no coordinates, hours, or links. The spreadsheet `data/Trip plan - combined.xlsx` is the source reference. The site does not read it. The "Mentioned only" sheet is not mapped.
+`data/places-enriched.json` is the researcher's nested file. The loader reads `original.*` sheet columns, `coordinates.lat` / `coordinates.lng`, and the `.value` / `.source` objects. It does not rewrite that file. A coordinate that is the string "unknown" is not a pin. The stand-in file is the fallback when the enriched file is missing or empty. The spreadsheet is reference only. The site does not read it. The "Mentioned only" sheet is not mapped.
 
-The enriched JSON shape is documented in [data/ENRICHED_SHAPE.md](data/ENRICHED_SHAPE.md). Unknown facts stay `null` and the popup shows the word unknown. A place without both `lat` and `lng` is not a marker.
+Field details are in [data/ENRICHED_SHAPE.md](data/ENRICHED_SHAPE.md). Missing facts stay as written ("unknown" or "n/a ..."). The original place label stays the displayed name. An identified name is shown with its confidence, and a low-confidence or unverified candidate is not used as the name.
 
 City buttons come from the `city` field, so a new city shows up when the data has it. The camera centers for Vienna, Salzburg, Hallstatt, St. Gilgen, and Wattens live only in `js/cities.js`. They are view centers, not place locations. A city with no entry there is listed, and the map does not jump to a guessed point.
 

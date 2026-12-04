@@ -94,7 +94,65 @@ test("every sheet Type maps to one category", () => {
   }
   assert.equal(resolveCategory("park", "Museum"), "park");
   assert.equal(resolveCategory("not-a-category", "Museum"), "museum");
+  assert.equal(resolveCategory("Christmas market", "Market / food stall"), "christmas-market");
+  assert.equal(resolveCategory("food stall", "Shop"), "food-stall");
+  assert.equal(resolveCategory("church/cathedral", "Attraction"), "cathedral");
+  assert.equal(resolveCategory("activity/tour", "Event"), "activity");
   assert.equal(categoryFor("something new"), "other");
+});
+
+test("nested enriched file pins 42 places and leaves two unknown", () => {
+  const data = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const places = data.places.map((raw, index) => normalizePlace(raw, index));
+  assert.equal(places.length, 44);
+  const located = places.filter((place) => hasLocation(place));
+  assert.equal(located.length, 42);
+  const unpinned = places.filter((place) => !hasLocation(place));
+  assert.deepEqual(unpinned.map((place) => [place.number, place.label]), [
+    [26, "Unnamed lakeside restaurant"],
+    [27, "Unnamed souvenir market, city center"],
+  ]);
+  for (const place of places) {
+    assert.ok(CATEGORIES[place.category], `${place.number} ${place.category}`);
+    assert.equal(place.label, data.places[place.number - 1].original.Place);
+    for (const camera of Object.values(CITY_CAMERAS)) {
+      assert.ok(!(place.lat === camera.lat && place.lng === camera.lng), place.label);
+    }
+  }
+
+  const stall = places.find((place) => place.number === 2);
+  assert.equal(stall.category, "christmas-market");
+  assert.equal(stall.originalType, "Market / food stall");
+  assert.equal(stall.city, "Vienna");
+  assert.match(stall.hours, /10:00/);
+  assert.match(stall.hoursSeasonal, /14 Nov/);
+  assert.match(stall.identifiedName, /Altwiener/);
+  assert.equal(stall.identificationConfidence, "high");
+  const stallHtml = placeCardHtml(stall, { listBanner: false });
+  assert.match(stallHtml, /<h3>Unnamed market stall in the city center<\/h3>/);
+  assert.match(stallHtml, /Altwiener/);
+  assert.match(stallHtml, /high/);
+
+  const belvedere = places.find((place) => place.number === 6);
+  assert.match(belvedere.description, /Baroque palace/);
+  assert.match(belvedere.highlights, /The Kiss/);
+  assert.match(belvedere.hours, /9:00/);
+  assert.equal(belvedere.reservationNeeded, "recommended");
+  assert.equal(safeHttpUrl(belvedere.bookingLink), "https://www.belvedere.at/en/tickets");
+  assert.ok(belvedere.sourceUrls.some((url) => url.includes("belvedere.at")));
+  const belvedereHtml = placeCardHtml(belvedere, { listBanner: false });
+  assert.match(belvedereHtml, /<h3>Belvedere Palace and Museum/);
+  assert.match(belvedereHtml, /Klimt/);
+  assert.match(belvedereHtml, /belvedere\.at\/en\/tickets/);
+  assert.doesNotMatch(belvedereHtml, /n\/a \(named in input\)/);
+
+  const unverified = places.find((place) => place.number === 27);
+  const unverifiedHtml = placeCardHtml(unverified, { listBanner: false });
+  assert.match(unverifiedHtml, /<h3>Unnamed souvenir market, city center<\/h3>/);
+  assert.match(unverifiedHtml, /unverified/);
+  assert.match(unverifiedHtml, /· low/);
+  assert.doesNotMatch(unverifiedHtml, /<h3>[^<]*unverified/);
+  assert.match(unverifiedHtml, /location unknown/);
 });
 
 test("missing enriched fields stay unknown and partial coordinates are dropped", () => {

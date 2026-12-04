@@ -159,8 +159,11 @@ function renderCities() {
 
 function renderSource() {
   const chip = $("#data-source");
+  const located = state.places.filter((place) => hasLocation(place)).length;
+  document.body.dataset.pins = String(located);
+  document.body.dataset.placeCount = String(state.places.length);
   if (state.source === "enriched") {
-    chip.textContent = "Enriched places";
+    chip.textContent = `Enriched file · ${located} pins`;
     return;
   }
   chip.textContent = "Stand-in list. No enriched file yet.";

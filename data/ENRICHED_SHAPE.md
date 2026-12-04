@@ -2,6 +2,21 @@
 
 The site loads `data/places-enriched.json` when that file exists and its `places` array is not empty. Until then it uses `data/places-visited-standin.json`.
 
+The committed enriched file is nested. The loader reads it as-is:
+
+- Sheet columns are under `original` (`Place`, `City`, `Type`, `Day in video`, `#`, `Country`, `What they did or ate`, `Video timestamp`, `Certainty`, `Source video`, `Also in other video`, `My notes`, and the other original columns).
+- `coordinates.lat` and `coordinates.lng` are numbers, or the string `"unknown"`. Only numbers become a pin. `"unknown"` stays off the map.
+- `address`, `hours`, `description`, and `highlights` are objects. The text is `.value`. Hours also use `.seasonal_dates`.
+- `reservation.needed` is yes, no, or recommended.
+- `booking.link` is a URL, or an `n/a` string.
+- Each of those objects can have a `.source` string. URLs in those strings are the popup's Sources links.
+- `category` may use spaces or slashes (`Christmas market`, `food stall`, `church/cathedral`, `activity/tour`). The loader maps those onto icon ids (`christmas-market`, `food-stall`, `cathedral`, `activity`).
+- `identified_name` and `identification_confidence` are kept beside the original label. `n/a (named in input)` means the sheet already named the place, so the label stays the name. A low-confidence or unverified candidate is shown with its confidence and is not used as the name.
+
+`"unknown"` means a fact was not found in a source. `"n/a ..."` means it does not apply. Both are shown as written.
+
+The loader still accepts the flat shape below. That shape is not what `places-enriched.json` uses.
+
 The enriched file replaces the stand-in. Include every place that should appear, not only the new columns. Keep each original place label. Do not invent coordinates, hours, links, addresses, or names. Leave unknown facts as `null` (or omit them). The page prints **unknown** for those fields and does not hide the row.
 
 A place is drawn on the map only when both `lat` and `lng` are numbers. Anything else stays in the city list as **location unknown**.

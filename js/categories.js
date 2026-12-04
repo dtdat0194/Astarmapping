@@ -56,10 +56,24 @@ export function categoryFor(originalType) {
   return "other";
 }
 
+// Enriched categories use spaces and slashes. Icon files use hyphenated ids.
+const CATEGORY_ALIASES = {
+  "christmas market": "christmas-market",
+  "food stall": "food-stall",
+  "church/cathedral": "cathedral",
+  "church-cathedral": "cathedral",
+  "activity/tour": "activity",
+  "activity-tour": "activity",
+};
+
 export function resolveCategory(rawCategory, originalType) {
   if (typeof rawCategory === "string") {
-    const key = rawCategory.trim().toLowerCase();
-    if (Object.prototype.hasOwnProperty.call(CATEGORIES, key)) return key;
+    const text = rawCategory.trim().toLowerCase();
+    const alias = CATEGORY_ALIASES[text];
+    if (alias && Object.prototype.hasOwnProperty.call(CATEGORIES, alias)) return alias;
+    const slug = text.replace(/[/\s]+/g, "-");
+    if (Object.prototype.hasOwnProperty.call(CATEGORIES, slug)) return slug;
+    if (Object.prototype.hasOwnProperty.call(CATEGORIES, text)) return text;
   }
   return categoryFor(originalType);
 }
