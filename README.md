@@ -1,1 +1,62 @@
-# Astarmapping
+# Astar trip map
+
+Pixel-art map of places logged from the Austria travel videos. It is a static site (HTML, CSS, and JavaScript, no build step) so it can run on localhost now and on GitHub Pages later.
+
+The mascot is an original pixel king named King Bob. The drawing is made by `scripts/make_pixel_art.py`. It is not copied from a film still or a logo.
+
+## Run on localhost
+
+```bash
+python3 scripts/serve.py
+```
+
+Open http://127.0.0.1:8080
+
+The page starts zoomed in on Vienna. Places from the stand-in list have no coordinates, so they are not pins. Each one is marked **location unknown**. Click a name to open the popup. Choose **Add** on a few places to line them up in the route panel.
+
+## Google Maps key
+
+Travel times use the Google Maps Routes API (`computeRoutes`) for walking, public transport, and driving. The key is not in the repo.
+
+`scripts/serve.py` checks, in order:
+
+1. The `GOOGLE_MAPS_API_KEY` environment variable.
+2. `config.local.json` (gitignored) if you created one.
+
+`config.example.json` is the committed example. Its key is empty. Copy it and paste a key only on your machine:
+
+```bash
+cp config.example.json config.local.json
+```
+
+Or start the server with the variable set:
+
+```bash
+GOOGLE_MAPS_API_KEY=your-key python3 scripts/serve.py
+```
+
+The server does not write the key to disk and does not print it. Do not commit a key. `config.local.json` is listed in `.gitignore`.
+
+Until a key is present, the route panel still lists the places you selected and says that walking, public transport, and car travel times are not available. It does not invent times. With a key, `js/routing.js` calls Google for those three modes.
+
+The browser sends the key to Google from the page, because this stays a static site. Restrict the key by HTTP referrer before you host the site.
+
+## Data
+
+The app loads `data/places-enriched.json` when that file exists and its `places` array is not empty. Otherwise it loads `data/places-visited-standin.json`.
+
+The stand-in is the "Places visited" sheet (44 places). It has no coordinates, hours, or links. The spreadsheet `data/Trip plan - combined.xlsx` is the source reference. The site does not read it. The "Mentioned only" sheet is not mapped.
+
+The enriched JSON shape is documented in [data/ENRICHED_SHAPE.md](data/ENRICHED_SHAPE.md). Unknown facts stay `null` and the popup shows the word unknown. A place without both `lat` and `lng` is not a marker.
+
+City buttons come from the `city` field, so a new city shows up when the data has it. The camera centers for Vienna, Salzburg, Hallstatt, St. Gilgen, and Wattens live only in `js/cities.js`. They are view centers, not place locations. A city with no entry there is listed, and the map does not jump to a guessed point.
+
+## Tests
+
+```bash
+node --test js/logic.test.js
+```
+
+## Credits
+
+Map tiles are from OpenStreetMap. If those tiles fail to load, the map switches to CARTO's Voyager style, which is also OpenStreetMap data. Leaflet 1.9.4 (BSD-2-Clause) is vendored in `vendor/leaflet`. Nunito and Press Start 2P are under the SIL Open Font License (`vendor/fonts`).

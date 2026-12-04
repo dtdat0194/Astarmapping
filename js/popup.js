@@ -1,0 +1,91 @@
+import { categoryLabel } from "./categories.js";
+import {
+  displayField,
+  hasLocation,
+  hoursText,
+  known,
+  reservationText,
+  safeHttpUrl,
+} from "./normalize.js";
+
+export function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
+}
+
+function fact(label, text) {
+  const unknown = text === "unknown";
+  const body = unknown ? "unknown" : escapeHtml(text);
+  return `<div class="fact"><dt>${label}</dt><dd${unknown ? ' class="unknown"' : ""}>${body}</dd></div>`;
+}
+
+function linkFact(label, values) {
+  if (!values.length) return fact(label, "unknown");
+  const html = values.map((value) => {
+    const url = safeHttpUrl(value);
+    if (!url) return escapeHtml(String(value));
+    const safe = escapeHtml(url);
+    return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>`;
+  }).join("<br>");
+  return `<div class="fact"><dt>${label}</dt><dd>${html}</dd></div>`;
+}
+
+function bookingFact(place) {
+  if (!known(place.bookingLink)) return fact("Booking link", "unknown");
+  const url = safeHttpUrl(place.bookingLink);
+  if (!url) return fact("Booking link", place.bookingLink);
+  return linkFact("Booking link", [url]);
+}
+
+export function placeCardHtml(place, options = {}) {
+  const where = [place.city, place.country].filter(Boolean).map((part) => escapeHtml(part)).join(", ");
+  const unnamed = /^unnamed\b/i.test(place.label) || known(place.identifiedName) || known(place.identificationConfidence);
+  const bits = [];
+  if (place.dayInVideo) bits.push(escapeHtml(place.dayInVideo));
+  if (place.videoTimestamp) bits.push(escapeHtml(place.videoTimestamp));
+  if (place.certainty) bits.push(escapeHtml(place.certainty));
+  if (place.sourceVideo) bits.push(escapeHtml(place.sourceVideo));
+  if (place.alsoInOtherVideo) bits.push(escapeHtml(place.alsoInOtherVideo));
+
+  const banner = options.listBanner
+    ? `<p class="list-popup-note">No place has coordinates yet, so there are no map markers. This is the marker popup, opened from the place list.</p>`
+    : "";
+
+  const identity = unnamed
+    ? `${fact("Identified name", displayField(place.identifiedName))}${fact("Confidence", displayField(place.identificationConfidence))}`
+    : "";
+
+  const did = place.whatTheyDidOrAte
+    ? `<p class="did"><span>What they did</span> ${escapeHtml(place.whatTheyDidOrAte)}</p>`
+    : "";
+
+  return `<article class="popup-card" data-label="${escapeHtml(place.label)}">
+    ${banner}
+    <header class="popup-head">
+      <img src="assets/icons/${escapeHtml(place.category)}.png" width="48" height="48" alt="">
+      <div>
+        <h3>${escapeHtml(place.label)}</h3>
+        <p class="type-line">${escapeHtml(place.originalType)} · ${escapeHtml(categoryLabel(place.category))}</p>
+        <p class="type-line">${where}</p>
+      </div>
+    </header>
+    ${hasLocation(place) ? "" : `<p class="loc-flag">location unknown</p>`}
+    <dl class="facts">
+      ${fact("Description", displayField(place.description))}
+      ${fact("Highlights", displayField(place.highlights))}
+      ${fact("Hours", hoursText(place))}
+      ${fact("Notes", displayField(place.myNotes))}
+      ${fact("Reservation needed", reservationText(place.reservationNeeded))}
+      ${bookingFact(place)}
+      ${fact("Address", displayField(place.address))}
+      ${linkFact("Sources", place.sourceUrls)}
+      ${identity}
+    </dl>
+    ${did}
+    ${bits.length ? `<p class="meta-line">${bits.join(" · ")}</p>` : ""}
+  </article>`;
+}

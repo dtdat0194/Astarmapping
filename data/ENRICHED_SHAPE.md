@@ -1,0 +1,65 @@
+# Enriched places file
+
+The site loads `data/places-enriched.json` when that file exists and its `places` array is not empty. Until then it uses `data/places-visited-standin.json`.
+
+The enriched file replaces the stand-in. Include every place that should appear, not only the new columns. Keep each original place label. Do not invent coordinates, hours, links, addresses, or names. Leave unknown facts as `null` (or omit them). The page prints **unknown** for those fields and does not hide the row.
+
+A place is drawn on the map only when both `lat` and `lng` are numbers. Anything else stays in the city list as **location unknown**.
+
+`identifiedName` is only for a place whose label starts out unnamed, and only after someone has actually identified it. Put `high`, `medium`, or `low` in `identificationConfidence` at the same time. Leave both `null` when it is still unnamed. Do not replace `label`.
+
+`category` is optional. If it is one of the ids below, the map uses it. Otherwise the app derives a category from `originalType` and still shows that original text.
+
+Category ids: `museum`, `restaurant`, `cafe`, `christmas-market`, `shop`, `park`, `viewpoint`, `neighborhood`, `food-stall`, `market`, `airport`, `square`, `bridge`, `palace`, `library`, `cathedral`, `landmark`, `event`, `activity`, `attraction`, `other`.
+
+```json
+{
+  "places": [
+    {
+      "label": "original place name from the sheet",
+      "originalType": "original Type cell",
+      "category": "cafe",
+      "city": "Vienna",
+      "country": "Austria",
+      "dayInVideo": "Day 1",
+      "number": 1,
+      "whatTheyDidOrAte": "text from the sheet, or null",
+      "videoTimestamp": "text or null",
+      "certainty": "text or null",
+      "sourceVideo": "text or null",
+      "alsoInOtherVideo": "text or null",
+      "go": "Yes, Maybe, No, or null",
+      "myDay": "text or null",
+      "myNotes": "text or null",
+      "lat": null,
+      "lng": null,
+      "address": null,
+      "hours": null,
+      "hoursSeasonal": null,
+      "description": null,
+      "highlights": null,
+      "reservationNeeded": null,
+      "bookingLink": null,
+      "sourceUrls": [],
+      "identifiedName": null,
+      "identificationConfidence": null
+    }
+  ]
+}
+```
+
+Field notes:
+
+- `lat`, `lng`: decimal degrees, or `null`. Both are required before a marker is drawn.
+- `address`: street address string, or `null`.
+- `hours`: open and close text, such as `"09:00-18:00"`, or `null`.
+- `hoursSeasonal`: seasonal dates, such as Christmas market dates, or `null`. The popup shows this with the hours.
+- `description`: short description, or `null`.
+- `highlights`: a string or an array of strings, or `null`.
+- `reservationNeeded`: `"yes"`, `"no"`, or `"recommended"`, or `null`.
+- `bookingLink`: an `http` or `https` URL, or `null`.
+- `sourceUrls`: URLs for the enriched facts. An empty array shows as unknown.
+- `myNotes`: the sheet column "My notes". This is the popup's Notes row.
+- `identifiedName`, `identificationConfidence`: see above. The example values are the shape, not facts about a real place.
+
+City-center coordinates used to aim the camera live only in `js/cities.js`. Do not copy them into this file.

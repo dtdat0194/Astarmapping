@@ -1,0 +1,469 @@
+import { CATEGORIES, categoryLabel } from "./categories.js";
+import { cityCamera, DEFAULT_CITY, orderedCities } from "./cities.js";
+import { hasLocation, normalizePlace } from "./normalize.js";
+import { escapeHtml, placeCardHtml } from "./popup.js";
+import {
+  decodePolyline,
+  formatDistance,
+  formatDuration,
+  planTravelTimes,
+  TRAVEL_MODES,
+} from "./routing.js";
+
+const state = {
+  places: [],
+  source: "stand-in",
+  city: DEFAULT_CITY,
+  selectedIds: [],
+  openId: null,
+  apiKey: "",
+  map: null,
+  markers: null,
+  routeLine: null,
+  timesStatus: "missing-key",
+  times: [],
+  activeMode: "WALK",
+};
+
+const markersById = new Map();
+let requestToken = 0;
+
+function $(selector) {
+  return document.querySelector(selector);
+}
+
+async function loadApiKey() {
+  try {
+    const response = await fetch("config.local.json", { cache: "no-store" });
+    if (!response.ok) return "";
+    const data = await response.json();
+    return typeof data.GOOGLE_MAPS_API_KEY === "string" ? data.GOOGLE_MAPS_API_KEY.trim() : "";
+  } catch {
+    return "";
+  }
+}
+
+async function loadPlaces() {
+  let enriched = null;
+  try {
+    enriched = await fetch("data/places-enriched.json", { cache: "no-store" });
+  } catch {
+    enriched = null;
+  }
+  if (enriched && enriched.ok) {
+    const data = await enriched.json();
+    if (data && Array.isArray(data.places) && data.places.length > 0) {
+      return {
+        source: "enriched",
+        places: data.places.map((raw, index) => normalizePlace(raw, index)),
+      };
+    }
+  }
+
+  const standin = await fetch("data/places-visited-standin.json", { cache: "no-store" });
+  if (!standin.ok) throw new Error(`Could not load stand-in places (HTTP ${standin.status}).`);
+  const data = await standin.json();
+  if (!data || !Array.isArray(data.places)) throw new Error("Stand-in file has no places array.");
+  return {
+    source: "stand-in",
+    places: data.places.map((raw, index) => normalizePlace(raw, index)),
+  };
+}
+
+function placesInCity() {
+  return state.places
+    .filter((place) => place.city === state.city)
+    .slice()
+    .sort((a, b) => (a.number ?? 0) - (b.number ?? 0));
+}
+
+function selectedPlaces() {
+  return state.selectedIds
+    .map((id) => state.places.find((place) => place.id === id))
+    .filter(Boolean);
+}
+
+function anyCoordinates() {
+  return state.places.some((place) => hasLocation(place));
+}
+
+function createMap() {
+  const Leaflet = window.L;
+  if (!Leaflet) throw new Error("Leaflet did not load.");
+  const camera = cityCamera(state.city) || cityCamera(DEFAULT_CITY);
+  state.map = Leaflet.map("map", { zoomControl: false });
+  if (camera) state.map.setView([camera.lat, camera.lng], camera.zoom);
+  Leaflet.control.zoom({ position: "topright" }).addTo(state.map);
+
+  const osm = Leaflet.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  });
+  const carto = Leaflet.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    maxZoom: 20,
+    subdomains: "abcd",
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  });
+  osm.addTo(state.map);
+  let tileErrors = 0;
+  osm.on("tileerror", () => {
+    tileErrors += 1;
+    if (tileErrors === 4 && state.map.hasLayer(osm)) {
+      state.map.removeLayer(osm);
+      carto.addTo(state.map);
+      console.info("OpenStreetMap tiles failed to load. Switched to CARTO voyager, which uses OpenStreetMap data.");
+    }
+  });
+  state.markers = Leaflet.layerGroup().addTo(state.map);
+}
+
+function moveCamera() {
+  const camera = cityCamera(state.city);
+  if (!camera || !state.map) return;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) state.map.setView([camera.lat, camera.lng], camera.zoom);
+  else state.map.flyTo([camera.lat, camera.lng], camera.zoom, { duration: 0.8 });
+}
+
+function syncMarkers() {
+  if (!state.markers) return;
+  const Leaflet = window.L;
+  state.markers.clearLayers();
+  markersById.clear();
+  for (const place of placesInCity()) {
+    if (!hasLocation(place)) continue;
+    const category = Object.prototype.hasOwnProperty.call(CATEGORIES, place.category) ? place.category : "other";
+    const icon = Leaflet.icon({
+      iconUrl: `assets/icons/${category}.png`,
+      iconSize: [48, 48],
+      iconAnchor: [24, 44],
+      popupAnchor: [0, -40],
+    });
+    const marker = Leaflet.marker([place.lat, place.lng], { icon, title: place.label, alt: place.label });
+    marker.bindPopup(placeCardHtml(place, { listBanner: false }), { maxWidth: 320 });
+    marker.on("click", () => openPlace(place.id, { fromMarker: true }));
+    marker.addTo(state.markers);
+    markersById.set(place.id, marker);
+  }
+}
+
+function renderCities() {
+  const cities = orderedCities(state.places);
+  $("#city-switcher").innerHTML = cities.map((city) => {
+    const pressed = city === state.city ? "true" : "false";
+    return `<button type="button" class="city-button" data-city="${escapeHtml(city)}" aria-pressed="${pressed}">${escapeHtml(city)}</button>`;
+  }).join("");
+  $("#map-city").textContent = state.city;
+  document.body.dataset.city = state.city;
+}
+
+function renderSource() {
+  const chip = $("#data-source");
+  if (state.source === "enriched") {
+    chip.textContent = "Enriched places";
+    return;
+  }
+  chip.textContent = "Stand-in list. No enriched file yet.";
+}
+
+function renderList() {
+  const list = $("#place-list");
+  const scroll = list.scrollTop;
+  const places = placesInCity();
+  const located = places.filter((place) => hasLocation(place)).length;
+  $("#places-count").textContent = `${places.length} places · ${located} on the map · ${places.length - located} location unknown`;
+  if (!places.length) {
+    list.innerHTML = `<li class="route-empty">No places for this city.</li>`;
+    return;
+  }
+  list.innerHTML = places.map((place) => {
+    const selectedIndex = state.selectedIds.indexOf(place.id);
+    const selected = selectedIndex >= 0;
+    const open = state.openId === place.id;
+    const bits = [];
+    if (place.number != null) bits.push(`#${place.number}`);
+    if (place.dayInVideo) bits.push(place.dayInVideo);
+    bits.push(place.originalType);
+    return `<li class="place${selected ? " is-selected" : ""}${open ? " is-open" : ""}">
+      <button type="button" class="place-open" data-open="${escapeHtml(place.id)}">
+        <img src="assets/icons/${escapeHtml(place.category)}.png" width="32" height="32" alt="">
+        <span class="place-copy">
+          <span class="place-name">${escapeHtml(place.label)}</span>
+          <span class="place-meta">${escapeHtml(bits.join(" · "))}</span>
+          ${hasLocation(place) ? `<span class="loc-known">on the map</span>` : `<span class="loc-unknown">location unknown</span>`}
+        </span>
+        ${selected ? `<span class="order-badge">${selectedIndex + 1}</span>` : ""}
+      </button>
+      <label class="add-check">
+        <input type="checkbox" data-add="${escapeHtml(place.id)}" ${selected ? "checked" : ""}>
+        <span>${selected ? "Added" : "Add"}</span>
+      </label>
+    </li>`;
+  }).join("");
+  list.scrollTop = scroll;
+}
+
+function renderDetail() {
+  const root = $("#detail");
+  const place = state.places.find((item) => item.id === state.openId);
+  if (!place) {
+    root.innerHTML = `<p class="empty-detail">Click a place name to open its popup. Every missing fact stays visible and says unknown.</p>`;
+    return;
+  }
+  root.innerHTML = placeCardHtml(place, { listBanner: !anyCoordinates() });
+  root.scrollTop = 0;
+}
+
+function renderMapNote() {
+  const note = $("#map-note");
+  const lines = [];
+  if (!cityCamera(state.city)) {
+    lines.push("No camera center is configured for this city, so the map stays where it is.");
+  }
+  const places = placesInCity();
+  if (places.length && places.every((place) => !hasLocation(place))) {
+    lines.push("No pins for this city. Places without a location stay in the list.");
+  }
+  note.textContent = lines.join(" ");
+  note.hidden = lines.length === 0;
+}
+
+function routeCopy(status, selected) {
+  if (status === "missing-key") {
+    const lines = [
+      "Walking, public transport, and car travel times are not available yet because the Google Maps key is missing.",
+    ];
+    if (selected.length && selected.some((place) => !hasLocation(place))) {
+      lines.push("These selected places have no coordinates yet, so a route line is not drawn.");
+    }
+    return lines.join(" ");
+  }
+  if (status === "need-two") return "Add at least two places with locations to request travel times.";
+  if (status === "missing-location") {
+    return "Travel times are not available because a selected place has no location.";
+  }
+  if (status === "loading") return "Asking Google Maps for walking, public transport, and car times.";
+  if (status === "ok") return "Travel times from the Google Maps Routes API, in the order you selected.";
+  return "";
+}
+
+function clearRouteLine() {
+  if (state.routeLine && state.map) {
+    state.map.removeLayer(state.routeLine);
+    state.routeLine = null;
+  }
+}
+
+function drawActiveRoute() {
+  clearRouteLine();
+  if (state.timesStatus !== "ok" || !state.map) return;
+  const chosen = state.times.find((item) => item.mode === state.activeMode && item.ok && (item.polyline || (item.polylines && item.polylines.length)))
+    || state.times.find((item) => item.ok && (item.polyline || (item.polylines && item.polylines.length)));
+  if (!chosen) return;
+  const encoded = chosen.polylines && chosen.polylines.length ? chosen.polylines : [chosen.polyline];
+  const Leaflet = window.L;
+  const lines = encoded.filter(Boolean).map((value) => Leaflet.polyline(decodePolyline(value), {
+    color: "#2f62d6",
+    weight: 5,
+    opacity: 0.9,
+  }));
+  if (!lines.length) return;
+  state.routeLine = Leaflet.layerGroup(lines).addTo(state.map);
+}
+
+function renderRoute() {
+  const selected = selectedPlaces();
+  const list = $("#route-list");
+  const panel = $("#route-panel");
+  panel.dataset.travelStatus = state.timesStatus;
+  panel.dataset.routeCount = String(selected.length);
+  $("#clear-route").disabled = selected.length === 0;
+  if (!selected.length) {
+    list.innerHTML = `<li class="route-empty">Select places with Add. They stay in the order you add them.</li>`;
+  } else {
+    list.innerHTML = selected.map((place, index) => `<li>
+      <span class="order-badge">${index + 1}</span>
+      <span class="route-name">
+        <strong title="${escapeHtml(place.label)}">${escapeHtml(place.label)}</strong>
+        <em>${escapeHtml(place.city)}${hasLocation(place) ? "" : " · location unknown"}</em>
+      </span>
+      <button type="button" data-remove="${escapeHtml(place.id)}">Remove</button>
+    </li>`).join("");
+  }
+
+  $("#route-message").textContent = routeCopy(state.timesStatus, selected);
+  $("#travel-times").innerHTML = TRAVEL_MODES.map((mode) => {
+    const card = state.times.find((item) => item.mode === mode.id);
+    let body = "not available yet";
+    let extra = "";
+    let className = "is-off";
+    if (state.timesStatus === "loading") {
+      body = "loading";
+      className = "is-wait";
+    } else if (state.timesStatus === "ok" && card && card.ok) {
+      body = `${formatDuration(card.duration)} · ${formatDistance(card.distanceMeters)}`;
+      className = state.activeMode === mode.id ? "is-on is-active" : "is-on";
+      if (card.note) extra = `<small>${escapeHtml(card.note)}</small>`;
+    } else if (state.timesStatus === "ok" && card && !card.ok) {
+      body = `could not load (${card.error})`;
+      className = "is-bad";
+    }
+    const tag = state.timesStatus === "ok" && card && card.ok ? "button" : "div";
+    const modeAttr = tag === "button" ? ` type="button" data-mode="${mode.id}"` : "";
+    return `<${tag} class="time-card ${className}"${modeAttr}>
+      <h3>${escapeHtml(mode.label)}</h3>
+      <p>${escapeHtml(body)}</p>
+      ${extra}
+    </${tag}>`;
+  }).join("");
+}
+
+function renderAll() {
+  renderSource();
+  renderCities();
+  renderList();
+  renderDetail();
+  renderMapNote();
+  syncMarkers();
+  renderRoute();
+}
+
+function setCity(city) {
+  if (city === state.city) return;
+  state.city = city;
+  const open = state.places.find((place) => place.id === state.openId);
+  if (open && open.city !== city) state.openId = null;
+  renderCities();
+  renderList();
+  renderDetail();
+  renderMapNote();
+  syncMarkers();
+  moveCamera();
+}
+
+function openPlace(id, options = {}) {
+  state.openId = id;
+  renderList();
+  renderDetail();
+  if (!options.fromMarker) {
+    const marker = markersById.get(id);
+    if (marker) marker.openPopup();
+  }
+}
+
+function toggleSelected(id, on) {
+  const has = state.selectedIds.includes(id);
+  if (on && !has) state.selectedIds.push(id);
+  if (!on && has) state.selectedIds = state.selectedIds.filter((item) => item !== id);
+  renderList();
+  refreshTravelTimes();
+}
+
+function refreshTravelTimes() {
+  const token = requestToken + 1;
+  requestToken = token;
+  const selected = selectedPlaces();
+  clearRouteLine();
+  if (!state.apiKey) {
+    state.timesStatus = "missing-key";
+    state.times = [];
+    renderRoute();
+    return;
+  }
+  if (selected.length < 2) {
+    state.timesStatus = "need-two";
+    state.times = [];
+    renderRoute();
+    return;
+  }
+  if (selected.some((place) => !hasLocation(place))) {
+    state.timesStatus = "missing-location";
+    state.times = [];
+    renderRoute();
+    return;
+  }
+  state.timesStatus = "loading";
+  state.times = [];
+  renderRoute();
+  planTravelTimes(selected, state.apiKey).then((result) => {
+    if (token !== requestToken) return;
+    state.timesStatus = result.status;
+    state.times = result.times;
+    renderRoute();
+    drawActiveRoute();
+  }).catch((error) => {
+    if (token !== requestToken) return;
+    state.timesStatus = "ok";
+    state.times = TRAVEL_MODES.map((mode) => ({
+      mode: mode.id,
+      ok: false,
+      error: error instanceof Error ? error.message : "Request failed",
+    }));
+    renderRoute();
+  });
+}
+
+function bindUi() {
+  $("#city-switcher").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-city]");
+    if (!button) return;
+    setCity(button.dataset.city);
+  });
+  $("#place-list").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-open]");
+    if (!button) return;
+    openPlace(button.dataset.open);
+  });
+  $("#place-list").addEventListener("change", (event) => {
+    const box = event.target.closest("input[data-add]");
+    if (!box) return;
+    toggleSelected(box.dataset.add, box.checked);
+  });
+  $("#route-panel").addEventListener("click", (event) => {
+    const remove = event.target.closest("[data-remove]");
+    if (remove) {
+      toggleSelected(remove.dataset.remove, false);
+      return;
+    }
+    const mode = event.target.closest("[data-mode]");
+    if (!mode) return;
+    state.activeMode = mode.dataset.mode;
+    drawActiveRoute();
+    renderRoute();
+  });
+  $("#clear-route").addEventListener("click", () => {
+    state.selectedIds = [];
+    renderList();
+    refreshTravelTimes();
+  });
+}
+
+function showFatal(error) {
+  const message = error instanceof Error ? error.message : String(error);
+  $("#place-list").innerHTML = `<li class="route-empty">${escapeHtml(message)}</li>`;
+  $("#detail").textContent = message;
+}
+
+async function init() {
+  bindUi();
+  try {
+    state.apiKey = await loadApiKey();
+    const loaded = await loadPlaces();
+    state.places = loaded.places;
+    state.source = loaded.source;
+    const cities = orderedCities(state.places);
+    if (cities.includes(DEFAULT_CITY)) state.city = DEFAULT_CITY;
+    else if (cities[0]) state.city = cities[0];
+    createMap();
+    renderAll();
+    refreshTravelTimes();
+    console.info(
+      `Trip map loaded ${state.places.length} places from ${state.source}. Google Maps key ${state.apiKey ? "present" : "missing"}.`,
+    );
+  } catch (error) {
+    console.error(error);
+    showFatal(error);
+  }
+}
+
+init();
