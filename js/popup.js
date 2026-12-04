@@ -24,11 +24,42 @@ function shownText(text) {
   return cleaned && cleaned.trim() ? cleaned.trim() : "unknown";
 }
 
+// A row is dropped only when the whole value is "unknown".
+// "unknown (closed…)", "n/a", and "no" still say something, so they stay.
+export function isOnlyUnknown(value) {
+  return String(value ?? "").trim().toLowerCase() === "unknown";
+}
+
+function plainLine(value) {
+  if (!known(value)) return "";
+  const raw = Array.isArray(value)
+    ? value.map((item) => String(item).trim()).filter(Boolean).join(", ")
+    : String(value);
+  const cleaned = stripVideoMentions(raw);
+  const text = typeof cleaned === "string" ? cleaned.trim() : "";
+  if (!text || isOnlyUnknown(text)) return "";
+  return text;
+}
+
+// Full hours, or the whole fallback text. Nothing is cut at ";" or ".".
+export function shortSummary(place) {
+  const hours = plainLine(hoursText(place));
+  if (hours) return `Hours ${hours}`;
+  const fallback = [place.description, place.highlights, place.address, place.whatTheyDidOrAte]
+    .map((value) => plainLine(value))
+    .find(Boolean);
+  return fallback || "Hours unknown";
+}
+
+// The summary repeats the hours line. Hide it once the Hours row is open.
+export function hideSummaryWhenOpen(detailsOpen) {
+  return Boolean(detailsOpen);
+}
+
 function fact(label, text) {
   const bodyText = shownText(text);
-  const unknown = bodyText === "unknown";
-  const body = unknown ? "unknown" : escapeHtml(bodyText);
-  return `<div class="fact"><dt>${label}</dt><dd${unknown ? ' class="unknown"' : ""}>${body}</dd></div>`;
+  if (isOnlyUnknown(bodyText)) return "";
+  return `<div class="fact"><dt>${label}</dt><dd>${escapeHtml(bodyText)}</dd></div>`;
 }
 
 function linkLabel(url) {
@@ -43,7 +74,7 @@ function linkLabel(url) {
 }
 
 function linkFact(label, values) {
-  if (!values.length) return fact(label, "unknown");
+  if (!values.length) return "";
   const html = values.map((value) => {
     const url = safeHttpUrl(value);
     if (!url) return escapeHtml(String(value));
@@ -54,7 +85,7 @@ function linkFact(label, values) {
 }
 
 function bookingFact(place) {
-  if (!known(place.bookingLink)) return fact("Booking link", "unknown");
+  if (!known(place.bookingLink)) return "";
   const url = safeHttpUrl(place.bookingLink);
   if (!url) return fact("Booking link", place.bookingLink);
   return linkFact("Booking link", [url]);
@@ -131,7 +162,7 @@ export function placeCardHtml(place, options = {}) {
   const identity = identityFact(place);
   const hideCredits = Boolean(options.hideCredits);
   const booking = hideCredits && /youtube\.com|youtu\.be/i.test(String(place.bookingLink || ""))
-    ? fact("Booking link", "unknown")
+    ? ""
     : bookingFact(place);
 
   const didText = place.whatTheyDidOrAte ? shownText(place.whatTheyDidOrAte) : "";

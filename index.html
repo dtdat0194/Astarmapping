@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Astar trip map</title>
+  <title>A-star map</title>
   <link rel="icon" href="assets/pin.svg" type="image/svg+xml">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <header class="journal-bar">
-    <h1>Astar trip map</h1>
+    <h1>A-star map</h1>
     <div class="header-side">
       <nav id="city-switcher" class="cities" aria-label="Cities"></nav>
       <button type="button" id="route-toggle" class="route-toggle" aria-expanded="false" aria-controls="route-panel">Route</button>
@@ -20,7 +20,10 @@
     <div id="map" role="region" aria-label="Map"></div>
     <p id="map-note" class="map-note" hidden></p>
     <aside id="place-popup" class="place-popup" hidden aria-label="Place details">
-      <h2 id="popup-title"></h2>
+      <div class="popup-title-row">
+        <h2 id="popup-title"></h2>
+        <button type="button" id="close-popup" aria-label="Close place details">×</button>
+      </div>
       <div class="sprig" aria-hidden="true">
         <svg viewBox="0 0 24 12" width="22" height="11">
           <path d="M2 6h20" fill="none" stroke="currentColor" stroke-width="0.6"/>
