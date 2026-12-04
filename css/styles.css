@@ -140,6 +140,13 @@ button { cursor: pointer; }
 
 .place-popup[hidden], .route-panel[hidden] { display: none !important; }
 
+#popup-title,
+.sprig,
+#popup-short,
+#more-toggle {
+  flex-shrink: 0;
+}
+
 #popup-title {
   margin: 0;
   font-family: Palatino, "Palatino Linotype", Georgia, serif;
@@ -173,15 +180,46 @@ button { cursor: pointer; }
   color: #8d7358;
 }
 
-#detail {
+#detail-wrap {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
   min-height: 0;
   margin-top: 10px;
-  overflow: auto;
   border-top: 1px solid var(--line);
   padding-top: 8px;
 }
 
-#detail[hidden] { display: none !important; }
+#detail-wrap[hidden] { display: none !important; }
+
+#detail {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+#detail::-webkit-scrollbar { width: 0; height: 0; }
+
+.scroll-track {
+  position: relative;
+  flex: 0 0 10px;
+  width: 10px;
+  background: #efe4d4;
+  border-radius: 8px;
+}
+
+.scroll-track[hidden] { display: none !important; }
+
+.scroll-thumb {
+  position: absolute;
+  left: 0;
+  width: 10px;
+  background: #8d7358;
+  border-radius: 8px;
+}
 
 #detail .popup-head,
 #detail .list-popup-note { display: none; }

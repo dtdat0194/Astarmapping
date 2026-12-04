@@ -226,11 +226,42 @@ function shortLine(place) {
 }
 
 function applyMore() {
-  const detail = $("#detail");
+  const wrap = $("#detail-wrap");
   const button = $("#more-toggle");
-  detail.hidden = !state.moreOpen;
+  wrap.hidden = !state.moreOpen;
   button.textContent = state.moreOpen ? "Less" : "More";
   button.setAttribute("aria-expanded", state.moreOpen ? "true" : "false");
+  if (!state.moreOpen) wrap.style.maxHeight = "";
+}
+
+function updateThumb() {
+  const detail = $("#detail");
+  const track = $("#scroll-track");
+  const thumb = $("#scroll-thumb");
+  if (!detail || !track || !thumb) return;
+  const overflow = detail.scrollHeight - detail.clientHeight;
+  if (!state.moreOpen || overflow <= 2) {
+    track.hidden = true;
+    return;
+  }
+  track.hidden = false;
+  const trackHeight = track.clientHeight || detail.clientHeight;
+  const thumbHeight = Math.max(28, trackHeight * (detail.clientHeight / detail.scrollHeight));
+  const maxTop = Math.max(0, trackHeight - thumbHeight);
+  const top = (detail.scrollTop / overflow) * maxTop;
+  thumb.style.height = `${thumbHeight}px`;
+  thumb.style.top = `${top}px`;
+}
+
+function fitExpandedDetail() {
+  const popup = $("#place-popup");
+  const wrap = $("#detail-wrap");
+  if (!popup || popup.hidden || !wrap || !state.moreOpen) return;
+  const mapEl = $("#map");
+  const maxCard = Math.max(180, mapEl.clientHeight - 24);
+  const chrome = popup.offsetHeight - wrap.clientHeight;
+  wrap.style.maxHeight = `${Math.max(140, maxCard - chrome)}px`;
+  updateThumb();
 }
 
 function positionCard() {
@@ -281,7 +312,10 @@ function renderDetail() {
     root.scrollTop = 0;
   }
   applyMore();
-  requestAnimationFrame(positionCard);
+  requestAnimationFrame(() => {
+    fitExpandedDetail();
+    positionCard();
+  });
 }
 
 function renderMapNote() {
@@ -527,10 +561,14 @@ function bindUi() {
   $("#close-route").addEventListener("click", () => {
     setRouteOpen(false);
   });
+  $("#detail").addEventListener("scroll", updateThumb);
   $("#more-toggle").addEventListener("click", () => {
     state.moreOpen = !state.moreOpen;
     applyMore();
-    requestAnimationFrame(positionCard);
+    requestAnimationFrame(() => {
+      fitExpandedDetail();
+      positionCard();
+    });
   });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;

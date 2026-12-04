@@ -29,7 +29,12 @@
       </div>
       <p id="popup-short"></p>
       <button type="button" id="more-toggle" aria-expanded="false" aria-controls="detail">More</button>
-      <div id="detail" hidden></div>
+      <div id="detail-wrap" hidden>
+        <div id="detail"></div>
+        <div class="scroll-track" id="scroll-track" hidden>
+          <div class="scroll-thumb" id="scroll-thumb"></div>
+        </div>
+      </div>
     </aside>
     <aside id="route-panel" class="route-panel" hidden aria-labelledby="route-heading">
       <div class="route-title">
