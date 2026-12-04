@@ -373,7 +373,7 @@ test("video 3 in-text citations drop from displayed text and keep the place fact
     ],
     [
       "To Hallstatt today: bus 150 to Bad Ischl (hourly, sometimes half-hourly), then bus 541 and change at Gosaumühle to 543 for Hallstatt Lahn. Video 3 (2022) took 150 then 542.",
-      "To Hallstatt today: bus 150 to Bad Ischl (hourly, sometimes half-hourly), then bus 541 and change at Gosaumühle to 543 for Hallstatt Lahn. In 2022 took 150 then 542.",
+      "To Hallstatt today: bus 150 to Bad Ischl (hourly, sometimes half-hourly), then bus 541 and change at Gosaumühle to 543 for Hallstatt Lahn. In 2022: 150 then 542.",
     ],
     [
       "Rooms with private bath and balcony views; restaurant with pizza; much cheaper than Hallstatt village (Video 3: ~$80 per room vs ~$300)",
@@ -385,7 +385,7 @@ test("video 3 in-text citations drop from displayed text and keep the place fact
     ],
     [
       "The ticket in the video is dated 22 Oct 2022, so Video 3 was filmed in October 2022 (uploaded June 2023).",
-      "The ticket is dated 22 Oct 2022, filmed in October 2022 (uploaded June 2023).",
+      "The ticket is dated 22 Oct 2022 (uploaded June 2023).",
     ],
     [
       "Heldenplatz with the Prince Eugene and Archduke Charles statues; Video 3 stayed outside near 5 pm closing",
@@ -441,13 +441,15 @@ test("video 3 in-text citations drop from displayed text and keep the place fact
   const trainsHtml = placeCardHtml(trains, { hideCredits: true });
   assert.equal(factBody(trainsHtml, "Highlights"), escapeHtml(cases[6][1]));
   assert.match(factBody(trainsHtml, "Highlights"), /bus 150/);
-  assert.match(factBody(trainsHtml, "Highlights"), /In 2022 took 150 then 542/);
+  assert.match(factBody(trainsHtml, "Highlights"), /In 2022: 150 then 542/);
+  assert.match(factBody(trainsHtml, "Highlights"), /542/);
   assert.match(trainsHtml, /2C1dw1NpIj8/);
 
   const hallstattStation = placeCardHtml(station, { hideCredits: true });
   assert.equal(factBody(hallstattStation, "Notes"), escapeHtml(cases[9][1]));
   assert.match(factBody(hallstattStation, "Notes"), /22 Oct 2022/);
-  assert.match(factBody(hallstattStation, "Notes"), /October 2022/);
+  assert.match(factBody(hallstattStation, "Notes"), /uploaded June 2023/);
+  assert.doesNotMatch(factBody(hallstattStation, "Notes"), /filmed/);
   assert.doesNotMatch(hallstattStation, /in the video|Video 3 was filmed|FAHOKA|Quang Vinh|Chloe Nguyen/i);
   assert.match(hallstattStation, /2C1dw1NpIj8/);
 });

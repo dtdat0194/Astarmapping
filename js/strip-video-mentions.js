@@ -64,8 +64,9 @@ export function stripVideoMentions(value) {
   // "Video 3" and "in the video" citations. The place fact in the same clause stays.
   text = text.replace(/\bshown in (?:the video|Video\s*\d+)\b/gi, "");
   text = text.replace(/\bwhen Video\s*\d+\s+filmed it\b/gi, "");
-  text = text.replace(/\bVideo\s*\d+\s+\((\d{4})\)\s+took\b/gi, "In $1 took");
+  text = text.replace(/\bVideo\s*\d+\s+\((\d{4})\)\s+took\b/gi, "In $1:");
   text = text.replace(/\bVideo\s*\d+\s*:\s*/gi, "");
+  text = text.replace(/,\s*so Video\s*\d+\s+was filmed in \w+ \d{4}\b/gi, "");
   text = text.replace(/\bso Video\s*\d+\s+was\b/gi, "");
   text = text.replace(/\bVideo\s*\d+\s+compared it to\b/gi, "compared to");
   text = text.replace(/\bVideo\s*\d+\s+(?=(?:paid|stayed|slept)\b)/gi, "");
