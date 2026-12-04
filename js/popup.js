@@ -60,6 +60,50 @@ function bookingFact(place) {
   return linkFact("Booking link", [url]);
 }
 
+// Public watch pages linked from the "Places visited" sheet. Not secrets.
+const SOURCE_VIDEO_URLS = {
+  1: "https://www.youtube.com/watch?v=9tysWu4Hv-c",
+  2: "https://www.youtube.com/watch?v=GfGcRi_WPV4",
+};
+
+function sourceVideoBase(sourceVideo) {
+  const match = String(sourceVideo || "").match(/\bVideo\s+(\d+)\b/i);
+  if (!match) return null;
+  return SOURCE_VIDEO_URLS[Number(match[1])] || null;
+}
+
+function clockMoments(timestamp) {
+  if (!known(timestamp)) return [];
+  const moments = [];
+  for (const match of String(timestamp).matchAll(/~?(\d{1,3}):([0-5]\d)/g)) {
+    const minutes = Number(match[1]);
+    const seconds = Number(match[2]);
+    moments.push({
+      label: `${minutes}:${match[2]}`,
+      totalSeconds: minutes * 60 + seconds,
+    });
+  }
+  return moments;
+}
+
+function youtubeAnchor(href, label) {
+  const safe = escapeHtml(href);
+  return `<a href="${safe}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`;
+}
+
+function sourceVideoFact(place) {
+  const base = sourceVideoBase(place.sourceVideo);
+  if (!base) return "";
+  const moments = clockMoments(place.videoTimestamp);
+  const body = moments.length
+    ? moments.map((moment) => {
+      const href = `${base}&t=${moment.totalSeconds}s`;
+      return `${youtubeAnchor(href, "YouTube")} · ${youtubeAnchor(href, moment.label)}`;
+    }).join("<br>")
+    : youtubeAnchor(base, "YouTube");
+  return `<div class="fact"><dt>Source video</dt><dd>${body}</dd></div>`;
+}
+
 function notApplicable(value) {
   return !known(value) || /^n\/a\b/i.test(String(value).trim());
 }
@@ -78,10 +122,7 @@ export function placeCardHtml(place, options = {}) {
   const where = [place.city, place.country].filter(Boolean).map((part) => escapeHtml(part)).join(", ");
   const bits = [];
   if (place.dayInVideo) bits.push(escapeHtml(place.dayInVideo));
-  if (place.videoTimestamp) bits.push(escapeHtml(place.videoTimestamp));
   if (place.certainty) bits.push(escapeHtml(place.certainty));
-  if (place.sourceVideo) bits.push(escapeHtml(place.sourceVideo));
-  if (place.alsoInOtherVideo) bits.push(escapeHtml(place.alsoInOtherVideo));
 
   const banner = options.listBanner
     ? `<p class="list-popup-note">No place has coordinates yet, so there are no map markers. This is the marker popup, opened from the place list.</p>`
@@ -112,6 +153,7 @@ export function placeCardHtml(place, options = {}) {
     <dl class="facts">
       ${fact("Description", displayField(place.description))}
       ${fact("Highlights", displayField(place.highlights))}
+      ${sourceVideoFact(place)}
       ${fact("Hours", hoursText(place))}
       ${fact("Notes", displayField(place.myNotes))}
       ${fact("Reservation needed", reservationText(place.reservationNeeded))}
