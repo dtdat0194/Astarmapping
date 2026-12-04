@@ -6,10 +6,17 @@ export const TRAVEL_MODES = [
   { id: "DRIVE", label: "Car" },
 ];
 
-const ROUTES_ENDPOINT = "https://routes.googleapis.com/directions/v2:computeRoutes";
-const FIELD_MASK = "routes.duration,routes.distanceMeters,routes.polyline.encodedPolyline";
+export const TRANSIT_UNAVAILABLE = "unavailable (OpenRouteService has no public transport)";
+
+const ORS_DIRECTIONS = "https://api.heigit.org/openrouteservice/v2/directions";
+
+const PROFILES = {
+  WALK: "foot-walking",
+  DRIVE: "driving-car",
+};
 
 export function parseDuration(duration) {
+  if (typeof duration === "number" && Number.isFinite(duration) && duration >= 0) return duration;
   if (typeof duration !== "string") return null;
   const match = /^(\d+(?:\.\d+)?)s$/.exec(duration.trim());
   if (!match) return null;
@@ -36,77 +43,24 @@ export function formatDistance(meters) {
   return `${km >= 10 ? km.toFixed(0) : km.toFixed(1)} km`;
 }
 
-function readChunk(encoded, index) {
-  let shift = 0;
-  let result = 0;
-  let byte = 0;
-  do {
-    if (index >= encoded.length) throw new Error("Broken polyline");
-    byte = encoded.charCodeAt(index) - 63;
-    index += 1;
-    result |= (byte & 0x1f) << shift;
-    shift += 5;
-  } while (byte >= 0x20);
-  const delta = result & 1 ? ~(result >> 1) : result >> 1;
-  return { delta, index };
-}
-
-export function decodePolyline(encoded) {
-  const coordinates = [];
-  let index = 0;
-  let lat = 0;
-  let lng = 0;
-  while (index < encoded.length) {
-    const latPart = readChunk(encoded, index);
-    index = latPart.index;
-    lat += latPart.delta;
-    const lngPart = readChunk(encoded, index);
-    index = lngPart.index;
-    lng += lngPart.delta;
-    coordinates.push([lat / 1e5, lng / 1e5]);
-  }
-  return coordinates;
-}
-
-function waypoint(place) {
-  return {
-    location: {
-      latLng: {
-        latitude: place.lat,
-        longitude: place.lng,
-      },
-    },
-  };
-}
-
-function departureTime() {
-  const when = new Date();
-  when.setUTCDate(when.getUTCDate() + 1);
-  when.setUTCHours(9, 0, 0, 0);
-  return when.toISOString();
+function routeLine(geometry) {
+  if (!geometry || !Array.isArray(geometry.coordinates)) return [];
+  return geometry.coordinates
+    .filter((pair) => Array.isArray(pair) && pair.length >= 2)
+    .map(([lng, lat]) => [lat, lng]);
 }
 
 async function computeRoute(places, mode, apiKey, fetchImpl) {
-  const body = {
-    origin: waypoint(places[0]),
-    destination: waypoint(places[places.length - 1]),
-    travelMode: mode,
-    polylineQuality: "OVERVIEW",
-    languageCode: "en",
-  };
-  const middle = places.slice(1, -1);
-  if (middle.length) body.intermediates = middle.map(waypoint);
-  if (mode === "DRIVE") body.routingPreference = "TRAFFIC_UNAWARE";
-  if (mode === "TRANSIT") body.departureTime = departureTime();
-
-  const response = await fetchImpl(ROUTES_ENDPOINT, {
+  const profile = PROFILES[mode];
+  const response = await fetchImpl(`${ORS_DIRECTIONS}/${profile}/geojson`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "X-Goog-Api-Key": apiKey,
-      "X-Goog-FieldMask": FIELD_MASK,
+      Authorization: apiKey,
     },
-    body: JSON.stringify(body),
+    body: JSON.stringify({
+      coordinates: places.map((place) => [place.lng, place.lat]),
+    }),
   });
 
   if (!response.ok) {
@@ -121,35 +75,13 @@ async function computeRoute(places, mode, apiKey, fetchImpl) {
   }
 
   const data = await response.json();
-  const route = data.routes && data.routes[0];
-  if (!route || !route.duration) throw new Error("No route returned");
+  const feature = data.features && data.features[0];
+  const summary = feature && feature.properties && feature.properties.summary;
+  if (!summary || !Number.isFinite(summary.duration)) throw new Error("No route returned");
   return {
-    duration: route.duration,
-    distanceMeters: route.distanceMeters,
-    polyline: route.polyline ? route.polyline.encodedPolyline : null,
-  };
-}
-
-// Transit requests cannot take intermediate stops, so each leg is a real call.
-// Durations are added and labeled as a sum. Nothing is estimated locally.
-async function computeTransit(places, apiKey, fetchImpl) {
-  let seconds = 0;
-  let meters = 0;
-  const polylines = [];
-  for (let index = 0; index < places.length - 1; index += 1) {
-    const leg = await computeRoute([places[index], places[index + 1]], "TRANSIT", apiKey, fetchImpl);
-    const legSeconds = parseDuration(leg.duration);
-    if (legSeconds === null) throw new Error("Transit leg missing a duration");
-    seconds += legSeconds;
-    if (Number.isFinite(leg.distanceMeters)) meters += leg.distanceMeters;
-    if (leg.polyline) polylines.push(leg.polyline);
-  }
-  return {
-    duration: `${seconds}s`,
-    distanceMeters: meters,
-    polyline: polylines[0] || null,
-    polylines,
-    note: "Sum of each leg. Transit routing does not accept intermediate stops in one request.",
+    duration: summary.duration,
+    distanceMeters: summary.distance,
+    line: routeLine(feature.geometry),
   };
 }
 
@@ -160,15 +92,13 @@ export async function planTravelTimes(places, apiKey, fetchImpl = fetch) {
   if (places.some((place) => !hasLocation(place))) return { status: "missing-location", times: [] };
 
   const times = [];
-  for (const mode of TRAVEL_MODES) {
+  for (const mode of ["WALK", "DRIVE"]) {
     try {
-      const result = mode.id === "TRANSIT"
-        ? await computeTransit(places, key, fetchImpl)
-        : await computeRoute(places, mode.id, key, fetchImpl);
-      times.push({ mode: mode.id, ok: true, ...result });
+      const result = await computeRoute(places, mode, key, fetchImpl);
+      times.push({ mode, ok: true, ...result });
     } catch (error) {
       times.push({
-        mode: mode.id,
+        mode,
         ok: false,
         error: error instanceof Error ? error.message : "Request failed",
       });

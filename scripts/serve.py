@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Serve the trip map on localhost.
 
-Reads GOOGLE_MAPS_API_KEY from the environment when it is set.
+Reads OPENROUTESERVICE_API_KEY from the environment when it is set.
 Otherwise serves config.local.json if that gitignored file exists.
 Does not write the key to disk and does not print it.
 
@@ -26,17 +26,17 @@ mimetypes.add_type("text/css", ".css")
 
 
 def config_payload():
-    env_key = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
+    env_key = os.environ.get("OPENROUTESERVICE_API_KEY", "").strip()
     if env_key:
-        return {"GOOGLE_MAPS_API_KEY": env_key}
+        return {"OPENROUTESERVICE_API_KEY": env_key}
     local = ROOT / "config.local.json"
     if local.is_file():
         data = json.loads(local.read_text(encoding="utf-8"))
-        key = data.get("GOOGLE_MAPS_API_KEY", "")
+        key = data.get("OPENROUTESERVICE_API_KEY", "")
         if not isinstance(key, str):
             key = ""
-        return {"GOOGLE_MAPS_API_KEY": key.strip()}
-    return {"GOOGLE_MAPS_API_KEY": ""}
+        return {"OPENROUTESERVICE_API_KEY": key.strip()}
+    return {"OPENROUTESERVICE_API_KEY": ""}
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -69,10 +69,10 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     print(f"Astar trip map at http://127.0.0.1:{PORT}")
-    if os.environ.get("GOOGLE_MAPS_API_KEY", "").strip():
-        print("GOOGLE_MAPS_API_KEY is set for this process. It is not written to disk.")
+    if os.environ.get("OPENROUTESERVICE_API_KEY", "").strip():
+        print("OPENROUTESERVICE_API_KEY is set for this process. It is not written to disk.")
     else:
-        print("GOOGLE_MAPS_API_KEY is not set. Travel times stay off.")
+        print("OPENROUTESERVICE_API_KEY is not set. Travel times stay off.")
     server.serve_forever()
 
 

@@ -3,10 +3,10 @@ import { cityCamera, DEFAULT_CITY, orderedCities } from "./cities.js";
 import { hasLocation, normalizePlace } from "./normalize.js";
 import { escapeHtml, placeCardHtml } from "./popup.js";
 import {
-  decodePolyline,
   formatDistance,
   formatDuration,
   planTravelTimes,
+  TRANSIT_UNAVAILABLE,
   TRAVEL_MODES,
 } from "./routing.js";
 
@@ -36,7 +36,7 @@ async function loadApiKey() {
     const response = await fetch("config.local.json", { cache: "no-store" });
     if (!response.ok) return "";
     const data = await response.json();
-    return typeof data.GOOGLE_MAPS_API_KEY === "string" ? data.GOOGLE_MAPS_API_KEY.trim() : "";
+    return typeof data.OPENROUTESERVICE_API_KEY === "string" ? data.OPENROUTESERVICE_API_KEY.trim() : "";
   } catch {
     return "";
   }
@@ -229,19 +229,19 @@ function renderMapNote() {
 function routeCopy(status, selected) {
   if (status === "missing-key") {
     const lines = [
-      "Walking, public transport, and car travel times are not available yet because the Google Maps key is missing.",
+      "Walking and car travel times are not available yet because the OpenRouteService key is missing. Public transport is unavailable.",
     ];
     if (selected.length && selected.some((place) => !hasLocation(place))) {
       lines.push("These selected places have no coordinates yet, so a route line is not drawn.");
     }
     return lines.join(" ");
   }
-  if (status === "need-two") return "Add at least two places with locations to request travel times.";
+  if (status === "need-two") return "Add at least two places with locations to request walking and car times. Public transport is unavailable.";
   if (status === "missing-location") {
-    return "Travel times are not available because a selected place has no location.";
+    return "Walking and car travel times are not available because a selected place has no location. Public transport is unavailable.";
   }
-  if (status === "loading") return "Asking Google Maps for walking, public transport, and car times.";
-  if (status === "ok") return "Travel times from the Google Maps Routes API, in the order you selected.";
+  if (status === "loading") return "Asking OpenRouteService for walking and car times. Public transport is unavailable.";
+  if (status === "ok") return "Walking and car travel times from OpenRouteService, in the order you selected. Public transport is unavailable.";
   return "";
 }
 
@@ -255,18 +255,14 @@ function clearRouteLine() {
 function drawActiveRoute() {
   clearRouteLine();
   if (state.timesStatus !== "ok" || !state.map) return;
-  const chosen = state.times.find((item) => item.mode === state.activeMode && item.ok && (item.polyline || (item.polylines && item.polylines.length)))
-    || state.times.find((item) => item.ok && (item.polyline || (item.polylines && item.polylines.length)));
+  const chosen = state.times.find((item) => item.mode === state.activeMode && item.ok && item.line && item.line.length)
+    || state.times.find((item) => item.ok && item.line && item.line.length);
   if (!chosen) return;
-  const encoded = chosen.polylines && chosen.polylines.length ? chosen.polylines : [chosen.polyline];
-  const Leaflet = window.L;
-  const lines = encoded.filter(Boolean).map((value) => Leaflet.polyline(decodePolyline(value), {
+  state.routeLine = window.L.polyline(chosen.line, {
     color: "#2f62d6",
     weight: 5,
     opacity: 0.9,
-  }));
-  if (!lines.length) return;
-  state.routeLine = Leaflet.layerGroup(lines).addTo(state.map);
+  }).addTo(state.map);
 }
 
 function renderRoute() {
@@ -291,6 +287,12 @@ function renderRoute() {
 
   $("#route-message").textContent = routeCopy(state.timesStatus, selected);
   $("#travel-times").innerHTML = TRAVEL_MODES.map((mode) => {
+    if (mode.id === "TRANSIT") {
+      return `<div class="time-card is-off">
+        <h3>${escapeHtml(mode.label)}</h3>
+        <p>${escapeHtml(TRANSIT_UNAVAILABLE)}</p>
+      </div>`;
+    }
     const card = state.times.find((item) => item.mode === mode.id);
     let body = "not available yet";
     let extra = "";
@@ -452,7 +454,7 @@ async function init() {
     renderAll();
     refreshTravelTimes();
     console.info(
-      `Trip map loaded ${state.places.length} places from ${state.source}. Google Maps key ${state.apiKey ? "present" : "missing"}.`,
+      `Trip map loaded ${state.places.length} places from ${state.source}. OpenRouteService key ${state.apiKey ? "present" : "missing"}.`,
     );
   } catch (error) {
     console.error(error);

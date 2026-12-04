@@ -14,7 +14,7 @@ import {
   safeHttpUrl,
 } from "./normalize.js";
 import { placeCardHtml } from "./popup.js";
-import { decodePolyline, formatDuration, planTravelTimes } from "./routing.js";
+import { formatDuration, planTravelTimes } from "./routing.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const standin = JSON.parse(readFileSync(join(root, "data/places-visited-standin.json"), "utf8"));
@@ -234,14 +234,9 @@ test("city switcher order follows the data, with new cities after the known list
   ]), ["Vienna", "Hallstatt", "Graz", "Linz"]);
 });
 
-test("polyline decode matches the standard example", () => {
-  const points = decodePolyline("_p~iF~ps|U_ulLnnqC_mqNvxq`@");
-  assert.equal(points.length, 3);
-  assert.ok(Math.abs(points[0][0] - 38.5) < 0.001);
-  assert.ok(Math.abs(points[0][1] + 120.2) < 0.001);
-  assert.ok(Math.abs(points[2][0] - 43.252) < 0.001);
-  assert.ok(Math.abs(points[2][1] + 126.453) < 0.001);
+test("duration formatting accepts seconds from OpenRouteService", () => {
   assert.equal(formatDuration("600s"), "10 min");
+  assert.equal(formatDuration(600), "10 min");
   assert.equal(formatDuration(null), "unknown");
 });
 
@@ -269,19 +264,23 @@ test("travel times stay off without a key and do not call the network", async ()
   assert.equal(calls, 0);
 });
 
-test("a key turns on Routes API calls for walking, transit, and driving", async () => {
+test("a key requests OpenRouteService walking and driving, not transit", async () => {
   const calls = [];
   const fetchImpl = async (url, options) => {
     calls.push({ url, options, body: JSON.parse(options.body) });
+    const profile = url.includes("foot-walking") ? "foot" : "car";
     return {
       ok: true,
       status: 200,
       async json() {
         return {
-          routes: [{
-            duration: "600s",
-            distanceMeters: 1200,
-            polyline: { encodedPolyline: "_p~iF~ps|U_ulLnnqC_mqNvxq`@" },
+          features: [{
+            properties: { summary: { duration: 600, distance: 1200 } },
+            geometry: {
+              coordinates: profile === "foot"
+                ? [[16.37, 48.21], [16.36, 48.2], [16.35, 48.19]]
+                : [[16.37, 48.21], [16.35, 48.19]],
+            },
           }],
         };
       },
@@ -297,18 +296,25 @@ test("a key turns on Routes API calls for walking, transit, and driving", async 
   ];
   const result = await planTravelTimes(places, "test-key", fetchImpl);
   assert.equal(result.status, "ok");
-  assert.deepEqual(result.times.map((item) => item.mode), ["WALK", "TRANSIT", "DRIVE"]);
+  assert.deepEqual(result.times.map((item) => item.mode), ["WALK", "DRIVE"]);
   assert.equal(result.times.every((item) => item.ok), true);
-  assert.equal(calls.length, 4);
-  assert.equal(calls[0].body.travelMode, "WALK");
-  assert.equal(calls[0].body.routingPreference, undefined);
-  assert.equal(calls[0].body.intermediates.length, 1);
-  assert.equal(calls[0].options.headers["X-Goog-Api-Key"], "test-key");
-  assert.equal(calls[1].body.travelMode, "TRANSIT");
-  assert.equal(calls[2].body.travelMode, "TRANSIT");
-  assert.equal(calls[1].body.intermediates, undefined);
-  assert.match(calls[1].body.departureTime, /^\d{4}-\d{2}-\d{2}T09:00:00\.000Z$/);
-  assert.equal(calls[3].body.travelMode, "DRIVE");
-  assert.equal(calls[3].body.routingPreference, "TRAFFIC_UNAWARE");
-  assert.equal(JSON.stringify(calls).includes("AIza"), false);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, "https://api.heigit.org/openrouteservice/v2/directions/foot-walking/geojson");
+  assert.equal(calls[1].url, "https://api.heigit.org/openrouteservice/v2/directions/driving-car/geojson");
+  assert.deepEqual(calls[0].body.coordinates, [
+    [16.37, 48.21],
+    [16.36, 48.2],
+    [16.35, 48.19],
+  ]);
+  assert.equal(calls[0].options.headers.Authorization, "test-key");
+  assert.equal(calls[0].options.headers.Authorization.startsWith("Bearer"), false);
+  assert.equal(calls.some((call) => call.url.includes("api.openrouteservice.org")), false);
+  assert.equal(result.times.some((item) => item.mode === "TRANSIT"), false);
+  assert.deepEqual(result.times[0].line, [
+    [48.21, 16.37],
+    [48.2, 16.36],
+    [48.19, 16.35],
+  ]);
+  assert.equal(result.times[0].duration, 600);
+  assert.equal(result.times[0].distanceMeters, 1200);
 });

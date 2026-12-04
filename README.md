@@ -14,13 +14,13 @@ Open http://127.0.0.1:8080
 
 The page starts zoomed in on Vienna and loads `data/places-enriched.json`. Places with numeric coordinates are pins. Two places keep the coordinate string "unknown" and stay in the list as location unknown. Click a pin or a name to open the popup. Choose **Add** on a few places to line them up in the route panel.
 
-## Google Maps key
+## OpenRouteService key
 
-Travel times use the Google Maps Routes API (`computeRoutes`) for walking, public transport, and driving. The key is not in the repo.
+Walking and car travel times use OpenRouteService (`https://api.heigit.org/openrouteservice/v2/directions/{profile}/geojson`). Public transport is unavailable because that API has no transit profile. The key is not in the repo.
 
 `scripts/serve.py` checks, in order:
 
-1. The `GOOGLE_MAPS_API_KEY` environment variable.
+1. The `OPENROUTESERVICE_API_KEY` environment variable.
 2. `config.local.json` (gitignored) if you created one.
 
 `config.example.json` is the committed example. Its key is empty. Copy it and paste a key only on your machine:
@@ -32,14 +32,12 @@ cp config.example.json config.local.json
 Or start the server with the variable set:
 
 ```bash
-GOOGLE_MAPS_API_KEY=your-key python3 scripts/serve.py
+OPENROUTESERVICE_API_KEY=your-key python3 scripts/serve.py
 ```
 
 The server does not write the key to disk and does not print it. Do not commit a key. `config.local.json` is listed in `.gitignore`.
 
-Until a key is present, the route panel still lists the places you selected and says that walking, public transport, and car travel times are not available. It does not invent times. With a key, `js/routing.js` calls Google for those three modes.
-
-The browser sends the key to Google from the page, because this stays a static site. Restrict the key by HTTP referrer before you host the site.
+Until a key is present, the route panel still lists the places you selected and says that walking and car travel times are not available. It does not invent times. With a key, `js/routing.js` calls OpenRouteService once for walking and once for driving. The browser sends the key in the `Authorization` header, with no `Bearer` prefix.
 
 ## Data
 
