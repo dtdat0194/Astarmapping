@@ -145,6 +145,11 @@ test("nested enriched file pins 42 places and leaves two unknown", () => {
   assert.match(belvedereHtml, /Klimt/);
   assert.match(belvedereHtml, /belvedere\.at\/en\/tickets/);
   assert.doesNotMatch(belvedereHtml, /n\/a \(named in input\)/);
+  const hiddenCredits = placeCardHtml(belvedere, { hideCredits: true });
+  assert.doesNotMatch(hiddenCredits, /<dt>Sources<\/dt>/);
+  assert.doesNotMatch(hiddenCredits, /Chloe Nguyen|Quang Vinh|youtube/i);
+  assert.match(hiddenCredits, /What they did/);
+  assert.match(hiddenCredits, /belvedere\.at\/en\/tickets/);
 
   const unverified = places.find((place) => place.number === 27);
   const unverifiedHtml = placeCardHtml(unverified, { listBanner: false });

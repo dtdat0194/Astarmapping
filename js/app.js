@@ -308,7 +308,7 @@ function renderDetail() {
   $("#popup-short").textContent = shortLine(place);
   if (!samePlace) {
     state.moreOpen = false;
-    root.innerHTML = placeCardHtml(place, { listBanner: false });
+    root.innerHTML = placeCardHtml(place, { listBanner: false, hideCredits: true });
     root.scrollTop = 0;
   }
   applyMore();

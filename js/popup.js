@@ -80,6 +80,10 @@ export function placeCardHtml(place, options = {}) {
     : "";
 
   const identity = identityFact(place);
+  const hideCredits = Boolean(options.hideCredits);
+  const booking = hideCredits && /youtube\.com|youtu\.be/i.test(String(place.bookingLink || ""))
+    ? fact("Booking link", "unknown")
+    : bookingFact(place);
 
   const did = place.whatTheyDidOrAte
     ? `<p class="did"><span>What they did</span> ${escapeHtml(place.whatTheyDidOrAte)}</p>`
@@ -102,12 +106,12 @@ export function placeCardHtml(place, options = {}) {
       ${fact("Hours", hoursText(place))}
       ${fact("Notes", displayField(place.myNotes))}
       ${fact("Reservation needed", reservationText(place.reservationNeeded))}
-      ${bookingFact(place)}
+      ${booking}
       ${fact("Address", displayField(place.address))}
-      ${linkFact("Sources", place.sourceUrls)}
+      ${hideCredits ? "" : linkFact("Sources", place.sourceUrls)}
       ${identity}
     </dl>
     ${did}
-    ${bits.length ? `<p class="meta-line">${bits.join(" · ")}</p>` : ""}
+    ${!hideCredits && bits.length ? `<p class="meta-line">${bits.join(" · ")}</p>` : ""}
   </article>`;
 }
