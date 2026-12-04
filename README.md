@@ -1,4 +1,4 @@
-# Astar trip map
+# A-star map
 
 Travel-journal map of places logged from the Austria travel videos. It is a static site (HTML, CSS, and JavaScript, no build step) so it can run on localhost now and on GitHub Pages later.
 

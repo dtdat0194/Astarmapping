@@ -1,7 +1,6 @@
 import { cityCamera, DEFAULT_CITY, orderedCities } from "./cities.js";
-import { hasLocation, hoursText, known, normalizePlace } from "./normalize.js";
-import { escapeHtml, placeCardHtml } from "./popup.js";
-import { stripVideoMentions } from "./strip-video-mentions.js";
+import { hasLocation, normalizePlace } from "./normalize.js";
+import { escapeHtml, hideSummaryWhenOpen, placeCardHtml, shortSummary } from "./popup.js";
 import {
   formatDistance,
   formatDuration,
@@ -216,21 +215,12 @@ function renderList() {
   list.scrollTop = scroll;
 }
 
-function shortLine(place) {
-  const hours = stripVideoMentions(hoursText(place));
-  if (hours && hours !== "unknown") return `Hours ${hours.split(/[;.]/)[0].trim()}`;
-  const fallback = [place.description, place.highlights, place.address, place.whatTheyDidOrAte]
-    .find((value) => known(value));
-  if (!fallback) return "Hours unknown";
-  const text = stripVideoMentions(Array.isArray(fallback) ? String(fallback[0]) : String(fallback));
-  const segment = text.split(/[;.]/)[0].trim();
-  return segment || "Hours unknown";
-}
-
 function applyMore() {
   const wrap = $("#detail-wrap");
   const button = $("#more-toggle");
+  const short = $("#popup-short");
   wrap.hidden = !state.moreOpen;
+  if (short) short.hidden = hideSummaryWhenOpen(state.moreOpen);
   button.textContent = state.moreOpen ? "Less" : "More";
   button.setAttribute("aria-expanded", state.moreOpen ? "true" : "false");
   if (!state.moreOpen) wrap.style.maxHeight = "";
@@ -258,11 +248,12 @@ function updateThumb() {
 function fitExpandedDetail() {
   const popup = $("#place-popup");
   const wrap = $("#detail-wrap");
-  if (!popup || popup.hidden || !wrap || !state.moreOpen) return;
-  const mapEl = $("#map");
-  const maxCard = Math.max(180, mapEl.clientHeight - 24);
-  const chrome = popup.offsetHeight - wrap.clientHeight;
-  wrap.style.maxHeight = `${Math.max(140, maxCard - chrome)}px`;
+  if (!wrap) return;
+  // The card's max-height and the flex column keep the detail region inside
+  // the card. A pixel max-height on the scroller can overshoot that and clip
+  // the last rows, so the scroller just fills whatever space is left.
+  wrap.style.maxHeight = "";
+  if (!popup || popup.hidden || !state.moreOpen) return;
   updateThumb();
 }
 
@@ -377,7 +368,7 @@ function renderDetail() {
   const samePlace = popup.dataset.placeId === place.id && root.childElementCount > 0;
   popup.dataset.placeId = place.id;
   $("#popup-title").textContent = place.label;
-  $("#popup-short").textContent = shortLine(place);
+  $("#popup-short").textContent = shortSummary(place);
   if (!samePlace) {
     state.moreOpen = false;
     root.innerHTML = placeCardHtml(place, { listBanner: false, hideCredits: true });
@@ -440,6 +431,11 @@ function drawActiveRoute() {
   }).addTo(state.map);
 }
 
+function travelNote(text) {
+  // Keep this phrase on one line so the box breaks before it, not inside it.
+  return escapeHtml(text).replaceAll("public transport", "public&nbsp;transport");
+}
+
 function renderRoute() {
   const selected = selectedPlaces();
   const list = $("#route-list");
@@ -466,7 +462,7 @@ function renderRoute() {
     if (mode.id === "TRANSIT") {
       return `<div class="time-card is-off">
         <h3>${escapeHtml(mode.label)}</h3>
-        <p>${escapeHtml(TRANSIT_UNAVAILABLE)}</p>
+        <p>${travelNote(TRANSIT_UNAVAILABLE)}</p>
       </div>`;
     }
     const card = state.times.find((item) => item.mode === mode.id);
@@ -630,6 +626,9 @@ function bindUi() {
   $("#close-route").addEventListener("click", () => {
     setRouteOpen(false);
   });
+  $("#close-popup").addEventListener("click", () => {
+    closePopup();
+  });
   $("#detail").addEventListener("scroll", updateThumb);
   $("#more-toggle").addEventListener("click", () => {
     state.moreOpen = !state.moreOpen;
@@ -646,6 +645,8 @@ function bindUi() {
   });
   window.addEventListener("resize", () => {
     if (state.map) state.map.invalidateSize();
+    fitExpandedDetail();
+    positionCard();
   });
 }
 

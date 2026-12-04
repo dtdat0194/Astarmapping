@@ -44,6 +44,7 @@ button { cursor: pointer; }
   font-size: 28px;
   letter-spacing: 0.01em;
   color: #241e18;
+  white-space: nowrap;
 }
 
 .header-side {
@@ -60,7 +61,7 @@ button { cursor: pointer; }
   gap: 4px 2px;
 }
 
-.city-button, .route-toggle, .route-title button, #clear-route, #more-toggle, .route-list button {
+.city-button, .route-toggle, .route-title button, #clear-route, #more-toggle, #close-popup, .route-list button {
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -158,19 +159,43 @@ button { cursor: pointer; }
   }
 }
 
-#popup-title,
+.popup-title-row,
 .sprig,
-#popup-short,
 #more-toggle {
   flex-shrink: 0;
 }
 
+.popup-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
 #popup-title {
+  flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   font-family: Palatino, "Palatino Linotype", Georgia, serif;
   font-size: 22px;
   font-weight: 500;
   line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+#close-popup {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin: -2px -6px 0 0;
+  padding: 0;
+  border-radius: 50%;
+  color: #8d7358;
+  font-size: 20px;
+  line-height: 1;
+}
+
+#close-popup:hover {
+  background: rgba(141, 115, 88, 0.12);
 }
 
 .sprig {
@@ -181,10 +206,15 @@ button { cursor: pointer; }
 }
 
 #popup-short {
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
   font-size: 13px;
   line-height: 1.4;
   color: #5e564c;
+  overflow-wrap: break-word;
 }
 
 #more-toggle {
@@ -199,11 +229,13 @@ button { cursor: pointer; }
 #detail-wrap {
   position: relative;
   display: flex;
+  flex: 1 1 auto;
   align-items: stretch;
   min-height: 0;
   margin-top: 10px;
   border-top: 1px solid var(--line);
   padding-top: 8px;
+  overflow: hidden;
 }
 
 #detail-wrap[hidden] { display: none !important; }
@@ -213,6 +245,7 @@ button { cursor: pointer; }
   min-width: 0;
   min-height: 0;
   padding-right: 10px;
+  padding-bottom: 8px;
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-width: none;
@@ -264,9 +297,8 @@ button { cursor: pointer; }
   margin: 0;
   min-width: 0;
   max-width: 100%;
+  overflow-wrap: break-word;
 }
-
-.unknown { color: #8a7360; font-style: italic; }
 
 .did { margin-top: 8px; font-size: 13px; }
 
@@ -378,35 +410,38 @@ button { cursor: pointer; }
   font-size: 13px;
   line-height: 1.4;
   color: #5e564c;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .travel-times {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 6px;
 }
 
 .time-card {
   min-width: 0;
-  padding: 6px;
+  padding: 8px 10px;
   background: rgba(255, 252, 247, 0.8);
   border: 1px solid var(--line);
   border-radius: 8px;
 }
 
 .time-card h3 {
-  margin: 0 0 4px;
+  margin: 0 0 2px;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.02em;
   color: #6d645b;
 }
 
 .time-card p {
   margin: 0;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.35;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+  text-wrap: pretty;
 }
 
 .route-list li, .route-empty {
@@ -449,5 +484,62 @@ button { cursor: pointer; }
 }
 
 a { color: #6d5438; }
+
+@media (max-width: 800px) {
+  .journal-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title route"
+      "cities cities";
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 0;
+    min-height: 0;
+    padding: 8px 12px 4px;
+  }
+
+  .journal-bar h1 {
+    grid-area: title;
+    font-size: 22px;
+    line-height: 1.15;
+  }
+
+  .header-side { display: contents; }
+
+  .cities {
+    grid-area: cities;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    min-width: 0;
+    max-width: 100%;
+    overflow: visible;
+    gap: 0;
+  }
+
+  .city-button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 4px 7px;
+    font-size: 13px;
+  }
+
+  #route-toggle {
+    grid-area: route;
+    justify-self: end;
+    white-space: nowrap;
+    padding: 4px 0 4px 8px;
+    font-size: 13px;
+  }
+
+  .place-popup {
+    max-height: min(480px, 70%);
+  }
+
+  #more-toggle {
+    min-height: 32px;
+    padding: 6px 0;
+  }
+}
 
 :focus-visible { outline: 2px solid #8d7358; outline-offset: 2px; }

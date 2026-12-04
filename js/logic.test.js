@@ -13,7 +13,7 @@ import {
   reservationText,
   safeHttpUrl,
 } from "./normalize.js";
-import { placeCardHtml } from "./popup.js";
+import { escapeHtml, hideSummaryWhenOpen, isOnlyUnknown, placeCardHtml, shortSummary } from "./popup.js";
 import { stripVideoMentions } from "./strip-video-mentions.js";
 import { formatDuration, planTravelTimes } from "./routing.js";
 
@@ -379,7 +379,7 @@ test("missing enriched fields stay unknown and partial coordinates are dropped",
   assert.equal(safeHttpUrl(full.bookingLink), "https://example.com/book");
 });
 
-test("popup shows every requested field, including unknown", () => {
+test("popup keeps real facts and omits rows that only say unknown", () => {
   const raw = standin.places.find((place) => place.Place === "Café Central");
   const place = normalizePlace(raw, 0);
   const html = placeCardHtml(place, { listBanner: true });
@@ -387,8 +387,9 @@ test("popup shows every requested field, including unknown", () => {
   assert.match(html, /No place has coordinates yet/);
   assert.match(html, /location unknown/);
   for (const label of ["Description", "Highlights", "Hours", "Notes", "Reservation needed", "Booking link"]) {
-    assert.match(html, new RegExp(`<dt>${label}</dt><dd class="unknown">unknown</dd>`));
+    assert.doesNotMatch(html, new RegExp(`<dt>${label}</dt>`));
   }
+  assert.doesNotMatch(html, /<dd[^>]*>unknown<\/dd>/);
   assert.match(html, /Only stood outside/);
   assert.doesNotMatch(html, /48\.2082/);
   assert.equal(html.includes(String(CITY_CAMERAS.Vienna.lat)), false);
@@ -405,6 +406,98 @@ test("popup shows every requested field, including unknown", () => {
   assert.match(bookedHtml, /href="https:\/\/example.com\/book"/);
   assert.match(bookedHtml, /08:00-12:00/);
   assert.doesNotMatch(bookedHtml, /No place has coordinates yet/);
+});
+
+function factBody(html, label) {
+  const match = html.match(new RegExp(`<dt>${label}</dt><dd>([\\s\\S]*?)</dd>`));
+  return match ? match[1] : null;
+}
+
+test("hours are shown in full and only once, and bare unknown rows stay hidden", () => {
+  assert.equal(isOnlyUnknown("unknown"), true);
+  assert.equal(isOnlyUnknown("  Unknown "), true);
+  assert.equal(isOnlyUnknown("unknown (closed for renovation)"), false);
+  assert.equal(isOnlyUnknown("n/a"), false);
+  assert.equal(isOnlyUnknown("n/a (public district, no opening hours)"), false);
+  assert.equal(isOnlyUnknown("no"), false);
+
+  assert.equal(hideSummaryWhenOpen(false), false);
+  assert.equal(hideSummaryWhenOpen(true), true);
+
+  const data = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const places = data.places.map((raw, index) => normalizePlace(raw, index));
+  const central = places.find((place) => place.number === 3);
+  const salzburg = places.find((place) => place.number === 20);
+  const stephen = places.find((place) => place.number === 43);
+
+  assert.equal(shortSummary(central), `Hours ${hoursText(central)}`);
+  assert.match(shortSummary(central), /reopening announced for 10 Dec 2026/);
+  assert.notEqual(shortSummary(central), `Hours ${hoursText(central).split(/[;.]/)[0].trim()}`);
+
+  assert.equal(shortSummary(stephen), `Hours ${hoursText(stephen)}`);
+  assert.match(shortSummary(stephen), /Sun & holidays/);
+  assert.match(shortSummary(stephen), /North tower/);
+  assert.notEqual(shortSummary(stephen), `Hours ${hoursText(stephen).split(/[;.]/)[0].trim()}`);
+
+  assert.equal(shortSummary(salzburg), `Hours ${hoursText(salzburg)}`);
+  assert.match(shortSummary(salzburg), /no opening hours/);
+
+  const centralHtml = placeCardHtml(central, { hideCredits: true });
+  assert.equal((centralHtml.match(/<dt>Hours<\/dt>/g) || []).length, 1);
+  assert.equal(factBody(centralHtml, "Hours"), escapeHtml(hoursText(central)));
+  assert.match(factBody(centralHtml, "Hours"), /reopening announced for 10 Dec 2026/);
+  assert.equal(factBody(centralHtml, "Booking link"), null);
+  assert.equal(factBody(centralHtml, "Notes"), null);
+  assert.equal(factBody(centralHtml, "Reservation needed"), "recommended");
+
+  const salzburgHtml = placeCardHtml(salzburg, { hideCredits: true });
+  assert.equal(factBody(salzburgHtml, "Hours"), escapeHtml(hoursText(salzburg)));
+  assert.equal(factBody(salzburgHtml, "Notes"), null);
+  assert.equal(factBody(salzburgHtml, "Reservation needed"), "no");
+  assert.equal(factBody(salzburgHtml, "Booking link"), "n/a");
+  assert.doesNotMatch(salzburgHtml, /Notes unknown|Reservation needed unknown/);
+
+  const stephenHtml = placeCardHtml(stephen, { hideCredits: true });
+  assert.equal((stephenHtml.match(/<dt>Hours<\/dt>/g) || []).length, 1);
+  assert.equal(factBody(stephenHtml, "Hours"), escapeHtml(hoursText(stephen)));
+  assert.equal(factBody(stephenHtml, "Notes"), null);
+  assert.equal(factBody(stephenHtml, "Reservation needed"), null);
+  assert.match(stephenHtml, /<dt>Booking link<\/dt>/);
+  assert.match(stephenHtml, /What they did/);
+
+  const described = normalizePlace({
+    label: "Described stop",
+    originalType: "Café",
+    city: "Vienna",
+    description: "First sentence. Second sentence stays; nothing is cut.",
+  }, 0);
+  assert.equal(shortSummary(described), "First sentence. Second sentence stays; nothing is cut.");
+
+  const listed = normalizePlace({
+    label: "Listed stop",
+    originalType: "Shop",
+    city: "Vienna",
+    highlights: ["Shop signs and passages.", "Big stores; still listed."],
+  }, 0);
+  assert.equal(shortSummary(listed), "Shop signs and passages., Big stores; still listed.");
+
+  const mixed = normalizePlace({
+    label: "Mixed stop",
+    originalType: "Café",
+    city: "Vienna",
+    hours: "unknown (closed on Mondays)",
+    description: "A real room.",
+    myNotes: "n/a",
+    reservationNeeded: "no",
+    bookingLink: "n/a",
+  }, 0);
+  const mixedHtml = placeCardHtml(mixed, { hideCredits: true });
+  assert.equal(factBody(mixedHtml, "Hours"), "unknown (closed on Mondays)");
+  assert.equal(factBody(mixedHtml, "Description"), "A real room.");
+  assert.equal(factBody(mixedHtml, "Notes"), "n/a");
+  assert.equal(factBody(mixedHtml, "Reservation needed"), "no");
+  assert.equal(factBody(mixedHtml, "Booking link"), "n/a");
+  assert.equal(shortSummary(mixed), "Hours unknown (closed on Mondays)");
 });
 
 test("city switcher order follows the data, with new cities after the known list", () => {
