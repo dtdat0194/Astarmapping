@@ -291,20 +291,90 @@ function positionCard() {
   popup.style.top = `${top}px`;
 }
 
+let popupMotion = 0;
+let popupHideTimer = 0;
+let popupHideListener = null;
+
+function motionReduced() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+function cancelPopupHide(popup) {
+  window.clearTimeout(popupHideTimer);
+  popupHideTimer = 0;
+  if (popupHideListener) {
+    popup.removeEventListener("transitionend", popupHideListener);
+    popupHideListener = null;
+  }
+}
+
+function finishPopupHide(popup) {
+  if (state.openId) return;
+  popup.hidden = true;
+  popup.classList.remove("is-open");
+  popup.dataset.placeId = "";
+  const root = $("#detail");
+  if (root) root.innerHTML = "";
+  state.moreOpen = false;
+  applyMore();
+}
+
+function revealPopup(popup) {
+  const motion = ++popupMotion;
+  cancelPopupHide(popup);
+  const reduced = motionReduced();
+  const opening = popup.hidden || !popup.classList.contains("is-open");
+  popup.hidden = false;
+  if (opening && !reduced) popup.classList.remove("is-open");
+  fitExpandedDetail();
+  positionCard();
+  if (!opening || reduced) {
+    popup.classList.add("is-open");
+    return;
+  }
+  // `hidden` is display:none, so the fade cannot start until the card is shown.
+  // Leave it transparent for one frame beside the pin, then fade and rise.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (motion !== popupMotion || !state.openId) return;
+      popup.classList.add("is-open");
+    });
+  });
+}
+
+function concealPopup(popup) {
+  if (!popup || popup.hidden) return;
+  const motion = ++popupMotion;
+  cancelPopupHide(popup);
+  popup.classList.remove("is-open");
+  if (motionReduced()) {
+    finishPopupHide(popup);
+    return;
+  }
+  const onEnd = (event) => {
+    if (event.target !== popup || event.propertyName !== "opacity") return;
+    if (motion !== popupMotion) return;
+    cancelPopupHide(popup);
+    finishPopupHide(popup);
+  };
+  popupHideListener = onEnd;
+  popup.addEventListener("transitionend", onEnd);
+  popupHideTimer = window.setTimeout(() => {
+    if (motion !== popupMotion) return;
+    cancelPopupHide(popup);
+    finishPopupHide(popup);
+  }, 280);
+}
+
 function renderDetail() {
   const popup = $("#place-popup");
   const root = $("#detail");
   const place = state.places.find((item) => item.id === state.openId);
   if (!place) {
-    popup.hidden = true;
-    popup.dataset.placeId = "";
-    root.innerHTML = "";
-    state.moreOpen = false;
-    applyMore();
+    concealPopup(popup);
     return;
   }
   const samePlace = popup.dataset.placeId === place.id && root.childElementCount > 0;
-  popup.hidden = false;
   popup.dataset.placeId = place.id;
   $("#popup-title").textContent = place.label;
   $("#popup-short").textContent = shortLine(place);
@@ -314,10 +384,7 @@ function renderDetail() {
     root.scrollTop = 0;
   }
   applyMore();
-  requestAnimationFrame(() => {
-    fitExpandedDetail();
-    positionCard();
-  });
+  revealPopup(popup);
 }
 
 function renderMapNote() {

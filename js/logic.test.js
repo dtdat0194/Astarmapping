@@ -148,7 +148,10 @@ test("nested enriched file pins 42 places and leaves two unknown", () => {
   assert.doesNotMatch(belvedereHtml, /n\/a \(named in input\)/);
   const hiddenCredits = placeCardHtml(belvedere, { hideCredits: true });
   assert.doesNotMatch(hiddenCredits, /<dt>Sources<\/dt>/);
-  assert.doesNotMatch(hiddenCredits, /Chloe Nguyen|Quang Vinh|youtube/i);
+  assert.doesNotMatch(hiddenCredits, /Chloe Nguyen|Quang Vinh/);
+  assert.match(hiddenCredits, /<dt>Source video<\/dt>/);
+  assert.match(hiddenCredits, /watch\?v=9tysWu4Hv-c&amp;t=368s/);
+  assert.doesNotMatch(hiddenCredits, /GfGcRi_WPV4|tiktok/i);
   assert.match(hiddenCredits, /What they did/);
   assert.match(hiddenCredits, /belvedere\.at\/en\/tickets/);
   assert.doesNotMatch(hiddenCredits, /seen in both videos/);
@@ -161,6 +164,59 @@ test("nested enriched file pins 42 places and leaves two unknown", () => {
   assert.match(unverifiedHtml, /· low/);
   assert.doesNotMatch(unverifiedHtml, /<h3>[^<]*unverified/);
   assert.match(unverifiedHtml, /location unknown/);
+});
+
+test("source video line links each recorded timestamp and hides vlogger names", () => {
+  const data = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const places = data.places.map((raw, index) => normalizePlace(raw, index));
+
+  const stephen = places.find((place) => place.number === 43);
+  const stephenHtml = placeCardHtml(stephen, { hideCredits: true });
+  assert.match(stephenHtml, /<dt>Source video<\/dt>/);
+  assert.match(
+    stephenHtml,
+    /href="https:\/\/www\.youtube\.com\/watch\?v=GfGcRi_WPV4&amp;t=2670s"/,
+  );
+  assert.match(stephenHtml, />YouTube<\/a> · <a [^>]*>44:30<\/a>/);
+  assert.doesNotMatch(stephenHtml, /Quang Vinh|Chloe Nguyen|tiktok/i);
+  assert.doesNotMatch(stephenHtml, /Video 1|Video 2/);
+  assert.doesNotMatch(stephenHtml, /9tysWu4Hv-c/);
+
+  const central = places.find((place) => place.number === 3);
+  const centralHtml = placeCardHtml(central, { hideCredits: true });
+  assert.match(centralHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=9tysWu4Hv-c&amp;t=209s"/);
+  assert.match(centralHtml, />YouTube<\/a> · <a [^>]*>3:29<\/a>/);
+  assert.doesNotMatch(centralHtml, /Chloe Nguyen|Quang Vinh|tiktok/i);
+  assert.doesNotMatch(centralHtml, /GfGcRi_WPV4/);
+
+  const salzburg = places.find((place) => place.number === 20);
+  const salzburgHtml = placeCardHtml(salzburg, { hideCredits: true });
+  assert.match(salzburgHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=GfGcRi_WPV4&amp;t=392s"/);
+  assert.match(salzburgHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=GfGcRi_WPV4&amp;t=1122s"/);
+  assert.match(salzburgHtml, />6:32<\/a>/);
+  assert.match(salzburgHtml, />18:42<\/a>/);
+  assert.doesNotMatch(salzburgHtml, /also ~18:42|Quang Vinh|Chloe Nguyen|tiktok/i);
+  assert.doesNotMatch(salzburgHtml, /9tysWu4Hv-c/);
+
+  const untimed = normalizePlace({
+    label: "Untimed stop",
+    originalType: "Café",
+    city: "Vienna",
+    sourceVideo: "Video 1: Vienna Vlog (Chloe Nguyen)",
+    videoTimestamp: null,
+    alsoInOtherVideo: "Yes — also visited in Video 2 (Quang Vinh).",
+  }, 0);
+  const untimedHtml = placeCardHtml(untimed, { hideCredits: true });
+  assert.match(untimedHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=9tysWu4Hv-c"/);
+  assert.doesNotMatch(untimedHtml, /[?&](?:amp;)?t=/);
+  assert.doesNotMatch(untimedHtml, /Chloe Nguyen|Quang Vinh|Video 2|tiktok/i);
+
+  const plain = normalizePlace({
+    label: "No video",
+    originalType: "Café",
+    city: "Vienna",
+  }, 0);
+  assert.doesNotMatch(placeCardHtml(plain, { hideCredits: true }), /Source video|youtube/i);
 });
 
 test("displayed text drops video and vlogger phrases and keeps the place fact", () => {
