@@ -57,5 +57,21 @@ export function stripVideoMentions(value) {
   text = text.replace(/The (?:square|bridge) is not named in the video;\s*/gi, "");
   text = text.replace(/\s*from the start of the video\b/gi, "");
   text = text.replace(/\s+in this video\b/gi, "");
+  text = tidyLeftovers(text, value);
   return tidy(text, value);
+}
+
+// Grammar left behind after a citation was deleted. Does not add facts.
+function tidyLeftovers(text, original) {
+  let value = text;
+  value = value.replace(/\((the\s+([^,)]+)),\s+/gi, (match, lead, noun, offset, whole) => {
+    const clause = whole.slice(0, offset).split(/[.;]/).pop();
+    const word = noun.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`\\b${word}\\b`, "i").test(clause)) return "(";
+    return match;
+  });
+  if (/\balso saw\b/i.test(original)) {
+    value = value.replace(/ and had /g, ", ");
+  }
+  return value;
 }

@@ -183,7 +183,7 @@ test("displayed text drops video and vlogger phrases and keeps the place fact", 
     ["homemade pasta (Video 1)", "homemade pasta"],
     [
       "carousel and illuminated decorations (Video 1 saw the carousel, floating heart and ice rink)",
-      "carousel and illuminated decorations (the carousel, floating heart and ice rink)",
+      "carousel and illuminated decorations (floating heart and ice rink)",
     ],
     ["warm refuge in winter (Video 1 rated it ~4/10)", "warm refuge in winter"],
     [
@@ -192,7 +192,7 @@ test("displayed text drops video and vlogger phrases and keeps the place fact", 
     ],
     [
       "children's workshop yurt; Video 1 also saw a mini farm and had roast chestnuts and mulled wine",
-      "children's workshop yurt; a mini farm and had roast chestnuts and mulled wine",
+      "children's workshop yurt; a mini farm, roast chestnuts and mulled wine",
     ],
     [
       "Reservations by phone (+43 1 512 61 77); Video 1 found it fully booked for December.",
@@ -250,6 +250,37 @@ test("displayed text drops video and vlogger phrases and keeps the place fact", 
     assert.equal(stripVideoMentions(input), expected, input);
   }
   assert.equal(stripVideoMentions("unknown"), "unknown");
+});
+
+test("citation leftovers on the Rathausplatz and Karlsplatz cards read as place facts", () => {
+  const data = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const places = data.places.map((raw, index) => normalizePlace(raw, index));
+  const rathaus = places.find((place) => place.number === 7);
+  const advent = places.find((place) => place.number === 12);
+  const hallstatt = places.find((place) => place.number === 22);
+  const dessert = places.find((place) => place.number === 36);
+  assert.match(rathaus.highlights, /Video 1 saw the carousel/);
+  assert.match(advent.highlights, /Video 1 also saw/);
+  assert.equal(
+    stripVideoMentions(rathaus.highlights),
+    "Ice skating between the Burgtheater and City Hall; carousel and illuminated decorations (floating heart and ice rink)",
+  );
+  assert.equal(
+    stripVideoMentions(advent.highlights),
+    "About 80 craft exhibitors; live music, walking acts and light shows; children's workshop yurt; a mini farm, roast chestnuts and mulled wine",
+  );
+  assert.equal(
+    stripVideoMentions(hallstatt.highlights),
+    "Holy Trinity column; historic salt-trader houses; narrow lanes (crowded)",
+  );
+  assert.equal(
+    stripVideoMentions(dessert.highlights),
+    "Kaiserschmarrn small 150 g / large 250 g in a cone (prices on the sign)",
+  );
+  assert.equal(
+    stripVideoMentions("Filmed the padlocks; filming was allowed. Filming is not allowed inside."),
+    "Filmed the padlocks; filming was allowed. Filming is not allowed inside.",
+  );
 });
 
 test("missing enriched fields stay unknown and partial coordinates are dropped", () => {
