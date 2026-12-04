@@ -514,7 +514,7 @@ a { color: #6d5438; }
     min-width: 0;
     max-width: 100%;
     overflow: visible;
-    gap: 0;
+    gap: 2px 2px;
   }
 
   .city-button {

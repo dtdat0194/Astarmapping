@@ -4,14 +4,17 @@ import { dirname, join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { CATEGORIES, categoryFor, resolveCategory } from "./categories.js";
-import { CITY_CAMERAS, orderedCities } from "./cities.js";
+import { CITY_CAMERAS, displayCity, orderedCities } from "./cities.js";
 import {
   displayField,
+  groupByLocation,
   hasLocation,
   hoursText,
+  locationKey,
   normalizePlace,
   reservationText,
   safeHttpUrl,
+  sameLocation,
 } from "./normalize.js";
 import { escapeHtml, hideSummaryWhenOpen, isOnlyUnknown, placeCardHtml, shortSummary } from "./popup.js";
 import { stripVideoMentions } from "./strip-video-mentions.js";
@@ -301,6 +304,9 @@ test("displayed text drops video and vlogger phrases and keeps the place fact", 
     ],
     ["or the National Library in this video.", "or the National Library."],
     ["cone (prices on the sign as filmed in 2025)", "cone (prices on the sign)"],
+    ["Ticket desk (FAHOKA).", "Ticket desk."],
+    ["Walk with Quang Vinh.", "Walk with."],
+    ["Noted by Chloe Nguyen.", "Noted by."],
   ];
   for (const [input, expected] of cases) {
     assert.equal(stripVideoMentions(input), expected, input);
@@ -337,6 +343,115 @@ test("citation leftovers on the Rathausplatz and Karlsplatz cards read as place 
     stripVideoMentions("Filmed the padlocks; filming was allowed. Filming is not allowed inside."),
     "Filmed the padlocks; filming was allowed. Filming is not allowed inside.",
   );
+});
+
+test("video 3 in-text citations drop from displayed text and keep the place fact", () => {
+  const cases = [
+    [
+      "Direct trains Verona – Innsbruck – Munich (route map shown in the video); passport spot-check by police after crossing from Italy (Video 3)",
+      "Direct trains Verona – Innsbruck – Munich (route map); passport spot-check by police after crossing from Italy",
+    ],
+    [
+      "Views to Innsbruck and Karwendel; 'Top of Innsbruck' restaurant; it was −5 °C and windy when Video 3 filmed it in autumn",
+      "Views to Innsbruck and Karwendel; 'Top of Innsbruck' restaurant; it was −5 °C and windy in autumn",
+    ],
+    [
+      "Best light in the morning or evening; photographed from the market square across the river; Video 3 compared it to Venice",
+      "Best light in the morning or evening; photographed from the market square across the river; compared to Venice",
+    ],
+    [
+      "Show €39 adults incl. 1 drink; Dinner & Show €69 (2026 on-site rates, 10% off online); discount with the Innsbruck Card; Video 3 paid $35 / $60 with dinner and did not recommend it",
+      "Show €39 adults incl. 1 drink; Dinner & Show €69 (2026 on-site rates, 10% off online); discount with the Innsbruck Card; paid $35 / $60 with dinner and did not recommend it",
+    ],
+    [
+      "Mozart's childhood violin and clavichord/keyboard shown in Video 3; combined ticket with Mozart's Residence; free once with the Salzburg Card",
+      "Mozart's childhood violin and clavichord/keyboard; combined ticket with Mozart's Residence; free once with the Salzburg Card",
+    ],
+    [
+      "Round cheeses in colourful wax (the 'specialty' shown in Video 3 – it is Dutch, not Austrian); gift sets",
+      "Round cheeses in colourful wax (the 'specialty' – it is Dutch, not Austrian); gift sets",
+    ],
+    [
+      "To Hallstatt today: bus 150 to Bad Ischl (hourly, sometimes half-hourly), then bus 541 and change at Gosaumühle to 543 for Hallstatt Lahn. Video 3 (2022) took 150 then 542.",
+      "To Hallstatt today: bus 150 to Bad Ischl (hourly, sometimes half-hourly), then bus 541 and change at Gosaumühle to 543 for Hallstatt Lahn. In 2022: 150 then 542.",
+    ],
+    [
+      "Rooms with private bath and balcony views; restaurant with pizza; much cheaper than Hallstatt village (Video 3: ~$80 per room vs ~$300)",
+      "Rooms with private bath and balcony views; restaurant with pizza; much cheaper than Hallstatt village (~$80 per room vs ~$300)",
+    ],
+    [
+      "Train to Vienna via Attnang-Puchheim (Video 3 paid about $50 per person); ferry connection to the village",
+      "Train to Vienna via Attnang-Puchheim (paid about $50 per person); ferry connection to the village",
+    ],
+    [
+      "The ticket in the video is dated 22 Oct 2022, so Video 3 was filmed in October 2022 (uploaded June 2023).",
+      "The ticket is dated 22 Oct 2022 (uploaded June 2023).",
+    ],
+    [
+      "Heldenplatz with the Prince Eugene and Archduke Charles statues; Video 3 stayed outside near 5 pm closing",
+      "Heldenplatz with the Prince Eugene and Archduke Charles statues; stayed outside near 5 pm closing",
+    ],
+    [
+      "Lobmeyr chandeliers in the Terminal 2 hall; Video 3 slept here before an early flight",
+      "Lobmeyr chandeliers in the Terminal 2 hall; slept here before an early flight",
+    ],
+  ];
+  assert.equal(cases.length, 12);
+  for (const [input, expected] of cases) {
+    assert.equal(stripVideoMentions(input), expected, input);
+    assert.match(input, /Video 3|in the video/i);
+    assert.doesNotMatch(expected, /Video 3|in the video/i);
+  }
+
+  const video3 = JSON.parse(readFileSync(join(root, "data/video3-enriched.json"), "utf8"));
+  const places = video3.places.map((raw, index) => normalizePlace(raw, index));
+  const byNumber = (number) => places.find((place) => place.number === number);
+  const highlightOut = {
+    45: cases[0][1],
+    47: cases[1][1],
+    52: cases[2][1],
+    54: cases[3][1],
+    56: cases[4][1],
+    57: cases[5][1],
+    58: cases[6][1],
+    59: cases[7][1],
+    66: cases[8][1],
+    67: cases[10][1],
+    71: cases[11][1],
+  };
+  for (const [number, expected] of Object.entries(highlightOut)) {
+    const place = byNumber(Number(number));
+    assert.equal(place.highlights, cases.find((pair) => pair[1] === expected)[0]);
+    assert.equal(stripVideoMentions(place.highlights), expected);
+  }
+  const station = byNumber(66);
+  assert.equal(station.myNotes, cases[9][0]);
+  assert.equal(stripVideoMentions(station.myNotes), cases[9][1]);
+
+  const birth = byNumber(56);
+  assert.match(birth.label, /on-screen sign 'Mozart's Birthplace'/);
+  const birthHtml = placeCardHtml(birth, { hideCredits: true });
+  assert.match(birthHtml, /on-screen sign &#39;Mozart&#39;s Birthplace&#39;/);
+  assert.equal(factBody(birthHtml, "Highlights"), escapeHtml(cases[4][1]));
+  assert.match(birthHtml, /watch\?v=2C1dw1NpIj8&amp;t=/);
+  assert.match(birthHtml, />YouTube<\/a> · <a [^>]*>21:46<\/a>/);
+  assert.doesNotMatch(birthHtml, /FAHOKA|Quang Vinh|Chloe Nguyen|shown in Video 3|in the video/i);
+
+  const trains = byNumber(58);
+  const trainsHtml = placeCardHtml(trains, { hideCredits: true });
+  assert.equal(factBody(trainsHtml, "Highlights"), escapeHtml(cases[6][1]));
+  assert.match(factBody(trainsHtml, "Highlights"), /bus 150/);
+  assert.match(factBody(trainsHtml, "Highlights"), /In 2022: 150 then 542/);
+  assert.match(factBody(trainsHtml, "Highlights"), /542/);
+  assert.match(trainsHtml, /2C1dw1NpIj8/);
+
+  const hallstattStation = placeCardHtml(station, { hideCredits: true });
+  assert.equal(factBody(hallstattStation, "Notes"), escapeHtml(cases[9][1]));
+  assert.match(factBody(hallstattStation, "Notes"), /22 Oct 2022/);
+  assert.match(factBody(hallstattStation, "Notes"), /uploaded June 2023/);
+  assert.doesNotMatch(factBody(hallstattStation, "Notes"), /filmed/);
+  assert.doesNotMatch(hallstattStation, /in the video|Video 3 was filmed|FAHOKA|Quang Vinh|Chloe Nguyen/i);
+  assert.match(hallstattStation, /2C1dw1NpIj8/);
 });
 
 test("missing enriched fields stay unknown and partial coordinates are dropped", () => {
@@ -509,6 +624,153 @@ test("city switcher order follows the data, with new cities after the known list
     { city: "Linz" },
     { city: "Hallstatt" },
   ]), ["Vienna", "Hallstatt", "Graz", "Linz"]);
+});
+
+test("video 3 places share the map without new city tabs or invented pins", () => {
+  const enriched = JSON.parse(readFileSync(join(root, "data/places-enriched.json"), "utf8"));
+  const video3 = JSON.parse(readFileSync(join(root, "data/video3-enriched.json"), "utf8"));
+  assert.equal(enriched.places.length, 44);
+  assert.equal(video3.places.length, 27);
+  assert.deepEqual(video3.places.map((place) => place["#"]), Array.from({ length: 27 }, (_, index) => index + 45));
+
+  const earlier = enriched.places.map((raw, index) => normalizePlace(raw, index));
+  const added = video3.places.map((raw, index) => normalizePlace(raw, index + earlier.length));
+  const places = earlier.concat(added);
+  const byNumber = (number) => places.find((place) => place.number === number);
+
+  assert.deepEqual(orderedCities(places), ["Vienna", "Salzburg", "Hallstatt", "St. Gilgen", "Wattens", "Innsbruck"]);
+  assert.equal(orderedCities(places).includes("Steeg"), false);
+  assert.equal(CITY_CAMERAS.Innsbruck.zoom >= 14, true);
+
+  const airport = byNumber(71);
+  const post = byNumber(59);
+  const shore = byNumber(60);
+  const road = byNumber(61);
+  assert.equal(airport.city, "Not stated (probably Vienna)");
+  assert.equal(displayCity(airport), "Vienna");
+  assert.match(post.city, /^Near Hallstatt/);
+  assert.equal(displayCity(post), "Hallstatt");
+  assert.equal(displayCity(shore), "Hallstatt");
+  assert.equal(road.city, "Hallstatt area");
+  assert.equal(displayCity(road), "Hallstatt");
+  assert.deepEqual(
+    places.filter((place) => displayCity(place) === "Innsbruck").map((place) => place.number),
+    [45, 46, 47, 48, 49, 50, 51, 52, 53, 54],
+  );
+
+  const unpinned = places.filter((place) => !hasLocation(place)).map((place) => place.number);
+  assert.deepEqual(unpinned, [26, 27, 60, 61, 63]);
+
+  const riverside = byNumber(52);
+  const show = byNumber(54);
+  assert.deepEqual([riverside.lat, riverside.lng], [47.2680372, 11.3888699]);
+  assert.deepEqual([show.lat, show.lng], [47.2714304, 11.403338]);
+
+  const pairs = groupByLocation(places)
+    .filter((group) => group.length > 1)
+    .map((group) => group.map((place) => place.number).sort((a, b) => a - b));
+  pairs.sort((a, b) => a[0] - b[0]);
+  assert.deepEqual(pairs, [
+    [6, 39],
+    [9, 68],
+    [22, 64],
+    [30, 55],
+  ]);
+  assert.notEqual(locationKey(byNumber(56)), locationKey(byNumber(29)));
+  assert.notEqual(locationKey(byNumber(62)), locationKey(byNumber(22)));
+  assert.notEqual(locationKey(byNumber(67)), locationKey(byNumber(41)));
+  assert.equal(sameLocation(places, byNumber(56)).length, 1);
+  assert.equal(sameLocation(places, byNumber(62)).length, 1);
+  assert.equal(sameLocation(places, byNumber(67)).length, 1);
+
+  for (const place of places) {
+    if (!hasLocation(place)) continue;
+    for (const camera of Object.values(CITY_CAMERAS)) {
+      assert.ok(!(place.lat === camera.lat && place.lng === camera.lng), place.label);
+    }
+  }
+
+  for (const place of added) {
+    assert.ok(CATEGORIES[place.category], `${place.number} ${place.category}`);
+    const html = placeCardHtml(place, { hideCredits: true, sharedPlaces: sameLocation(places, place) });
+    assert.doesNotMatch(html, /FAHOKA|Quang Vinh|Chloe Nguyen|Xê Dịch|DU LỊCH/i);
+    assert.match(html, /2C1dw1NpIj8/);
+    assert.match(html, /<dt>Source video<\/dt>/);
+    assert.doesNotMatch(html, />Video 3</);
+  }
+
+  const station = byNumber(45);
+  assert.equal(station.category, "train-station");
+  assert.equal(station.sourceVideoUrl, "https://www.youtube.com/watch?v=2C1dw1NpIj8");
+  const stationHtml = placeCardHtml(station, { hideCredits: true });
+  assert.match(stationHtml, /href="https:\/\/www\.youtube\.com\/watch\?v=2C1dw1NpIj8&amp;t=148s"/);
+  assert.match(stationHtml, />YouTube<\/a> · <a [^>]*>2:28<\/a>/);
+  assert.equal(displayCity(station), "Innsbruck");
+  assert.match(stationHtml, /Innsbruck, Austria/);
+
+  const cable = byNumber(46);
+  assert.equal(cable.category, "cable-car");
+  const cableHtml = placeCardHtml(cable, { hideCredits: true });
+  assert.match(cableHtml, /t=197s/);
+  assert.match(cableHtml, /t=403s/);
+  assert.match(cableHtml, />3:17<\/a>/);
+  assert.match(cableHtml, />6:43<\/a>/);
+  assert.equal(byNumber(59).category, "hotel");
+
+  assert.equal(resolveCategory("train station", "Museum"), "train-station");
+  assert.equal(resolveCategory("cable car", "Viewpoint"), "cable-car");
+  assert.equal(resolveCategory("hotel", "Restaurant"), "hotel");
+  assert.equal(categoryFor("Train station / bus stop"), "train-station");
+  assert.equal(categoryFor("Cable car / mountain viewpoint"), "cable-car");
+  assert.equal(categoryFor("Funicular / transport"), "cable-car");
+  assert.equal(categoryFor("Hotel / lodging"), "hotel");
+
+  function sharedHtml(number) {
+    const place = byNumber(number);
+    return placeCardHtml(place, { hideCredits: true, sharedPlaces: sameLocation(places, place) });
+  }
+
+  const bridgeHtml = sharedHtml(55);
+  assert.match(bridgeHtml, /watch\?v=GfGcRi_WPV4&amp;t=1322s/);
+  assert.match(bridgeHtml, />22:02<\/a>/);
+  assert.match(bridgeHtml, /watch\?v=2C1dw1NpIj8&amp;t=1292s/);
+  assert.match(bridgeHtml, />21:32<\/a>/);
+  assert.equal(factBody(bridgeHtml, "Source video"), factBody(sharedHtml(30), "Source video"));
+  assert.doesNotMatch(bridgeHtml, /FAHOKA|Quang Vinh|Chloe Nguyen/i);
+
+  const squareHtml = sharedHtml(64);
+  assert.match(squareHtml, /watch\?v=GfGcRi_WPV4&amp;t=672s/);
+  assert.match(squareHtml, />11:12<\/a>/);
+  assert.match(squareHtml, /watch\?v=2C1dw1NpIj8&amp;t=2188s/);
+  assert.match(squareHtml, />36:28<\/a>/);
+  assert.match(squareHtml, /t=2217s/);
+  assert.match(squareHtml, />36:57<\/a>/);
+  assert.equal(factBody(squareHtml, "Source video"), factBody(sharedHtml(22), "Source video"));
+  assert.doesNotMatch(squareHtml, /FAHOKA|Quang Vinh|Chloe Nguyen/i);
+
+  const gardenHtml = sharedHtml(68);
+  assert.match(gardenHtml, /watch\?v=9tysWu4Hv-c&amp;t=933s/);
+  assert.match(gardenHtml, />15:33<\/a>/);
+  assert.match(gardenHtml, /watch\?v=2C1dw1NpIj8&amp;t=2645s/);
+  assert.match(gardenHtml, />44:05<\/a>/);
+  assert.match(gardenHtml, /t=2670s/);
+  assert.match(gardenHtml, />44:30<\/a>/);
+  assert.equal(factBody(gardenHtml, "Source video"), factBody(sharedHtml(9), "Source video"));
+  assert.doesNotMatch(gardenHtml, /FAHOKA|Quang Vinh|Chloe Nguyen/i);
+
+  const birthHtml = sharedHtml(56);
+  assert.match(birthHtml, /2C1dw1NpIj8/);
+  assert.doesNotMatch(birthHtml, /GfGcRi_WPV4/);
+  const residenceHtml = sharedHtml(29);
+  assert.match(residenceHtml, /GfGcRi_WPV4/);
+  assert.doesNotMatch(residenceHtml, /2C1dw1NpIj8/);
+
+  const villageHtml = sharedHtml(62);
+  assert.match(villageHtml, /2C1dw1NpIj8/);
+  assert.doesNotMatch(villageHtml, /GfGcRi_WPV4/);
+  const wingHtml = sharedHtml(67);
+  assert.match(wingHtml, /2C1dw1NpIj8/);
+  assert.doesNotMatch(wingHtml, /GfGcRi_WPV4|9tysWu4Hv-c/);
 });
 
 test("duration formatting accepts seconds from OpenRouteService", () => {

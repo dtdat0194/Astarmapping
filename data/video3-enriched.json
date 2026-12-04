@@ -1,0 +1,1887 @@
+{
+ "meta": {
+  "generated": "2026-12-04",
+  "category_set": [
+   "museum",
+   "palace",
+   "cafe",
+   "restaurant",
+   "food stall",
+   "shop",
+   "Christmas market",
+   "market",
+   "park",
+   "viewpoint",
+   "landmark",
+   "church/cathedral",
+   "square",
+   "neighborhood",
+   "bridge",
+   "airport",
+   "activity/tour",
+   "event",
+   "train station",
+   "cable car",
+   "hotel"
+  ],
+  "categories_added_for_video3": [
+   "train station",
+   "cable car",
+   "hotel"
+  ],
+  "count": 27,
+  "source_file": "/workspace/trip-map/data/video3-places.xlsx",
+  "source_sheet": "Places visited",
+  "source_video": {
+   "video": "Video 3",
+   "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+   "title": "DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem!",
+   "channel": "FAHOKA (Xê Dịch Khắp Thế Gian)"
+  },
+  "note": "'unknown' = not found in a real source; 'n/a' = not applicable (e.g. public street). Multiple sources are separated by ' ; '. Rows #45-#71 continue after the 44 rows in places-enriched.json; overlaps are noted in overlap_note, never merged. Frames cited in identification_evidence are under /workspace/trip-map/research/frames_v3/."
+ },
+ "places": [
+  {
+   "#": 45,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 45,
+    "Place": "Innsbruck Hauptbahnhof (main train station)",
+    "Type": "Train station",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Arrived by direct train from Verona, Italy (ticket said to be $35, about 1 million VND); police checked passports at the border. They left Innsbruck by train for Salzburg at ~19:50 (station not named there).",
+    "Video timestamp": "~2:28",
+    "Certainty": "Visited (arrival; said 'nhà ga Innsbruck')",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (arrival; said 'nhà ga Innsbruck')",
+   "category": "train station",
+   "coordinates": {
+    "lat": 47.2632966,
+    "lng": 11.4010207,
+    "note": "",
+    "source": "https://www.openstreetmap.org/node/337863237"
+   },
+   "address": {
+    "value": "Südtiroler Platz, 6020 Innsbruck (Innsbruck Hauptbahnhof)",
+    "source": "https://www.openstreetmap.org/node/337863237 ; https://bahnhof.oebb.at/de/tirol/innsbruck-hauptbahnhof"
+   },
+   "hours": {
+    "value": "unknown",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "Station opening hours are not published in a fetchable official source; trains run to the ÖBB timetable.",
+    "source": "https://bahnhof.oebb.at/de/tirol/innsbruck-hauptbahnhof"
+   },
+   "description": {
+    "value": "Innsbruck's main railway station, where the travellers arrived on the direct train from Verona over the Brenner Pass.",
+    "source": "https://www.openstreetmap.org/node/337863237 ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "highlights": {
+    "value": "Direct trains Verona – Innsbruck – Munich (route map shown in the video); passport spot-check by police after crossing from Italy (Video 3)",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "n/a",
+    "note": "Railway station; train tickets are bought separately.",
+    "source": "https://www.oebb.at/"
+   },
+   "booking": {
+    "link": "https://www.oebb.at/en/",
+    "note": "Austrian Federal Railways (ÖBB) site with the online ticket shop (the shop itself, shop.oebbtickets.at, refused automated fetches, so it is not linked directly).",
+    "source": "https://www.oebb.at/"
+   },
+   "notes": "",
+   "gaps": [
+    "hours"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~2:28"
+   }
+  },
+  {
+   "#": 46,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 46,
+    "Place": "Nordkette cable car: Hungerburg to Seegrube (about 1,900 m), 'Top of Innsbruck'",
+    "Type": "Cable car / mountain viewpoint",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Took a bus up the mountain, then the cable car from Hungerburg up to Seegrube; views over the Inn valley in autumn. Tip given: the Innsbruck Card (€50 for one day) covers this cable car. Ski area in winter.",
+    "Video timestamp": "~3:17–6:43",
+    "Certainty": "Visited (Nordkette, Hungerburg and Seegrube named in captions; 'Top of Innsbruck' on screen)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (Nordkette, Hungerburg and Seegrube named in captions; 'Top of Innsbruck' on screen)",
+   "category": "cable car",
+   "coordinates": {
+    "lat": 47.3064888,
+    "lng": 11.3796608,
+    "note": "Pin = Seegrube station building (Innsbrucker Nordkettenbahnen – Station Seegrube). Hungerburg valley station of the Seegrubenbahn: OSM way/87634196 (47.2861245, 11.3990108).",
+    "source": "https://www.openstreetmap.org/way/87633483"
+   },
+   "address": {
+    "value": "Station Seegrube, Perspektivenweg 1, Hötting, 6020 Innsbruck",
+    "source": "https://www.openstreetmap.org/way/87633483"
+   },
+   "hours": {
+    "value": "Seegrubenbahn (Hungerburg–Seegrube): daily 08:30–17:30; 1st Friday of the month until 23:30. Cars every 15 min.",
+    "seasonal_dates": "Winter season 20 Nov 2026 – 25 Apr 2027; closed for maintenance 2–19 Nov 2026 and 26–30 Apr 2027; summer season 2026 was 25 Apr – 1 Nov 2026",
+    "season_year": "2026/27",
+    "note": "Per innsbruck.info, in summer (1 Jun–30 Sep) the Seegrube and Hafelekar cable cars run one hour longer.",
+    "source": "https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html"
+   },
+   "description": {
+    "value": "The Seegrubenbahn cable car of the Nordkette lifts rises from Hungerburg to the Seegrube station at 1,905 m, part of the 'Top of Innsbruck' lift chain above the city.",
+    "source": "https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html ; https://nordkette.com/en/facilities-/-timetable/"
+   },
+   "highlights": {
+    "value": "Panorama over Innsbruck and the Inn valley; Restaurant Seegrube; ski and Skylinepark area in winter; covered by the Innsbruck Card (24 h €69 adults in 2026)",
+    "source": "https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html ; https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/en/sightseeing/innsbruck-card.html"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Cable cars run every 15 minutes (continuously at busy times); tickets online or at the stations, Innsbruck Card valid.",
+    "source": "https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/en/sightseeing/innsbruck-card.html"
+   },
+   "booking": {
+    "link": "https://nordkette.com/en/tickets/tickets/",
+    "note": "Official Nordkette online ticket shop (Innsbruck – Seegrube and other fares on the tariffs page).",
+    "source": "https://nordkette.com/en/tickets/tickets/ ; https://nordkette.com/en/service/tariffs/"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~3:17–6:43"
+   }
+  },
+  {
+   "#": 47,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 47,
+    "Place": "Hafelekar (2,256 m), top of the Nordkette",
+    "Type": "Mountain summit / viewpoint",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Said another cable car goes from Seegrube up to Hafelekar at 2,256 m; the next footage is a windy summit at −5 °C, where they said it was freezing and went back down.",
+    "Video timestamp": "~6:43–7:34",
+    "Certainty": "Probably visited (Hafelekar is named, but it is not said outright that the cold summit is Hafelekar)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Hafelekar (2,256 m) – Hafelekar top station of the Nordkette, Innsbruck",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~5:45 and ~6:43 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): said they would change at Seegrube to the Hafelekar cable car at 2,256 m. ~6:46–6:52 he points at the lift-map label 'Hafelekar 2256 m / Hafelekarbahn' (frame /workspace/trip-map/research/frames_v3/full_6_52.jpg). ~7:16–7:34 rocky ridge at −5 °C; ~7:22 the camera looks DOWN on a white mountain station with green roofs on the ridge saddle with Innsbruck far below (frame /workspace/trip-map/research/frames_v3/full_7_22.jpg) – only possible from above the top station (Seegrube is lower). Contact sheet: /workspace/trip-map/research/frames_v3/sheet_innsB.jpg. Station building not read from a sign, so the match is visual + narrated.",
+   "logger_identification_note": "Logger certainty: Probably visited (Hafelekar is named, but it is not said outright that the cold summit is Hafelekar)",
+   "category": "viewpoint",
+   "coordinates": {
+    "lat": 47.3119756,
+    "lng": 11.3835664,
+    "note": "Pin = Hafelekar cable-car top station (OSM). Hafelekarspitze summit: OSM node/1620258707 (47.3128329, 11.3863217), a short walk above.",
+    "source": "https://www.openstreetmap.org/node/275415175"
+   },
+   "address": {
+    "value": "Hafelekar station, Goetheweg, 6020 Innsbruck",
+    "source": "https://www.openstreetmap.org/node/275415175"
+   },
+   "hours": {
+    "value": "Hafelekarbahn (Seegrube–Hafelekar): daily 09:00–16:45 (winter); 09:00–17:00 in summer, one hour longer 1 Jun–30 Sep",
+    "seasonal_dates": "Winter season 20 Nov 2026 – 25 Apr 2027; closed for maintenance 2–19 Nov 2026 and 26–30 Apr 2027",
+    "season_year": "2026/27",
+    "note": "",
+    "source": "https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html"
+   },
+   "description": {
+    "value": "Hafelekar is the top of the Nordkette lift chain ('Top of Innsbruck'), reached by the Hafelekarbahn from Seegrube, with views over Innsbruck on one side and the Karwendel nature park on the other.",
+    "source": "https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html"
+   },
+   "highlights": {
+    "value": "Views to Innsbruck and Karwendel; 'Top of Innsbruck' restaurant; it was −5 °C and windy when Video 3 filmed it in autumn",
+    "source": "https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Cable cars run every 15 minutes; tickets online or at the stations, Innsbruck Card valid.",
+    "source": "https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/en/sightseeing/innsbruck-card.html"
+   },
+   "booking": {
+    "link": "https://nordkette.com/en/tickets/tickets/",
+    "note": "Fare 'Innsbruck – Hafelekar / Top of Innsbruck' round trip €59 adults (tariffs page).",
+    "source": "https://nordkette.com/en/tickets/tickets/ ; https://nordkette.com/en/service/tariffs/"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~6:43–7:34"
+   }
+  },
+  {
+   "#": 48,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 48,
+    "Place": "Hungerburgbahn funicular (said: 'a tram station')",
+    "Type": "Funicular / transport",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Went down the mountain by what they called a steep 'tram station' rather than the cable car.",
+    "Video timestamp": "~7:36",
+    "Certainty": "Visited; name inferred (the curved glass station in the footage matches the Hungerburgbahn)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Hungerburgbahn (funicular, Innsbruck Congress – Löwenhaus – Alpenzoo – Hungerburg)",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~7:36 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 'go down by a tram stop like this, it's very steep'. ~7:40 frame shows a funicular car inside a curved white-glass station roof of the Hungerburgbahn type (frame /workspace/trip-map/research/frames_v3/sheet_innsB.jpg, tile 7:40); the same shell-roof station style appears at ~3:59–4:11 at Hungerburg (frame /workspace/trip-map/research/frames_v3/sheet_innsA.jpg). No station sign read, so the exact station is not proven; the line is.",
+   "logger_identification_note": "Logger certainty: Visited; name inferred (the curved glass station in the footage matches the Hungerburgbahn)",
+   "category": "cable car",
+   "coordinates": {
+    "lat": 47.2862238,
+    "lng": 11.4001808,
+    "note": "Pin = Hungerburg stop of the Hungerburgbahn (top station, where they boarded to go down).",
+    "source": "https://www.openstreetmap.org/node/275810487"
+   },
+   "address": {
+    "value": "Hungerburg station, Höhenstraße, 6020 Innsbruck",
+    "source": "https://www.openstreetmap.org/node/275810487 ; https://www.openstreetmap.org/way/87634196"
+   },
+   "hours": {
+    "value": "Mon–Fri 07:15–19:15; Sat, Sun and holidays 08:00–19:15",
+    "seasonal_dates": "Closed for maintenance 2–19 Nov 2026 and 26–30 Apr 2027 (Nordkette lifts)",
+    "season_year": "2026/27",
+    "note": "",
+    "source": "https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html"
+   },
+   "description": {
+    "value": "The modern Hungerburgbahn funicular runs from the heart of Innsbruck's old town, with a stop at the Alpenzoo, up to Hungerburg in about 20 minutes, where the Nordkette cable cars start.",
+    "source": "https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html"
+   },
+   "highlights": {
+    "value": "Steep ride between the city and Hungerburg; free bike transport at set times; single fare €15.30 adults on the tariffs page",
+    "source": "https://www.innsbruck.info/destination/m/bergbahn-innsbrucker-nordkettenbahnen.html ; https://nordkette.com/en/service/tariffs/"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Runs every 15 minutes; Innsbruck Card valid.",
+    "source": "https://nordkette.com/en/facilities-/-timetable/ ; https://www.innsbruck.info/en/sightseeing/innsbruck-card.html"
+   },
+   "booking": {
+    "link": "https://nordkette.com/en/tickets/tickets/",
+    "note": "",
+    "source": "https://nordkette.com/en/tickets/tickets/"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~7:36"
+   }
+  },
+  {
+   "#": 49,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 49,
+    "Place": "Maria-Theresien-Straße (on-screen sign 'Maria Theresien')",
+    "Type": "Street / square",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Called it the busiest central square and pedestrian street; colorful houses, a statue of the Virgin Mary on a column (likely St. Anne's Column, inferred), mountains behind.",
+    "Video timestamp": "~8:38",
+    "Certainty": "Visited (name from on-screen sign)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (name from on-screen sign)",
+   "category": "square",
+   "coordinates": {
+    "lat": 47.2661457,
+    "lng": 11.3939526,
+    "note": "Pedestrian section of Maria-Theresien-Straße (OSM). St. Anne's Column, which Video 3 filmed: OSM node/748361873 (47.2656731, 11.3941984).",
+    "source": "https://www.openstreetmap.org/way/98325877"
+   },
+   "address": {
+    "value": "Maria-Theresien-Straße, 6020 Innsbruck",
+    "source": "https://www.openstreetmap.org/way/98325877"
+   },
+   "hours": {
+    "value": "n/a (public street)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/98325877"
+   },
+   "description": {
+    "value": "Innsbruck's main pedestrian boulevard, lined with Baroque buildings, shops and outdoor cafés, with St. Anne's Column and the Triumphal Arch.",
+    "source": "https://www.innsbruck.info/en/sightseeing/i/maria-theresien-strasse.html"
+   },
+   "highlights": {
+    "value": "St. Anne's Column (erected 1703); views north to the Nordkette; Triumphal Arch; Palais Trapp courtyard",
+    "source": "https://www.innsbruck.info/en/sightseeing/i/maria-theresien-strasse.html ; https://www.innsbruck.info/en/sightseeing/i/st-anne-s-column.html"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public street.",
+    "source": "https://www.openstreetmap.org/way/98325877"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~8:38"
+   }
+  },
+  {
+   "#": 50,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 50,
+    "Place": "Innsbruck Old Town (Altstadt von Innsbruck)",
+    "Type": "Old town / neighborhood",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Walked the old-town lanes with many restaurants; admired a clock tower and the old buildings.",
+    "Video timestamp": "~8:53–10:12 (on-screen sign ~10:36)",
+    "Certainty": "Visited (said 'khu phố cổ Innsbruck'; on-screen sign)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (said 'khu phố cổ Innsbruck'; on-screen sign)",
+   "category": "neighborhood",
+   "coordinates": {
+    "lat": 47.2681973,
+    "lng": 11.3927729,
+    "note": "Centroid of the Altstadt (old town) area in OSM; area, not a point.",
+    "source": "https://www.openstreetmap.org/way/778331764"
+   },
+   "address": {
+    "value": "Altstadt (Herzog-Friedrich-Straße area), 6020 Innsbruck",
+    "source": "https://www.openstreetmap.org/way/778331764 ; https://www.openstreetmap.org/way/48359920"
+   },
+   "hours": {
+    "value": "n/a (public old-town lanes)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/778331764"
+   },
+   "description": {
+    "value": "Innsbruck's medieval old town around Herzog-Friedrich-Straße, with richly decorated Baroque and Rococo houses such as the Helblinghaus and the Golden Roof at its centre.",
+    "source": "https://www.innsbruck.info/sehenswuerdigkeiten/i/altstadt-innsbruck.html"
+   },
+   "highlights": {
+    "value": "Golden Roof; Helblinghaus; City Tower (Stadtturm) viewing platform; many restaurants along the lanes (Video 3)",
+    "source": "https://www.innsbruck.info/sehenswuerdigkeiten/i/altstadt-innsbruck.html ; https://www.innsbruck.info/en/sightseeing/i/city-tower.html ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public area.",
+    "source": "https://www.openstreetmap.org/way/778331764"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~8:53–10:12 (on-screen sign ~10:36)"
+   }
+  },
+  {
+   "#": 51,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 51,
+    "Place": "Museum with a gold-tiled roof (Golden Roof / Goldenes Dachl)",
+    "Type": "Museum / landmark",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Pointed out a museum whose roof is covered with gold tiles (said 2,600 tiles, 3–3.5 kg of gold); a museum display with the tile count is shown.",
+    "Video timestamp": "~10:14",
+    "Certainty": "Visited (exhibit shown); not named, name inferred from the gold roof and the '2,65…' tile display",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Goldenes Dachl (Golden Roof) and Museum Goldenes Dachl, Herzog-Friedrich-Straße 15",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~10:14–10:26 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 'a museum with a tiled roof lined with gold … 2,600 tiles'. ~10:22 frame shows the gilded oriel roof on the old-town house facade; ~10:30 a museum display case with a single gold shingle (frames /workspace/trip-map/research/frames_v3/sheet_inn2.jpg tiles 10:22 and 10:30). The official count is 2,657 gilded copper shingles.",
+   "logger_identification_note": "Logger certainty: Visited (exhibit shown); not named, name inferred from the gold roof and the '2,65…' tile display",
+   "category": "landmark",
+   "coordinates": {
+    "lat": 47.2685675,
+    "lng": 11.3932752,
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/377700239"
+   },
+   "address": {
+    "value": "Herzog-Friedrich-Straße 15, 6020 Innsbruck",
+    "source": "https://www.innsbruck.gv.at/en/freizeit/kultur/museen-stadtarchiv/museum-goldenes-dachl"
+   },
+   "hours": {
+    "value": "Museum: May–Sep daily 10:00–17:00; Oct–Apr Tue–Sun 10:00–17:00 (closed Mondays)",
+    "seasonal_dates": "Closing dates 2026/27: 3–4 Nov, 15 Dec, 24–26 Dec, 31 Dec–1 Jan (per city page)",
+    "season_year": "2026/27",
+    "note": "The roof itself is visible from the street at any time.",
+    "source": "https://www.innsbruck.gv.at/en/freizeit/kultur/museen-stadtarchiv/museum-goldenes-dachl"
+   },
+   "description": {
+    "value": "Late-Gothic oriel built for Emperor Maximilian I around 1497–1500, roofed with 2,657 gilded copper shingles; Innsbruck's most famous sight, with a small museum inside.",
+    "source": "https://www.innsbruck.info/en/sightseeing/i/golden-roof.html"
+   },
+   "highlights": {
+    "value": "2,657 gilded shingles; museum about Maximilian I; combined ticket with City Museum and City Tower; free with the Innsbruck Card",
+    "source": "https://www.innsbruck.info/en/sightseeing/i/golden-roof.html ; https://www.innsbruck.gv.at/en/freizeit/kultur/museen-stadtarchiv/museum-goldenes-dachl"
+   },
+   "reservation": {
+    "needed": "unknown",
+    "note": "City page lists ticket prices but no booking rule.",
+    "source": "https://www.innsbruck.gv.at/en/freizeit/kultur/museen-stadtarchiv/museum-goldenes-dachl"
+   },
+   "booking": {
+    "link": "unknown",
+    "note": "No online ticket link found on the official city page.",
+    "source": "https://www.innsbruck.gv.at/en/freizeit/kultur/museen-stadtarchiv/museum-goldenes-dachl"
+   },
+   "notes": "",
+   "gaps": [
+    "reservation_needed",
+    "booking_link"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~10:14"
+   }
+  },
+  {
+   "#": 52,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 52,
+    "Place": "Inn riverside with colorful houses ('River Inn')",
+    "Type": "Riverside / viewpoint",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Walked from the old town to the river; colorful houses along the clear blue river, compared to Venice; a popular photo spot.",
+    "Video timestamp": "~10:32",
+    "Certainty": "Visited",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Colourful Mariahilf houses on the Inn (Mariahilfstraße), Innsbruck's classic riverside photo spot",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~10:32–11:07 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 'From the old town to the riverside, River Inn … a colorful neighborhood built next to a blue river … a typical image of Innsbruck … a lot of people come here to take pictures'. ~10:38 frame: riverside railing with the row of pastel houses and the Nordkette behind (frame /workspace/trip-map/research/frames_v3/sheet_inn2.jpg tile 10:38). innsbruck.info names the colourful Mariahilf row as THE classic Innsbruck photo motif, shot from the market square across the Inn.",
+   "logger_identification_note": "Logger certainty: Visited",
+   "category": "viewpoint",
+   "coordinates": {
+    "lat": 47.2680372,
+    "lng": 11.3888699,
+    "note": "Pin = Mariahilfstraße, the street of the colourful row (north/left bank). The classic photo point is the Marktplatz on the opposite (old-town) bank; exact spot where they stood is not pinned.",
+    "source": "https://www.openstreetmap.org/way/44978159"
+   },
+   "address": {
+    "value": "Mariahilfstraße, Mariahilf, 6020 Innsbruck (photo point: Marktplatz across the Inn)",
+    "source": "https://www.openstreetmap.org/way/44978159 ; https://www.innsbruck.info/blog/en/people-stories/innsbruck-in-focus-the-most-beautiful-photopoints/"
+   },
+   "hours": {
+    "value": "n/a (public riverside)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/44978159"
+   },
+   "description": {
+    "value": "The row of colourful houses in the Mariahilf district sits directly on the Inn with the Nordkette behind it, Innsbruck's best-known photo motif.",
+    "source": "https://www.innsbruck.info/blog/en/people-stories/innsbruck-in-focus-the-most-beautiful-photopoints/"
+   },
+   "highlights": {
+    "value": "Best light in the morning or evening; photographed from the market square across the river; Video 3 compared it to Venice",
+    "source": "https://www.innsbruck.info/blog/en/people-stories/innsbruck-in-focus-the-most-beautiful-photopoints/ ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public riverside.",
+    "source": "https://www.openstreetmap.org/way/44978159"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~10:32"
+   }
+  },
+  {
+   "#": 53,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 53,
+    "Place": "Tirol Panorama (museum)",
+    "Type": "Museum",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Went inside: Tyrolean military history (18th–20th century, Kaiserjäger), the 1896 360° panorama painting (about 1,000 m²) of the Tyrolean fight for freedom, plus nature and art displays.",
+    "Video timestamp": "~12:33–16:31",
+    "Certainty": "Visited (name said and on screen)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (name said and on screen)",
+   "category": "museum",
+   "coordinates": {
+    "lat": 47.2504764,
+    "lng": 11.4015764,
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/45656980"
+   },
+   "address": {
+    "value": "Bergisel 1-2, 6020 Innsbruck",
+    "source": "https://www.tiroler-landesmuseen.at/haeuser/tirol-panorama-mit-kjm/besucherinfo-tirol-panorama/"
+   },
+   "hours": {
+    "value": "Wed–Mon 09:00–17:00 (last entry 16:30); closed Tuesdays",
+    "seasonal_dates": "24 Dec 2026 09:00–14:00 (free entry); 25 Dec closed; 31 Dec 09:00–14:00; 1 Jan 2027 closed; 3–4 Jan 2027 closed (Four Hills ski-jump event)",
+    "season_year": "2026/27",
+    "note": "",
+    "source": "https://www.tiroler-landesmuseen.at/haeuser/tirol-panorama-mit-kjm/besucherinfo-tirol-panorama/"
+   },
+   "description": {
+    "value": "Museum on Bergisel housing the 1896 'Giant Panorama', a 360° painting of the Third Battle of Bergisel (1809), together with the Kaiserjäger military museum.",
+    "source": "https://www.tiroler-landesmuseen.at/tickets/tirol-panorama-mit-kaiserjaegermuseum/"
+   },
+   "highlights": {
+    "value": "360° Giant Panorama by Michael Zeno Diemer (one of 28 pre-WWII panoramas left worldwide); Kaiserjäger Museum; Restaurant 1809; single ticket €9, free under 19 and with the Innsbruck Card",
+    "source": "https://www.tiroler-landesmuseen.at/tickets/tirol-panorama-mit-kaiserjaegermuseum/ ; https://www.tiroler-landesmuseen.at/haeuser/tirol-panorama-mit-kjm/besucherinfo-tirol-panorama/"
+   },
+   "reservation": {
+    "needed": "unknown",
+    "note": "Online tickets use a date/time slot; the visitor page does not say whether walk-in visitors need one.",
+    "source": "https://www.tiroler-landesmuseen.at/tickets/tirol-panorama-mit-kaiserjaegermuseum/"
+   },
+   "booking": {
+    "link": "https://www.tiroler-landesmuseen.at/tickets/tirol-panorama-mit-kaiserjaegermuseum/",
+    "note": "",
+    "source": "https://www.tiroler-landesmuseen.at/tickets/tirol-panorama-mit-kaiserjaegermuseum/"
+   },
+   "notes": "",
+   "gaps": [
+    "reservation_needed"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~12:33–16:31"
+   }
+  },
+  {
+   "#": 54,
+   "original": {
+    "Day in video": "Innsbruck chapter",
+    "#": 54,
+    "Place": "Unnamed Tyrolean folk show (evening show)",
+    "Type": "Show / entertainment",
+    "City": "Innsbruck",
+    "Country": "Austria",
+    "What they did or ate": "Tyrolean song and dance with cowbells and folk instruments; packed with tour groups. Ticket $35, or $60 with dinner (unclear whether they took the dinner option). Left before the end and told viewers not to spend money on it.",
+    "Video timestamp": "~16:46–19:05",
+    "Certainty": "Visited, name unknown",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Tyrolean Evening with the Gundolf family (Tiroler Abend), Alpensaal an der Messe, Innsbruck",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~16:40 (frame /workspace/trip-map/research/frames_v3/full_s1000.jpg, zoom /workspace/trip-map/research/frames_v3/zoom_show.jpg): poster at the ticket desk reads 'TONIGHT TYROLEAN EVENING … SONG AND DANCE OF OUR COUNTRY'. ~17:14 (frames /workspace/trip-map/research/frames_v3/full_s1034.jpg, zoom /workspace/trip-map/research/frames_v3/zoom_show2.jpg): the hall screen shows 'ALPENSAAL …' over a mountain photo. The Gundolf family's Tyrolean Evening is performed 'exclusively' at the Alpensaal an der Messe; the programme (Schuhplattler, alphorn, cowbells, harp) matches the footage (sheet /workspace/trip-map/research/frames_v3/sheet_show.jpg). Video was filmed Oct 2022 (see #66), so venue in 2022 = Alpensaal per the on-screen text, not inferred from today's site.",
+   "logger_identification_note": "Logger certainty: Visited, name unknown",
+   "category": "event",
+   "coordinates": {
+    "lat": 47.2714304,
+    "lng": 11.403338,
+    "note": "Approximate: OSM has no 'Alpensaal' object. Pin = Messe Innsbruck exhibition centre; the official site says the Alpensaal entrance is near the Expo entrance 'Messe SÜD' on Ingenieur-Etzel-Straße.",
+    "source": "https://www.openstreetmap.org/way/389082670"
+   },
+   "address": {
+    "value": "Alpensaal an der Messe, Ingenieur-Etzel-Straße, 6020 Innsbruck (entrance near Messe Süd)",
+    "source": "https://www.tiroler-abend.com/en/package-options-rates"
+   },
+   "hours": {
+    "value": "Show 20:30–about 22:00; dinner option at 19:00 before the show or during it",
+    "seasonal_dates": "May–Oct: daily performances; Nov–Apr: Wednesdays and Fridays (subject to change); innsbruck.info lists dates to 23 Dec 2026",
+    "season_year": "2026",
+    "note": "",
+    "source": "https://www.tiroler-abend.com/en/package-options-rates ; https://www.innsbruck.info/en/events/e/122221069.html"
+   },
+   "description": {
+    "value": "Traditional Tyrolean folk show run by the Gundolf family since 1967: folk music, Schuhplattler dancing, yodelling, alphorn and cowbell solos.",
+    "source": "https://www.tiroler-abend.com/en/package-options-rates ; https://www.innsbruck.info/en/events/e/122221069.html"
+   },
+   "highlights": {
+    "value": "Show €39 adults incl. 1 drink; Dinner & Show €69 (2026 on-site rates, 10% off online); discount with the Innsbruck Card; Video 3 paid $35 / $60 with dinner and did not recommend it",
+    "source": "https://www.tiroler-abend.com/en/package-options-rates ; https://www.innsbruck.info/en/events/e/122221069.html ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "unknown",
+    "note": "Tickets sold online and on site; the site does not say advance booking is required.",
+    "source": "https://www.tiroler-abend.com/en/package-options-rates"
+   },
+   "booking": {
+    "link": "https://www.tirolerabend.info/tickets",
+    "note": "Official ticket page (10% off with code BOOKDIRECT; reduced tickets with the Innsbruck cards).",
+    "source": "https://www.tirolerabend.info/tickets ; https://www.tiroler-abend.com/en/package-options-rates"
+   },
+   "notes": "",
+   "gaps": [
+    "reservation_needed"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~16:46–19:05"
+   }
+  },
+  {
+   "#": 55,
+   "original": {
+    "Day in video": "Salzburg chapter",
+    "#": 55,
+    "Place": "Unnamed pedestrian bridge with love locks",
+    "Type": "Bridge",
+    "City": "Salzburg",
+    "Country": "Austria",
+    "What they did or ate": "Walked across on 'the road to Mozart's house'; the railings are covered in love locks, with the fortress in view.",
+    "Video timestamp": "~21:32",
+    "Certainty": "Visited; bridge not named (probably Makartsteg, inferred)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Likely the same as Video 2 (Quang Vinh) #30, Love lock bridge (Makartsteg).",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Makartsteg (officially Marko-Feingold-Steg), Salzburg's love-lock footbridge",
+   "identification_confidence": "medium",
+   "identification_evidence": "V3 ~21:26–21:38 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 'this is the way back to his [Mozart's] home … This is a pedestrian bridge, people attach a lot of love locks'. ~21:28 frame: flat footbridge with a lock-covered mesh railing, old town and fortress hill across the river; ~21:38 close-up of locks (frames /workspace/trip-map/research/frames_v3/sheet_slz.jpg). No sign read. The next scene is Mozart's Birthplace on Getreidegasse, which is reached from Makartsteg. Makartsteg is Salzburg's love-lock bridge (city page), but the bridge is not named on screen, hence medium.",
+   "logger_identification_note": "Logger certainty: Visited; bridge not named (probably Makartsteg, inferred)",
+   "category": "bridge",
+   "coordinates": {
+    "lat": 47.8017602,
+    "lng": 13.0421839,
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/28481471"
+   },
+   "address": {
+    "value": "Marko-Feingold-Steg (formerly Makartsteg), between the Old Town and Makartplatz, 5020 Salzburg",
+    "source": "https://www.openstreetmap.org/way/28481471 ; https://www.stadt-salzburg.at/presseaussendungen-2026/liebesschloesser-am-marko-feingold-steg-schloesser-werden-teilweise-entfernt"
+   },
+   "hours": {
+    "value": "n/a (public footbridge)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/28481471"
+   },
+   "description": {
+    "value": "Footbridge over the Salzach, now officially named Marko-Feingold-Steg, known for the love locks on its railing net; the city removes large, heavy locks every year to protect the safety net.",
+    "source": "https://www.stadt-salzburg.at/presseaussendungen-2026/liebesschloesser-am-marko-feingold-steg-schloesser-werden-teilweise-entfernt"
+   },
+   "highlights": {
+    "value": "Love locks; view of the old town and Hohensalzburg fortress (Video 3)",
+    "source": "https://www.stadt-salzburg.at/presseaussendungen-2026/liebesschloesser-am-marko-feingold-steg-schloesser-werden-teilweise-entfernt ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public bridge.",
+    "source": "https://www.openstreetmap.org/way/28481471"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "Likely the same place as existing #30 'Love lock bridge (Makartsteg)' (Video 2): same bridge, same coordinates (OSM way/28481471). Kept as a separate row.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~21:32"
+   }
+  },
+  {
+   "#": 56,
+   "original": {
+    "Day in video": "Salzburg chapter",
+    "#": 56,
+    "Place": "Mozart's Birthplace (on-screen sign 'Mozart's Birthplace'), Getreidegasse 9",
+    "Type": "Museum / historic house",
+    "City": "Salzburg",
+    "Country": "Austria",
+    "What they did or ate": "Went inside the museum about Mozart's life; saw the violin and keyboard he used. They said this is only his birthplace and that his later home is elsewhere.",
+    "Video timestamp": "~21:46–23:37",
+    "Certainty": "Visited (name from on-screen sign and captions)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Related to Video 2 (Quang Vinh) #29, Mozart's Residence (that row was unsure Residence vs. birthplace). Different building if #29 is the Residence.",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (name from on-screen sign and captions)",
+   "category": "museum",
+   "coordinates": {
+    "lat": 47.799943,
+    "lng": 13.0435536,
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/64132876"
+   },
+   "address": {
+    "value": "Getreidegasse 9, 5020 Salzburg",
+    "source": "https://mozarteum.at/mozart-museen/mozarts-geburtshaus"
+   },
+   "hours": {
+    "value": "Daily 09:00–17:30 (last entry 30 min before closing); 24 Dec closes 13:00; 1 Jan 2027 opens 12:00",
+    "seasonal_dates": "",
+    "season_year": "2026/27",
+    "note": "",
+    "source": "https://mozarteum.at/mozart-museen/mozarts-geburtshaus"
+   },
+   "description": {
+    "value": "The 'Hagenauer Haus' at Getreidegasse 9 where Wolfgang Amadeus Mozart was born on 27 January 1756; now one of Austria's most visited museums, run by the International Mozarteum Foundation.",
+    "source": "https://www.salzburg.info/en/sights/top10/mozarts-birthplace ; https://mozarteum.at/mozart-museen/mozarts-geburtshaus"
+   },
+   "highlights": {
+    "value": "Mozart's childhood violin and clavichord/keyboard shown in Video 3; combined ticket with Mozart's Residence; free once with the Salzburg Card",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8 ; https://mozarteum.at/mozart-museen/mozarts-geburtshaus ; https://www.salzburg.info/en/sights/top10/mozarts-birthplace"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Tickets can be bought online or at the museum ticket office; online only via the official Mozarteum web shop.",
+    "source": "https://mozarteum.at/mozart-museen/mozarts-geburtshaus"
+   },
+   "booking": {
+    "link": "https://shop.mozarteum.at/de/",
+    "note": "",
+    "source": "https://mozarteum.at/mozart-museen/mozarts-geburtshaus"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "Related to existing #29 'Mozart's Residence (Mozart-Wohnhaus), Makartplatz' (Video 2) but a DIFFERENT building: #29 is pinned at Makartplatz 8 across the river; this row is the Birthplace at Getreidegasse 9 (on-screen sign 'Mozart's Birthplace'). #29's logger note said Video 2 was unsure between Residence and Birthplace; Video 3 clearly shows the Birthplace. Kept as a separate row.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~21:46–23:37"
+   }
+  },
+  {
+   "#": 57,
+   "original": {
+    "Day in video": "Salzburg chapter",
+    "#": 57,
+    "Place": "Unnamed shop with round cheeses in colorful wrappers",
+    "Type": "Shop",
+    "City": "Salzburg",
+    "Country": "Austria",
+    "What they did or ate": "Showed shelves of round cheeses wrapped in colorful paper and called them a local specialty. Not clear whether they bought any.",
+    "Video timestamp": "~23:44",
+    "Certainty": "Visited (shown), name unknown",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Cheese & More by Henri Willig, Getreidegasse 22, Salzburg",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~23:44–23:56 (frames /workspace/trip-map/research/frames_v3/sheet_cheese.jpg): shelves of round cheeses with large 'HENRI WILLIG' brand discs, then walls of cheeses in coloured wax. ~23:42 he is on Getreidegasse/Universitätsplatz behind Mozart's Birthplace (yellow facade). Henri Willig lists exactly two Austrian shops (Vienna and Salzburg); the only Salzburg one is Getreidegasse 22, a few doors from the Birthplace.",
+   "logger_identification_note": "Logger certainty: Visited (shown), name unknown",
+   "category": "shop",
+   "coordinates": {
+    "lat": 47.8001082,
+    "lng": 13.0426011,
+    "note": "",
+    "source": "https://www.openstreetmap.org/node/11843678541"
+   },
+   "address": {
+    "value": "Getreidegasse 22, 5020 Salzburg",
+    "source": "https://henriwillig.com/en/visit-us/cheesestore/austria/salzburg/"
+   },
+   "hours": {
+    "value": "Mon–Fri 10:00–19:00; Sat 10:00–18:00; Sun 14:00–18:00",
+    "seasonal_dates": "24 & 31 Dec 10:00–14:00; closed 8, 25, 26 Dec and 1, 6 Jan (holiday hours on the German page)",
+    "season_year": "",
+    "note": "",
+    "source": "https://henriwillig.com/en/visit-us/cheesestore/austria/salzburg/ ; https://henriwillig.com/de/besuche-uns/kasegeschafte/osterreich/salzburg/"
+   },
+   "description": {
+    "value": "Dutch cheese shop of the Henri Willig brand on Getreidegasse, open since 2020, selling young, aged and smoked Dutch cheeses, cheese gifts and tools.",
+    "source": "https://henriwillig.com/en/visit-us/cheesestore/austria/salzburg/"
+   },
+   "highlights": {
+    "value": "Round cheeses in colourful wax (the 'specialty' shown in Video 3 – it is Dutch, not Austrian); gift sets",
+    "source": "https://henriwillig.com/en/visit-us/cheesestore/austria/salzburg/ ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Walk-in shop.",
+    "source": "https://henriwillig.com/en/visit-us/cheesestore/austria/salzburg/"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~23:44"
+   }
+  },
+  {
+   "#": 58,
+   "original": {
+    "Day in video": "Salzburg chapter",
+    "#": 58,
+    "Place": "Salzburg Hauptbahnhof (train station)",
+    "Type": "Train station / bus stop",
+    "City": "Salzburg",
+    "Country": "Austria",
+    "What they did or ate": "Left for Hallstatt on a rainy day: bus 150 from Salzburg, then a change to bus 542 to Hallstatt.",
+    "Video timestamp": "~25:16",
+    "Certainty": "Visited (said 'nhà ga Salzburg')",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (said 'nhà ga Salzburg')",
+   "category": "train station",
+   "coordinates": {
+    "lat": 47.8130618,
+    "lng": 13.045853,
+    "note": "",
+    "source": "https://www.openstreetmap.org/node/302097253"
+   },
+   "address": {
+    "value": "Südtiroler Platz 1, 5020 Salzburg",
+    "source": "https://www.openstreetmap.org/node/302097253"
+   },
+   "hours": {
+    "value": "unknown",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "Station opening hours are not published in a fetchable official source.",
+    "source": "https://bahnhof.oebb.at/de/salzburg/salzburg-hauptbahnhof"
+   },
+   "description": {
+    "value": "Salzburg's main railway station; regional bus line 150 to Bad Ischl (for Hallstatt) starts here.",
+    "source": "https://www.openstreetmap.org/node/302097253 ; https://www.hallstatt.net/service/anreise-3/anreise-mit-dem-linienbus/"
+   },
+   "highlights": {
+    "value": "To Hallstatt today: bus 150 to Bad Ischl (hourly, sometimes half-hourly), then bus 541 and change at Gosaumühle to 543 for Hallstatt Lahn. Video 3 (2022) took 150 then 542.",
+    "source": "https://www.hallstatt.net/service/anreise-3/anreise-mit-dem-linienbus/ ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "n/a",
+    "note": "Station; bus/train tickets bought separately.",
+    "source": "https://www.hallstatt.net/service/anreise-3/anreise-mit-dem-linienbus/"
+   },
+   "booking": {
+    "link": "https://www.oebb.at/en/",
+    "note": "ÖBB site for train tickets; for buses the hallstatt.net page points to www.scotty.at timetables.",
+    "source": "https://www.oebb.at/ ; https://www.hallstatt.net/service/anreise-3/anreise-mit-dem-linienbus/"
+   },
+   "notes": "",
+   "gaps": [
+    "hours"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~25:16"
+   }
+  },
+  {
+   "#": 59,
+   "original": {
+    "Day in video": "Hallstatt chapter (day 1)",
+    "#": 59,
+    "Place": "Gasthof Zur Post (hotel)",
+    "Type": "Hotel / lodging",
+    "City": "Near Hallstatt (about 10 km along the lake; town not named)",
+    "Country": "Austria",
+    "What they did or ate": "Stayed one night: about 2 million VND (~$80) per room for 2–3 people, versus about $300 a night in Hallstatt village; right on the main road, next to the bus stop.",
+    "Video timestamp": "~26:48–28:17",
+    "Certainty": "Visited (stayed); name from on-screen caption",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Landgasthof 'Zur Post', Au 30, Steeg, 4822 Bad Goisern am Hallstättersee",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~27:26 on-screen caption 'Gasthof zur Post'; ~28:06 building sign 'Gasthof zur POST – gutes schnell serviert' (frames /workspace/trip-map/research/frames_v3/sheet_s59.jpg, /workspace/trip-map/research/frames_v3/full_28_07.jpg). ~27:49 (frame /workspace/trip-map/research/frames_v3/full_27_49.jpg): opposite the hotel, signpost 'Arikogelstraße' with arrows to 'Untersee Obersee', 'Schiffstation', 'Strandbad FKK Strand', and a 'METZGERWIRT VIEH HELI' sign. OSM has 'Metzgerwirt Vieh Heli' (node/4444479789) about 100 m from the Au 30 building (way/355885597), and bus stop 'Au b. Bad Goisern' 100 m away – matching 'right on the main road, next to the bus stop' (~28:17). The tourism listing confirms Gasthof Zur Post, Au 30, in the Steeg part of Bad Goisern, at the north end of Lake Hallstatt (~10 km from Hallstatt village).",
+   "logger_identification_note": "Logger certainty: Visited (stayed); name from on-screen caption | Logger note carried through: name from the on-screen caption; town not named in the video ('about 10 km from Hallstatt village along the lake'). Town now identified as Steeg, Bad Goisern am Hallstättersee.",
+   "category": "hotel",
+   "coordinates": {
+    "lat": 47.6171516,
+    "lng": 13.635042,
+    "note": "Building with address Au 30 (OSM). An older OSM node 'Gasthaus zur Post' (node/280539007) sits at the same spot.",
+    "source": "https://www.openstreetmap.org/way/355885597"
+   },
+   "address": {
+    "value": "Au 30, 4822 Bad Goisern am Hallstättersee (Steeg)",
+    "source": "https://dachstein.salzkammergut.at/oesterreich-gastronomie/detail/100600/landgasthof-zur-post.html ; https://gh-post.at/"
+   },
+   "hours": {
+    "value": "Restaurant: Mon 09:00–14:00, 17:00–20:00; Tue–Fri 12:00–14:00, 17:00–20:00; Sat 12:00–14:00, 17:00–20:30; Sun 17:00–20:00; variable rest days",
+    "seasonal_dates": "Closed for company holiday 6 Jan – mid-Feb 2027",
+    "season_year": "2026/27",
+    "note": "Hours are for the restaurant; hotel check-in times not published.",
+    "source": "https://dachstein.salzkammergut.at/oesterreich-gastronomie/detail/100600/landgasthof-zur-post.html"
+   },
+   "description": {
+    "value": "Traditional roadside inn with rooms at Au 30 in Steeg (Bad Goisern), on the main road by Lake Hallstatt, serving regional dishes and homemade pizza.",
+    "source": "https://dachstein.salzkammergut.at/oesterreich-gastronomie/detail/100600/landgasthof-zur-post.html ; https://gh-post.at/"
+   },
+   "highlights": {
+    "value": "Rooms with private bath and balcony views; restaurant with pizza; much cheaper than Hallstatt village (Video 3: ~$80 per room vs ~$300)",
+    "source": "https://gh-post.at/ ; https://dachstein.salzkammergut.at/oesterreich-gastronomie/detail/100600/landgasthof-zur-post.html ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "yes",
+    "note": "Overnight stays are booked via the inn's 'Zimmer buchen' button, phone +43 6135 8483 or info@gh-post.at.",
+    "source": "https://gh-post.at/ ; https://dachstein.salzkammergut.at/oesterreich-gastronomie/detail/100600/landgasthof-zur-post.html"
+   },
+   "booking": {
+    "link": "https://gh-post.at/",
+    "note": "Inn website with 'Zimmer buchen' (book a room) and meal pre-order.",
+    "source": "https://gh-post.at/"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~26:48–28:17"
+   }
+  },
+  {
+   "#": 60,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 60,
+    "Place": "Lakeshore by the hotel, head of Lake Hallstatt",
+    "Type": "Lake / viewpoint",
+    "City": "Near Hallstatt (about 10 km along the lake; town not named)",
+    "Country": "Austria",
+    "What they did or ate": "Morning walk at 7:30 am: mist on the mountains, ducks, a river flowing into the lake; said the hotel is at the head of the lake and the village at the far end.",
+    "Video timestamp": "~29:41–30:36",
+    "Certainty": "Visited; exact spot not named",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "unknown (lakeshore at the north end of Lake Hallstatt near Steeg/Untersee, Bad Goisern – exact spot not identifiable)",
+   "identification_confidence": "low",
+   "identification_evidence": "V3 ~29:41–30:41 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 7:30 am walk; 'Do you see my hotel along the lake…', 'this is the beginning of the lake, and the village of Hallstatt is at the end'. Frames ~30:05–30:41 show a flat shore with boathouses and mist (sheet /workspace/trip-map/research/frames_v3/sheet_lake.jpg) but no sign. The hotel (#59) is about 0.5 km from the lake and 0.6 km from the boat landing per its tourism listing, so the shore is near Steeg/Untersee, but the filming spot cannot be pinned.",
+   "logger_identification_note": "Logger certainty: Visited; exact spot not named",
+   "category": "viewpoint",
+   "coordinates": {
+    "lat": "unknown",
+    "lng": "unknown",
+    "note": "Not pinned: no landmark or sign fixes the spot. General area = north shore of Lake Hallstatt near the Untersee boat landing (OSM node/13083835214, 47.6082334, 13.6472261) – NOT used as a pin.",
+    "source": "unknown"
+   },
+   "address": {
+    "value": "unknown",
+    "source": "unknown"
+   },
+   "hours": {
+    "value": "n/a (lakeshore)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "n/a"
+   },
+   "description": {
+    "value": "unknown",
+    "source": "unknown"
+   },
+   "highlights": {
+    "value": "Morning mist, ducks and boathouses at the head of the lake (Video 3)",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "n/a",
+    "note": "Open shore.",
+    "source": "n/a"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [
+    "identified_name",
+    "coordinates",
+    "address",
+    "description"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~29:41–30:36"
+   }
+  },
+  {
+   "#": 61,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 61,
+    "Place": "Unnamed lake viewpoints on the road to Hallstatt village",
+    "Type": "Viewpoint",
+    "City": "Hallstatt area",
+    "Country": "Austria",
+    "What they did or ate": "Got a ride with a group of Indian travelers; stopped to film the deep-blue lake, cliffs and autumn colors.",
+    "Video timestamp": "~30:54–32:51",
+    "Certainty": "Visited; viewpoints not named",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "unknown (roadside stops on the lake road from Steeg toward Hallstatt village; not identifiable)",
+   "identification_confidence": "low",
+   "identification_evidence": "V3 ~30:54–32:51: rode with a group of Indian travellers; frames ~31:05–32:41 show the car interior, the wet lake road, cliffs, and finally the classic distant view of Hallstatt across the water (~32:17 caption 'Điểm tham quan: HALLSTATT'; sheet /workspace/trip-map/research/frames_v3/sheet_lake.jpg). No sign or named viewpoint visible; the stops cannot be pinned.",
+   "logger_identification_note": "Logger certainty: Visited; viewpoints not named",
+   "category": "viewpoint",
+   "coordinates": {
+    "lat": "unknown",
+    "lng": "unknown",
+    "note": "Not pinned: several roadside stops, none identifiable.",
+    "source": "unknown"
+   },
+   "address": {
+    "value": "unknown",
+    "source": "unknown"
+   },
+   "hours": {
+    "value": "n/a (roadside stops)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "n/a"
+   },
+   "description": {
+    "value": "unknown",
+    "source": "unknown"
+   },
+   "highlights": {
+    "value": "Deep-blue lake, cliffs and autumn colours on the drive in (Video 3)",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "n/a",
+    "note": "Roadside stops.",
+    "source": "n/a"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [
+    "identified_name",
+    "coordinates",
+    "address",
+    "description"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~30:54–32:51"
+   }
+  },
+  {
+   "#": 62,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 62,
+    "Place": "Hallstatt village (salt-worker statue, lakeshore)",
+    "Type": "Village / old town",
+    "City": "Hallstatt",
+    "Country": "Austria",
+    "What they did or ate": "Saw the statue of a worker carrying salt at the village entrance; people swimming in the cold lake; talked about the salt-mining history and a 2018 forest fire on the cliffs. Walked up to lanes with stone houses and wood-shingle walls (~37:31).",
+    "Video timestamp": "~32:33–37:41",
+    "Certainty": "Visited",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Same village as Video 2 (Quang Vinh) #22, Hallstatt Old Town and central square (Marktplatz).",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited",
+   "category": "neighborhood",
+   "coordinates": {
+    "lat": 47.5621698,
+    "lng": 13.6486697,
+    "note": "OSM place node for Hallstatt village (centre). The salt-carrier statue at the village entrance was not found in OSM, so it is not pinned separately.",
+    "source": "https://www.openstreetmap.org/node/17328664"
+   },
+   "address": {
+    "value": "Hallstatt, 4830 Hallstatt",
+    "source": "https://www.openstreetmap.org/node/17328664"
+   },
+   "hours": {
+    "value": "n/a (village)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.openstreetmap.org/node/17328664"
+   },
+   "description": {
+    "value": "Lakeside village at the heart of the UNESCO World Heritage 'Hallstatt-Dachstein / Salzkammergut Cultural Landscape', where salt was mined as early as the 2nd millennium BC; that wealth shows in its fine architecture.",
+    "source": "https://whc.unesco.org/en/list/806/"
+   },
+   "highlights": {
+    "value": "Salt-carrier statue at the entrance; lakeside lanes; wood-shingled houses on the upper lanes (Video 3); salt mine (Salzwelten) above the village",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8 ; https://www.salzwelten.at/en/hallstatt"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public village.",
+    "source": "https://www.openstreetmap.org/node/17328664"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "Same village as existing #22 'Hallstatt Old Town and central square (Marktplatz)' (Video 2): related/same area, not the same point – #22 is pinned on the Marktplatz (OSM way/27662321), this row on the Hallstatt village node ~70 m west. Kept as a separate row.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~32:33–37:41"
+   }
+  },
+  {
+   "#": 63,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 63,
+    "Place": "Small path along a church, photo viewpoint",
+    "Type": "Viewpoint",
+    "City": "Hallstatt",
+    "Country": "Austria",
+    "What they did or ate": "Went along a small path beside a church to look down over the village and take photos.",
+    "Video timestamp": "~36:14",
+    "Certainty": "Visited; church and viewpoint not named (possibly the classic postcard viewpoint, inferred)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Possibly the same as Video 2 (Quang Vinh) #23, Classic postcard viewpoint of the Lutheran church and lake.",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "unknown (a path beside one of Hallstatt's two churches; possibly the route to the classic postcard view of the Protestant church – unverified)",
+   "identification_confidence": "low",
+   "identification_evidence": "V3 ~36:14 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 'I will go inside there, there is a view and a small path along a church so I can look down and take pictures'. Frames ~36:10–36:22 (sheet /workspace/trip-map/research/frames_v3/sheet_square.jpg) show a church spire with a statue, then a lakeside path with railing and a lane rising along a stone wall – no sign, and the church is not clearly identifiable (Protestant Christ Church vs. Catholic Maria am Berg). Separately, ~34:21 and ~35:33 show the classic postcard angle of the Protestant church from the north (sheet /workspace/trip-map/research/frames_v3/sheet_hal.jpg), but that footage is not tied to this path in the narration.",
+   "logger_identification_note": "Logger certainty: Visited; church and viewpoint not named (possibly the classic postcard viewpoint, inferred)",
+   "category": "viewpoint",
+   "coordinates": {
+    "lat": "unknown",
+    "lng": "unknown",
+    "note": "Not pinned: the church and the viewpoint are not identifiable from the footage. Candidates: postcard viewpoint used for #23 (OSM node/4844412062) or the Catholic church terrace (Pfarrkirche Maria am Berg, OSM way/128792132).",
+    "source": "unknown"
+   },
+   "address": {
+    "value": "unknown",
+    "source": "unknown"
+   },
+   "hours": {
+    "value": "unknown",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "unknown"
+   },
+   "description": {
+    "value": "unknown",
+    "source": "unknown"
+   },
+   "highlights": {
+    "value": "View down over the village rooftops and lake (Video 3)",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public path.",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [
+    "identified_name",
+    "coordinates",
+    "address",
+    "hours",
+    "description"
+   ],
+   "overlap_note": "Possibly the same as existing #23 'Classic postcard viewpoint of the Lutheran church and lake' (Video 2), but only related/unverified: the narration does not say which church, and #23's own pin is an inference. Kept as a separate row, unpinned.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~36:14"
+   }
+  },
+  {
+   "#": 64,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 64,
+    "Place": "Unnamed small square in Hallstatt",
+    "Type": "Square",
+    "City": "Hallstatt",
+    "Country": "Austria",
+    "What they did or ate": "Tiny square with houses covered in vines and hanging flower boxes, and a drinking-water fountain fed by a mountain spring. Said the whole village takes about 30 minutes to walk.",
+    "Video timestamp": "~36:28–36:57",
+    "Certainty": "Visited; square not named (likely Marktplatz, inferred)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Likely the same square as Video 2 (Quang Vinh) #22 (Marktplatz).",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Marktplatz, Hallstatt",
+   "identification_confidence": "medium",
+   "identification_evidence": "V3 ~36:28–36:57 (transcript /workspace/youtube-places/video3/en.txt (vi.txt for the original Vietnamese)): 'walking a little, I met a square like this … the little square … every restaurant has vines and flower pots … water I can drink from the spring'. Frames ~36:30–36:58 (sheet /workspace/trip-map/research/frames_v3/sheet_square.jpg): small cobbled square with a round stone fountain basin, tall pastel houses with balconies and flower boxes. Fits Hallstatt's central Marktplatz (the village has one main square), but no street sign was read and the Holy Trinity column of the Marktplatz is not clearly in frame, hence medium.",
+   "logger_identification_note": "Logger certainty: Visited; square not named (likely Marktplatz, inferred)",
+   "category": "square",
+   "coordinates": {
+    "lat": 47.5623693,
+    "lng": 13.6492145,
+    "note": "Same pin as existing #22 (OSM way/27662321).",
+    "source": "https://www.openstreetmap.org/way/27662321"
+   },
+   "address": {
+    "value": "Marktplatz, 4830 Hallstatt",
+    "source": "https://www.openstreetmap.org/way/27662321"
+   },
+   "hours": {
+    "value": "n/a (public square)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.openstreetmap.org/way/27662321"
+   },
+   "description": {
+    "value": "Hallstatt's central market square, laid out in the 14th century and lined mostly with 16th-century burgher houses, with the Holy Trinity column (1743) at its centre and cafés, restaurants and hotels around it.",
+    "source": "https://www.hallstatt.net/ueber-hallstatt/sehenswertes/marktplatz/ ; https://www.hallstatt.net/ueber-hallstatt/weltkulturerbe/themenwege-durch-das-welterbe/themenweg-hallstatt/themenweg-hallstatt-der-markt-und-seine-salzfertiger/"
+   },
+   "highlights": {
+    "value": "Flower-hung house fronts; spring-water fountain (Video 3); Holy Trinity column",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8 ; https://www.hallstatt.net/ueber-hallstatt/sehenswertes/marktplatz/"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public square.",
+    "source": "https://www.openstreetmap.org/way/27662321"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "Likely the same place as existing #22 'Hallstatt Old Town and central square (Marktplatz)' (Video 2): same square and same pin (OSM way/27662321). Kept as a separate row.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~36:28–36:57"
+   }
+  },
+  {
+   "#": 65,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 65,
+    "Place": "Boat ride on Lake Hallstatt",
+    "Type": "Boat / transport",
+    "City": "Hallstatt",
+    "Country": "Austria",
+    "What they did or ate": "Took a boat ('tàu') out on the lake; from the water they filmed the village, its two churches, and a waterfall.",
+    "Video timestamp": "~37:59–39:59",
+    "Certainty": "Visited; boat/ferry not named",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Not in the 44 visited rows; Video 2 lists the 'Hallstatt lake ferry' under Mentioned only.",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Hallstatt ferry 'Stefanie' (Hallstättersee-Schifffahrt), Hallstatt Markt – Hallstatt railway station",
+   "identification_confidence": "medium",
+   "identification_evidence": "V3 ~37:58–39:10 (frames /workspace/trip-map/research/frames_v3/sheet_boat.jpg): crowded white passenger boat with an open foredeck and flagstaff, filming the village, both churches and the Mühlbach waterfall from the water. The next scene (~41:39, frame /workspace/trip-map/research/frames_v3/zoom_ticket.jpg) is Hallstatt station on the east shore with a ticket 'HALLSTATT BAHNHOF > WIEN', and the station is only reachable from the village by this ferry. Boat name not read on screen, and a lake round trip from the same landing cannot be fully excluded, hence medium.",
+   "logger_identification_note": "Logger certainty: Visited; boat/ferry not named | Logger note carried through: boat/ferry not named; Video 2 lists the 'Hallstatt lake ferry' under Mentioned only, not in the 44 visited rows.",
+   "category": "activity/tour",
+   "coordinates": {
+    "lat": 47.5630962,
+    "lng": 13.6498701,
+    "note": "Pin = Hallstatt Markt ferry landing (village side, OSM operator Hallstättersee Schifffahrt GmbH). Station-side landing 'Hallstatt Bahnhof': OSM node/2532073900 (47.5671664, 13.6609661).",
+    "source": "https://www.openstreetmap.org/node/257093757"
+   },
+   "address": {
+    "value": "Landungsplatz Hallstatt Markt, 4830 Hallstatt",
+    "source": "https://www.openstreetmap.org/node/257093757"
+   },
+   "hours": {
+    "value": "Ferry from Hallstatt Markt daily 08:10–17:45 (last), plus 07:00 on school days; from the station daily 08:35–18:30 (last), plus 07:32 on school days; about 7 min crossing; timed to trains",
+    "seasonal_dates": "Timetable valid 14 Dec 2025 – 13 Dec 2026; runs 365 days a year",
+    "season_year": "2026",
+    "note": "Departure times may change if trains are delayed.",
+    "source": "https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Markt-zur-Bahnstation-14.12.25-13.12.26.pdf ; https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-nach-Hallstatt-2026.pdf ; https://hallstattschifffahrt.at/en"
+   },
+   "description": {
+    "value": "Year-round ferry of the Hallstatt lake shipping company linking Hallstatt village (Markt) with Hallstatt railway station on the east shore.",
+    "source": "https://hallstattschifffahrt.at/en ; https://www.hallstatt.net/service-eng/anreise-en-US/austria-by-rail/"
+   },
+   "highlights": {
+    "value": "Views of the village, its two churches and the waterfall from the water (Video 3); cash only on board; summer round trips also run from Hallstatt",
+    "source": "https://www.youtube.com/watch?v=2C1dw1NpIj8 ; https://hallstattschifffahrt.at/en"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Scheduled ferry, cash only on board.",
+    "source": "https://hallstattschifffahrt.at/en"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "No online booking; pay cash on board.",
+    "source": "https://hallstattschifffahrt.at/en"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~37:59–39:59"
+   }
+  },
+  {
+   "#": 66,
+   "original": {
+    "Day in video": "Hallstatt chapter (next morning)",
+    "#": 66,
+    "Place": "Unnamed train station ('nhà ga'), Hallstatt",
+    "Type": "Train station",
+    "City": "Hallstatt",
+    "Country": "Austria",
+    "What they did or ate": "Train to Vienna, about $50 (1.4 million VND) per person. On the train they ate a big pizza with fish, mushrooms, cheese and olives (250,000 VND), bought in a hurry.",
+    "Video timestamp": "~41:37–42:30",
+    "Certainty": "Visited; station not named (a 'HALLS…' sign is shown, likely Hallstatt station, inferred)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Hallstatt railway station (Hallstatt Bahnhof, east shore of the lake)",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~41:37 'This is the station'; ~41:39 station building sign 'HALLS…' with the lake mountains behind (frame /workspace/trip-map/research/frames_v3/zoom_ticket.jpg lower half); ~41:42–41:51 the group ticket reads 'HALLSTATT BAHNHOF > WIEN, via Bad Ischl * Wels …', 2 adults €106, dated Sat 22 Oct 2022 (frames /workspace/trip-map/research/frames_v3/zoom_ticket.jpg, /workspace/trip-map/research/frames_v3/zoom_ticket3.jpg); ~41:54 a cityjet train at the platform.",
+   "logger_identification_note": "Logger certainty: Visited; station not named (a 'HALLS…' sign is shown, likely Hallstatt station, inferred)",
+   "category": "train station",
+   "coordinates": {
+    "lat": 47.5676058,
+    "lng": 13.6620238,
+    "note": "OSM stop 'Hallstatt' (railway halt). It lies on the east shore, in the municipality of Obertraun per OSM, opposite the village.",
+    "source": "https://www.openstreetmap.org/node/181317730"
+   },
+   "address": {
+    "value": "Hallstatt station, Ostuferwanderweg, 4831 Obertraun (east shore of Lake Hallstatt)",
+    "source": "https://www.openstreetmap.org/node/181317730"
+   },
+   "hours": {
+    "value": "unknown",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "No station opening hours published; trains per ÖBB timetable (Salzkammergut line); ferry to the village 08:35–18:30 daily (2026 timetable).",
+    "source": "https://hallstattschifffahrt.at/uploads/downloads/Fahrplan-Bahnhof-nach-Hallstatt-2026.pdf ; https://www.hallstatt.net/service-eng/anreise-en-US/austria-by-rail/"
+   },
+   "description": {
+    "value": "Station on the Salzkammergut railway across the lake from Hallstatt village; travellers cross by ferry to the village centre.",
+    "source": "https://www.hallstatt.net/service-eng/anreise-en-US/austria-by-rail/ ; https://hallstattschifffahrt.at/en"
+   },
+   "highlights": {
+    "value": "Train to Vienna via Attnang-Puchheim (Video 3 paid about $50 per person); ferry connection to the village",
+    "source": "https://www.hallstatt.net/service-eng/anreise-en-US/austria-by-rail/ ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "n/a",
+    "note": "Station; train tickets bought separately.",
+    "source": "https://www.oebb.at/"
+   },
+   "booking": {
+    "link": "https://www.oebb.at/en/",
+    "note": "ÖBB site with the online ticket shop.",
+    "source": "https://www.oebb.at/"
+   },
+   "notes": "The ticket in the video is dated 22 Oct 2022, so Video 3 was filmed in October 2022 (uploaded June 2023).",
+   "gaps": [
+    "hours"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~41:37–42:30"
+   }
+  },
+  {
+   "#": 67,
+   "original": {
+    "Day in video": "Vienna chapter",
+    "#": 67,
+    "Place": "Unnamed large Habsburg palace (Hofburg, inferred)",
+    "Type": "Palace",
+    "City": "Vienna",
+    "Country": "Austria",
+    "What they did or ate": "Outside only: called it one of the largest palaces in the world, seat of the dynasty that ruled Austria. Said a ticket costs about 1 million VND and it was nearly closing at 5 pm; complained about parked cars and weathered statues.",
+    "Video timestamp": "~42:54–43:56",
+    "Certainty": "Visited (exterior only); not named, identified as the Hofburg from Heldenplatz and the Neue Burg in the footage (inferred)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Likely the same as Video 2 (Quang Vinh) #41, Hofburg Imperial Palace. Related: Video 1 (Chloe Nguyen Vienna vlog) #10 (National Library, Hofburg).",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Hofburg, Vienna – Neue Burg wing on Heldenplatz",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~42:54–43:56 (frames /workspace/trip-map/research/frames_v3/sheet_vie.jpg): curved colonnaded facade of the Neue Burg, equestrian statue of Prince Eugene on Heldenplatz (~43:08, ~43:48), fiacre in front of the Hofburg courtyard (~43:16), aerial of Heldenplatz with Volksgarten/Burggarten (~44:04). Narration: 'one of the largest palaces in the world … the dynasty that ruled Austria'. Not named, but the buildings are unmistakable.",
+   "logger_identification_note": "Logger certainty: Visited (exterior only); not named, identified as the Hofburg from Heldenplatz and the Neue Burg in the footage (inferred)",
+   "category": "palace",
+   "coordinates": {
+    "lat": 48.2053758,
+    "lng": 16.3651312,
+    "note": "Pin = Neue Burg (the wing filmed). Existing #41 is pinned on the Hofburg complex (OSM relation/3898175, 48.2063293, 16.3656259).",
+    "source": "https://www.openstreetmap.org/relation/3898177"
+   },
+   "address": {
+    "value": "Neue Burg, Heldenplatz, 1010 Wien",
+    "source": "https://www.openstreetmap.org/relation/3898177"
+   },
+   "hours": {
+    "value": "Grounds: n/a. Sisi Museum, Imperial Apartments & Silver Collection: daily incl. holidays 9:00–17:30 (last entry and ticket office 16:30)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten"
+   },
+   "description": {
+    "value": "Vienna's former imperial palace complex in the Innere Stadt, home to the Sisi Museum, the Imperial Apartments, the Silver Collection, the Austrian National Library and other museums.",
+    "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten ; https://www.openstreetmap.org/relation/3898175"
+   },
+   "highlights": {
+    "value": "Heldenplatz with the Prince Eugene and Archduke Charles statues; Video 3 stayed outside near 5 pm closing",
+    "source": "https://www.openstreetmap.org/relation/3898177 ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Reservation required for groups only (Sisi Museum).",
+    "source": "https://www.sisimuseum-hofburg.at/besucherinformationen/oeffnungszeiten"
+   },
+   "booking": {
+    "link": "https://www.sisimuseum-hofburg.at/en/tickets/tickets-prices",
+    "note": "",
+    "source": "https://www.sisimuseum-hofburg.at/unsere-tickets/tickets-preise"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "Likely the same place as existing #41 'Hofburg Imperial Palace' (Video 2): same palace complex; this row is pinned on the Neue Burg wing that Video 3 filmed, ~110 m from #41's pin. Related: existing #10 (State Hall of the National Library, in the Hofburg). Kept as a separate row.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~42:54–43:56"
+   }
+  },
+  {
+   "#": 68,
+   "original": {
+    "Day in video": "Vienna chapter",
+    "#": 68,
+    "Place": "Garden behind the palace (Burggarten, inferred)",
+    "Type": "Park / garden",
+    "City": "Vienna",
+    "Country": "Austria",
+    "What they did or ate": "Lawns where people relax, a weekend market, a café, a beer stand and plant stalls; very busy on the weekend.",
+    "Video timestamp": "~44:05–44:30",
+    "Certainty": "Visited; not named, identified as Burggarten from the Palm House in the footage (inferred)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": "Likely the same as Video 1 (Chloe Nguyen Vienna vlog) #9, Burggarten (the Butterfly House, Video 1 (Chloe Nguyen Vienna vlog) #8, is in the Palm House).",
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Burggarten, Vienna (with the Palmenhaus)",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~44:05–44:30 (frames /workspace/trip-map/research/frames_v3/sheet_vie.jpg tiles 44:20, 44:28): lawn behind the Neue Burg and the Art-Nouveau glass Palmenhaus with café terrace; narration 'behind the palace is a garden … people lie on the green lawns … a cafe … beer shop … bonsai'. The Palmenhaus stands in the Burggarten.",
+   "logger_identification_note": "Logger certainty: Visited; not named, identified as Burggarten from the Palm House in the footage (inferred)",
+   "category": "park",
+   "coordinates": {
+    "lat": 48.2043836,
+    "lng": 16.3659316,
+    "note": "Same pin as existing #9 (OSM way/8063831).",
+    "source": "https://www.openstreetmap.org/way/8063831"
+   },
+   "address": {
+    "value": "Burggarten, 1010 Wien",
+    "source": "https://www.openstreetmap.org/way/8063831"
+   },
+   "hours": {
+    "value": "1 Apr–31 Oct 6:00–22:00; 1 Nov–31 Mar 7:00–17:30 (opens by 8:00 at the latest after snowfall)",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+   },
+   "description": {
+    "value": "Former imperial private garden behind the Hofburg, laid out in 1818/1819 and opened to the public after the monarchy; now one of the most popular parks in the city centre.",
+    "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+   },
+   "highlights": {
+    "value": "Palm house with butterfly house and café; Mozart monument; weekend market stalls with plants and bonsai (Video 3)",
+    "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "no",
+    "note": "Public park; dogs not allowed.",
+    "source": "https://www.bundesgaerten.at/hofburggaerten/Burggarten.html"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "Likely the same place as existing #9 'Burggarten' (Video 1): same park, same pin (OSM way/8063831). Related: existing #8 Butterfly House, inside the Palmenhaus. Kept as a separate row.",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~44:05–44:30"
+   }
+  },
+  {
+   "#": 69,
+   "original": {
+    "Day in video": "Vienna chapter",
+    "#": 69,
+    "Place": "Austrian Parliament building and Pallas Athena Fountain",
+    "Type": "Landmark",
+    "City": "Vienna",
+    "Country": "Austria",
+    "What they did or ate": "Stood in front of the Parliament and the Pallas Athena fountain (on-screen sign 'Österreichisches …'); said the old-town sights are all around here.",
+    "Video timestamp": "~44:34–44:43",
+    "Certainty": "Visited (exterior)",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (exterior)",
+   "category": "landmark",
+   "coordinates": {
+    "lat": 48.208087,
+    "lng": 16.3584649,
+    "note": "Parliament building (OSM). Pallas Athena Fountain in front: OSM way/309376128 (48.2079606, 16.3594356).",
+    "source": "https://www.openstreetmap.org/relation/54286"
+   },
+   "address": {
+    "value": "Dr.-Karl-Renner-Ring 3, 1010 Wien",
+    "source": "https://www.openstreetmap.org/relation/54286"
+   },
+   "hours": {
+    "value": "Visitor centre: Mon 08:00–13:00; Tue, Wed, Fri 08:00–18:00; Thu 08:00–21:00; Sat 09:00–17:00 (last entry 16:30); closed Sundays and public holidays",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "Exterior and fountain are on the public Ringstrasse.",
+    "source": "https://www.parlament.gv.at/en/experience/visitor-center/index.html"
+   },
+   "description": {
+    "value": "Seat of Austria's National Council and Federal Council on the Ringstrasse, designed by Theophil Hansen; in front stands the Pallas Athena Fountain (1898–1902), the goddess symbolising the wisdom of the state.",
+    "source": "https://www.parlament.gv.at/erleben/parlamentsgebaeude/architektur ; https://www.geschichtewiki.wien.gv.at/Pallas-Athene-Brunnen"
+   },
+   "highlights": {
+    "value": "Pallas Athena Fountain; free public guided tours (55 min) daily, bookable online up to 28 days ahead; visitor centre",
+    "source": "https://www.parlament.gv.at/en/experience/guided-tours/individuals ; https://www.geschichtewiki.wien.gv.at/Pallas-Athene-Brunnen"
+   },
+   "reservation": {
+    "needed": "recommended",
+    "note": "For the free guided tours: book a place online (up to 28 days ahead). Viewing the exterior needs nothing.",
+    "source": "https://www.parlament.gv.at/en/experience/guided-tours/individuals"
+   },
+   "booking": {
+    "link": "https://www.parlament.gv.at/en/experience/guided-tours/individuals",
+    "note": "Guided-tour page with the booking calendar.",
+    "source": "https://www.parlament.gv.at/en/experience/guided-tours/individuals"
+   },
+   "notes": "",
+   "gaps": [],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~44:34–44:43"
+   }
+  },
+  {
+   "#": 70,
+   "original": {
+    "Day in video": "Vienna chapter",
+    "#": 70,
+    "Place": "Beethoven Pasqualatihaus (Wien Museum)",
+    "Type": "Museum / historic house",
+    "City": "Vienna",
+    "Country": "Austria",
+    "What they did or ate": "Apartment building over 100 years old where Beethoven lived and composed; went up to his apartment museum on the 4th floor.",
+    "Video timestamp": "~45:28–46:18",
+    "Certainty": "Visited (name from signs in the footage: 'Wien Museum Beethoven Pasqualatihaus')",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "n/a (named in input)",
+   "identification_confidence": "n/a",
+   "identification_evidence": "n/a",
+   "logger_identification_note": "Logger certainty: Visited (name from signs in the footage: 'Wien Museum Beethoven Pasqualatihaus')",
+   "category": "museum",
+   "coordinates": {
+    "lat": 48.2123903,
+    "lng": 16.3622586,
+    "note": "",
+    "source": "https://www.openstreetmap.org/node/3332991286"
+   },
+   "address": {
+    "value": "Mölker Bastei 8 (4th floor), 1010 Wien",
+    "source": "https://www.wienmuseum.at/beethoven_pasqualatihaus ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "hours": {
+    "value": "Tue–Sun 10:00–13:00 and 14:00–17:00; 24 and 31 Dec 10:00–14:00; closed Mondays, 1 Jan, 1 May and 25 Dec",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "",
+    "source": "https://www.wienmuseum.at/beethoven_pasqualatihaus"
+   },
+   "description": {
+    "value": "Wien Museum memorial in the apartment where Beethoven lived several times between 1804 and 1815, working on 'Fidelio' and piano pieces such as 'Für Elise'.",
+    "source": "https://www.wien.info/en/art-culture/music-stage-shows/beethoven-memorials-340698 ; https://www.wienmuseum.at/beethoven_pasqualatihaus"
+   },
+   "highlights": {
+    "value": "Personal objects and music listening stations; 4th-floor flat with a view over the Ringstrasse; entry €6 / reduced €5",
+    "source": "https://www.wien.info/en/art-culture/music-stage-shows/beethoven-memorials-340698 ; https://www.wienmuseum.at/beethoven_pasqualatihaus ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "unknown",
+    "note": "Tickets sold at the museum desk and in the Wien Museum online shop; no booking rule stated.",
+    "source": "https://www.wienmuseum.at/beethoven_pasqualatihaus"
+   },
+   "booking": {
+    "link": "https://shop.wienmuseum.at/de/tickets",
+    "note": "Wien Museum ticket shop (all locations).",
+    "source": "https://www.wienmuseum.at/beethoven_pasqualatihaus"
+   },
+   "notes": "",
+   "gaps": [
+    "reservation_needed"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~45:28–46:18"
+   }
+  },
+  {
+   "#": 71,
+   "original": {
+    "Day in video": "Vienna chapter",
+    "#": 71,
+    "Place": "Unnamed airport",
+    "Type": "Airport",
+    "City": "Not stated (probably Vienna)",
+    "Country": "Austria",
+    "What they did or ate": "Slept at the airport before an early-morning flight out of Austria to their next country.",
+    "Video timestamp": "~46:29",
+    "Certainty": "Visited; airport not named",
+    "Source video": "Video 3: DU LỊCH NƯỚC ÁO NHỮNG NƠI NỔI TIẾNG - Có người tốn chục triệu để đi, Còn bạn KO tốn đồng nào để xem! (FAHOKA)",
+    "Also in other video": null,
+    "Go? (Yes / Maybe / No)": null,
+    "My day": null,
+    "My notes": null
+   },
+   "identified_name": "Vienna International Airport (Flughafen Wien-Schwechat), Terminal 2 departures hall",
+   "identification_confidence": "high",
+   "identification_evidence": "V3 ~46:29–46:48 (frames /workspace/trip-map/research/frames_v3/sheet_misc.jpg, /workspace/trip-map/research/frames_v3/sheet_airport_full.jpg): slept at a closed airport café, then a bright departures hall with very large baroque glass chandeliers and 'C D' gate signs at a central security queue. Lobmeyr installed giant 'Schloss Hof' chandeliers in Vienna Airport's renovated Terminal 2 hall in 2022, just outside the central security check for the non-Schengen (D) gates; the trip was in Oct 2022 (see #66).",
+   "logger_identification_note": "Logger certainty: Visited; airport not named",
+   "category": "airport",
+   "coordinates": {
+    "lat": 48.1201994,
+    "lng": 16.5613219,
+    "note": "Pin = Terminal 2 building (OSM). Airport aerodrome: OSM way/75732093.",
+    "source": "https://www.openstreetmap.org/way/166205891"
+   },
+   "address": {
+    "value": "Terminal 2, Abflugstraße, 1300 Schwechat (Vienna Airport)",
+    "source": "https://www.openstreetmap.org/way/166205891"
+   },
+   "hours": {
+    "value": "unknown",
+    "seasonal_dates": "",
+    "season_year": "",
+    "note": "No terminal opening hours found on the official site.",
+    "source": "https://www.viennaairport.com/en/passengers"
+   },
+   "description": {
+    "value": "Vienna's international airport in Schwechat; its oldest part, Terminal 2 (1955), was renovated and reopened in 2022 with Lobmeyr baroque chandeliers in the departures hall.",
+    "source": "https://www.viennaairport.com/en/passengers ; https://www.lobmeyr.at/stories/airport-22/"
+   },
+   "highlights": {
+    "value": "Lobmeyr chandeliers in the Terminal 2 hall; Video 3 slept here before an early flight",
+    "source": "https://www.lobmeyr.at/stories/airport-22/ ; https://www.youtube.com/watch?v=2C1dw1NpIj8"
+   },
+   "reservation": {
+    "needed": "n/a",
+    "note": "Airport.",
+    "source": "https://www.viennaairport.com/en/passengers"
+   },
+   "booking": {
+    "link": "n/a",
+    "note": "",
+    "source": "n/a"
+   },
+   "notes": "As of 28 Nov 2026 the airport site reports rail disruptions to/from the airport (CAT replaced by buses; S7 between St. Marx and the airport).",
+   "gaps": [
+    "hours"
+   ],
+   "overlap_note": "",
+   "source_video": {
+    "video": "Video 3",
+    "url": "https://www.youtube.com/watch?v=2C1dw1NpIj8",
+    "timestamp": "~46:29"
+   }
+  }
+ ]
+}

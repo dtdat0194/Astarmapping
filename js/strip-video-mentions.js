@@ -38,7 +38,11 @@ function cleanParenthetical(inner) {
 export function stripVideoMentions(value) {
   if (Array.isArray(value)) return value.map((item) => stripVideoMentions(item));
   if (typeof value !== "string" || value.trim() === "" || value === "unknown") return value;
-  let text = value.replace(/\(([^()]*)\)/g, (match, inner) => {
+  let text = value;
+  text = text.replace(/\bFAHOKA\b/gi, "");
+  text = text.replace(/\bQuang Vinh\b/gi, "");
+  text = text.replace(/\bChloe Nguyen\b/gi, "");
+  text = text.replace(/\(([^()]*)\)/g, (match, inner) => {
     const kept = cleanParenthetical(inner);
     return kept ? `(${kept})` : "";
   });
@@ -57,6 +61,16 @@ export function stripVideoMentions(value) {
   text = text.replace(/The (?:square|bridge) is not named in the video;\s*/gi, "");
   text = text.replace(/\s*from the start of the video\b/gi, "");
   text = text.replace(/\s+in this video\b/gi, "");
+  // "Video 3" and "in the video" citations. The place fact in the same clause stays.
+  text = text.replace(/\bshown in (?:the video|Video\s*\d+)\b/gi, "");
+  text = text.replace(/\bwhen Video\s*\d+\s+filmed it\b/gi, "");
+  text = text.replace(/\bVideo\s*\d+\s+\((\d{4})\)\s+took\b/gi, "In $1:");
+  text = text.replace(/\bVideo\s*\d+\s*:\s*/gi, "");
+  text = text.replace(/,\s*so Video\s*\d+\s+was filmed in \w+ \d{4}\b/gi, "");
+  text = text.replace(/\bso Video\s*\d+\s+was\b/gi, "");
+  text = text.replace(/\bVideo\s*\d+\s+compared it to\b/gi, "compared to");
+  text = text.replace(/\bVideo\s*\d+\s+(?=(?:paid|stayed|slept)\b)/gi, "");
+  text = text.replace(/\s+in the video\b/gi, "");
   text = tidyLeftovers(text, value);
   return tidy(text, value);
 }

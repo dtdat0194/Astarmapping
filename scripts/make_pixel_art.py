@@ -428,6 +428,50 @@ def attraction():
     return g
 
 
+def train_station():
+    g = blank(16, 16)
+    rect(g, 1, 4, 14, 2, "J")
+    rect(g, 3, 3, 2, 1, "J")
+    rect(g, 11, 3, 2, 1, "J")
+    stroke(g, 2, 6, 12, 6, "T")
+    rect(g, 4, 7, 2, 2, "A")
+    rect(g, 10, 7, 2, 2, "A")
+    rect(g, 7, 8, 2, 4, "S")
+    rect(g, 1, 13, 14, 1, "F")
+    rect(g, 2, 12, 2, 1, "Y")
+    rect(g, 7, 12, 2, 1, "Y")
+    rect(g, 12, 12, 2, 1, "Y")
+    shadow(g)
+    return g
+
+
+def cable_car():
+    g = blank(16, 16)
+    rect(g, 1, 2, 14, 1, "F")
+    rect(g, 7, 3, 2, 3, "F")
+    stroke(g, 4, 6, 8, 6, "J")
+    rect(g, 5, 7, 2, 2, "A")
+    rect(g, 9, 7, 2, 2, "A")
+    rect(g, 6, 10, 4, 1, "K")
+    shadow(g)
+    return g
+
+
+def hotel():
+    g = blank(16, 16)
+    rect(g, 6, 1, 4, 2, "J")
+    rect(g, 7, 0, 2, 1, "Y")
+    rect(g, 2, 3, 12, 2, "J")
+    stroke(g, 3, 5, 10, 8, "T")
+    rect(g, 5, 6, 2, 2, "A")
+    rect(g, 9, 6, 2, 2, "A")
+    rect(g, 7, 9, 2, 4, "S")
+    rect(g, 0, 6, 1, 3, "K")
+    rect(g, 0, 8, 3, 2, "Y")
+    shadow(g)
+    return g
+
+
 def other():
     g = blank(16, 16)
     stroke(g, 3, 1, 10, 12, "B")
@@ -461,6 +505,9 @@ ICONS = {
     "event": event,
     "activity": activity,
     "attraction": attraction,
+    "train-station": train_station,
+    "cable-car": cable_car,
+    "hotel": hotel,
     "other": other,
 }
 
